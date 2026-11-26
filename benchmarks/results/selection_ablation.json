@@ -1,5 +1,5 @@
 {
- "pool_size": 146,
+ "pool_size": 134,
  "budget": 20,
  "seeds": [
   42,
@@ -10,20 +10,20 @@
  ],
  "arms": {
   "tournament": {
-   "top_mean": 96.371,
-   "top_mean_min": 93.513,
+   "top_mean": 95.729,
+   "top_mean_min": 94.487,
    "novelty_mean": 1.0,
    "novelty_min": 1.0
   },
   "nsga2": {
-   "top_mean": 85.723,
-   "top_mean_min": 85.723,
+   "top_mean": 87.224,
+   "top_mean_min": 87.224,
    "novelty_mean": 1.0,
    "novelty_min": 1.0
   },
   "random_top_k": {
-   "top_mean": 91.38,
-   "top_mean_min": 87.711,
+   "top_mean": 88.424,
+   "top_mean_min": 84.414,
    "novelty_mean": 1.0,
    "novelty_min": 1.0
   }

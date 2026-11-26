@@ -142,17 +142,44 @@ def _load_lumo_calibration_xtb() -> list[dict[str, float]]:
         return json.load(f)
 
 
+# Perf Tier 1 caches (populated lazily; pure functions of canonical SMILES).
+_ECFP_CACHE: dict[str, np.ndarray] = {}
+_BASE_CACHE: dict[str, tuple[float, float]] = {}
+
+
 def _ecfp4_vector(mol: Chem.Mol, n_bits: int = 2048) -> np.ndarray:
     """Encode a molecule as a dense ECFP4 bit vector.
 
     ECFP4 (Morgan radius 2, 2048 bits) captures local topology around each
     atom, which is the feature space in which TOM residuals are smooth.
+
+    Perf Tier 1: memoized by canonical SMILES (pure function of input).
+    The returned array is used read-only by callers (reshape views for
+    sklearn predict, copies via np.stack), so sharing the cached object is
+    bit-identical.
     """
+    key = Chem.MolToSmiles(mol, canonical=True)
+    cached = _ECFP_CACHE.get(key)
+    if cached is not None and len(cached) == n_bits:
+        return cached
     fp = AllChem.GetMorganFingerprintAsBitVect(mol, radius=2, nBits=n_bits)
     vec = np.zeros(n_bits, dtype=np.float64)
     for bit in fp.GetOnBits():
         vec[bit] = 1.0
+    if len(vec) == n_bits:
+        _ECFP_CACHE[key] = vec
     return vec
+
+
+def _cached_base(mol: Chem.Mol) -> tuple[float, float]:
+    """Cached (LPM HOMO, TOM LUMO) base prediction pair for a molecule."""
+    key = Chem.MolToSmiles(mol, canonical=True)
+    cached = _BASE_CACHE.get(key)
+    if cached is not None:
+        return cached
+    pair = (predict_lone_pair_homo(mol), predict_tom_orbitals(mol)[1])
+    _BASE_CACHE[key] = pair
+    return pair
 
 
 def _parse_ood_set(
@@ -264,11 +291,8 @@ def _drop_outlier_entries(
         mol = Chem.MolFromSmiles(entry.get("smiles", ""))
         if mol is None:
             continue
-        base_val = (
-            predict_lone_pair_homo(mol)
-            if value_key == "homo_eV"
-            else predict_tom_orbitals(mol)[1]
-        )
+        homo_base, lumo_base = _cached_base(mol)
+        base_val = homo_base if value_key == "homo_eV" else lumo_base
         scored.append((entry, entry[value_key] - base_val))
     if len(scored) < _MIN_OUTLIER_GATE_SIZE:
         return [e for e, _ in scored]
@@ -391,11 +415,8 @@ class DeltaCorrection:
         y = np.zeros(n, dtype=np.float64)
         for i, entry in enumerate(valid):
             mol = Chem.MolFromSmiles(entry["smiles"])
-            base_val = (
-                predict_lone_pair_homo(mol)
-                if value_key == "homo_eV"
-                else predict_tom_orbitals(mol)[1]
-            )
+            homo_base, lumo_base = _cached_base(mol)
+            base_val = homo_base if value_key == "homo_eV" else lumo_base
             y[i] = entry[value_key] - base_val
             X[i] = _ecfp4_vector(mol)
         return X, y
@@ -574,8 +595,7 @@ class DeltaCorrection:
         if base is not None:
             tom_homo, tom_lumo = base
         else:
-            _, tom_lumo = predict_tom_orbitals(mol)
-            tom_homo = predict_lone_pair_homo(mol)
+            tom_homo, tom_lumo = _cached_base(mol)
         d_homo, d_lumo, std_homo, std_lumo = self.predict_deltas_with_uncertainty(mol)
         var_prior_homo = self._prior_std_homo ** 2  # type: ignore[operator]
         var_prior_lumo = self._prior_std_lumo ** 2  # type: ignore[operator]

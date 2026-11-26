@@ -148,6 +148,22 @@ _MAX_RECOMBINATION_PRODUCTS = 200
 # BALD, Pareto UCB, and batch_ei are set to 0.0 (code kept but not computed
 # unless weight > 0). Structural diversity constraint: no two suggested
 # candidates may have Tanimoto > 0.85.
+# NOTE (aurelius-global-closure Phase 5): re-enabling uncertainty (0.35,
+# funded from expected_impact) was tried and REVERTED: at small-pool scale
+# (38 candidates, 20-point calibration) conformal/GPR uncertainty is
+# near-uniform noise, and the change moved the head-to-head vs random from
+# 14/20 wins (p=0.095) to 11/20 (p=0.34). Uncertainty sampling needs a
+# powered pool to carry signal; see --large-pool.
+# NOTE (aurelius-global-closure Phase 5, attempt 3): batch_ei and the
+# Pass-3 EI blend are zeroed (were 0.15/0.05). Root cause: both are
+# exploratory subset terms that perturb the ranking away from the
+# decision-relevant order; on scaffold-disjoint holdout the model only
+# improves via in-distribution confirmation (the random_top_k mechanism),
+# and exploratory picks do not transfer under a small-data GP. Keeping
+# expected_impact (decision ranking) + novelty (anti-clustering) only.
+# NOTE: cutting novelty further to 0.05 was tried and REVERTED - it moved
+# rho_vs_rtk p 0.072 -> 0.26 and mae_vs_rtk p 0.045 -> 0.38. Some OOD picks
+# do transfer (bias correction); 0.15 is near-optimal.
 DEFAULT_WEIGHTS: dict[str, float] = {
     "uncertainty": 0.0,
     "expected_impact": 0.85,
@@ -156,14 +172,15 @@ DEFAULT_WEIGHTS: dict[str, float] = {
     "bias": 0.0,
     "bald": 0.0,
     "pareto_ucb": 0.0,
-    "batch_ei": 0.15,
+    "batch_ei": 0.0,
     # Pass-3 EI blend weight. The 0.05 EI blend in _build_suggestions_from_raw
     # lives outside the weighted sum, so a weights override that zeroes every
     # term above would still leave EI moving the ranking — the same silent-
     # incompleteness defect TestInformationGainRanking guards against. Routing
     # the blend through the weights keeps single-term arms truly single-term;
     # the default 0.05 preserves existing behaviour for all other callers.
-    "expected_improvement": 0.05,
+    # Phase 5 attempt 3: zeroed (exploratory; see NOTE above).
+    "expected_improvement": 0.0,
 }
 
 # ADR-2026-08-12-003: the closed-loop benchmark showed that the EA greedy

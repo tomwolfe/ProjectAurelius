@@ -3,36 +3,30 @@
   "seed": 42,
   "n_generations": 3,
   "batch_size": 24,
-  "wall_seconds": 8.745,
+  "wall_seconds": 8.667,
   "pipeline_init_seconds": 0.004,
   "per_generation": [
     {
       "generation": 1,
       "n_evaluated": 23,
       "best": 100.0,
-      "record_overhead_s": 0.0082
+      "record_overhead_s": 0.009
     },
     {
       "generation": 2,
       "n_evaluated": 24,
       "best": 100.0,
-      "record_overhead_s": 0.01
-    },
-    {
-      "generation": 3,
-      "n_evaluated": 12,
-      "best": 99.92,
-      "record_overhead_s": 0.0049
+      "record_overhead_s": 0.0098
     },
     {
       "generation": 3,
       "n_evaluated": 24,
       "best": 100.0,
-      "record_overhead_s": 0.0173
+      "record_overhead_s": 0.0155
     }
   ],
-  "n_screened": 129,
-  "throughput_mols_per_sec": 14.752,
+  "n_screened": 124,
+  "throughput_mols_per_sec": 14.3064,
   "best_score": 100.0,
   "xtb_calls": 0,
   "xtb_cache_hits": 0,
@@ -43,34 +37,34 @@
   "tier0_prefilter_inits": 1,
   "stage_profile": {
     "generate": {
-      "total_s": 0.3797,
+      "total_s": 0.4444,
       "calls": 3,
-      "mean_s_per_call": 0.1266,
-      "share": 0.0434
+      "mean_s_per_call": 0.1481,
+      "share": 0.0513
     },
     "filter": {
-      "total_s": 0.0057,
-      "calls": 4,
-      "mean_s_per_call": 0.0014,
+      "total_s": 0.0056,
+      "calls": 3,
+      "mean_s_per_call": 0.0019,
       "share": 0.0007
     },
     "evaluate": {
-      "total_s": 7.9491,
-      "calls": 4,
-      "mean_s_per_call": 1.9873,
-      "share": 0.909
+      "total_s": 8.1544,
+      "calls": 3,
+      "mean_s_per_call": 2.7181,
+      "share": 0.9408
     },
     "select": {
-      "total_s": 0.1367,
-      "calls": 4,
-      "mean_s_per_call": 0.0342,
-      "share": 0.0156
+      "total_s": 0.0989,
+      "calls": 3,
+      "mean_s_per_call": 0.033,
+      "share": 0.0114
     },
     "record": {
-      "total_s": 0.0405,
-      "calls": 4,
-      "mean_s_per_call": 0.0101,
-      "share": 0.0046
+      "total_s": 0.0343,
+      "calls": 3,
+      "mean_s_per_call": 0.0114,
+      "share": 0.004
     }
   },
   "note": "Baseline before any optimization. Do not optimize without this baseline.",

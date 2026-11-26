@@ -653,6 +653,13 @@ def check_tolerances(results: dict) -> tuple[bool, list[str]]:
         from aurelius.scoring.oracle import reduction as _R
         if any((o.name == 'li_solvation_reward' for o in _OBJECTIVES)):
             failures.append('Donor number still in pipeline scoring: li_solvation_reward must be removed (no silent de-rate)')
+        try:
+            from aurelius.agent.selection import _COMPOSITE_WEIGHTS as _W2
+            _it = _W2.get('ionic_transport', {})
+            if _it.get('li_solvation_proxy', 1.0) != 0.0:
+                failures.append('Donor number still in NSGA-II ranking: ionic_transport li_solvation_proxy weight must be 0.0 (no silent use via composite)')
+        except Exception as exc:
+            failures.append(f'Composite-weight introspection failed: {exc}')
         if _R._EA_SOLUTION_CALIBRATION != (1.0, 0.0):
             _n_sol = len(_R.load_experimental_ea_solution())
             if _n_sol <= 10:

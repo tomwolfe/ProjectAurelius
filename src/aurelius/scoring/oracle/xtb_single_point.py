@@ -199,7 +199,11 @@ class XTBSinglePointOracle:
                 source="parse_failure",
             )
         result.cpu_seconds = round(time.perf_counter() - start, 4)
-        self._persist()
+        # Perf Tier 1: no per-cold-call _persist() here (a full JSON dump per
+        # single point). Persistence is flush-once-per-generation by the
+        # caller (DiscoveryLoop._xtb_single_point_gate) or via flush().
+        # Cache content semantics are unchanged: the same keys/values
+        # accumulate in memory and converge to the same file entries.
         return result
 
     @staticmethod

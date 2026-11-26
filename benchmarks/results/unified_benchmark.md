@@ -1,7 +1,7 @@
 # Unified Benchmark Report
 
 **Status**: ✅ PASS
-**Generated**: 2026-11-19 01:55:19
+**Generated**: 2026-11-26 13:40:57
 
 ## Tolerances
 ### Orbital
@@ -43,20 +43,20 @@
 ## Results
 ### Orbital (Leakage-Aware)
 #### All (n=72)
-- TOM: ρ=+0.2044, MAE=1.3117 eV
+- TOM: ρ=+0.1995, MAE=1.1863 eV
 - LPM: ρ=+0.5561, MAE=0.3855 eV
 
 #### Seen (n=27)
-- TOM: ρ=+0.5422, MAE=0.5143 eV
+- TOM: ρ=+0.5365, MAE=0.5043 eV
 - LPM: ρ=+0.8487, MAE=0.2483 eV
 
 #### Unseen (n=45)
-- TOM: ρ=+0.1700, MAE=1.7901 eV
+- TOM: ρ=+0.1606, MAE=1.5955 eV
 - LPM: ρ=+0.4319, MAE=0.4678 eV
 
 #### Experimental IPs (NIST, no leakage)
 - LPM: ρ=+0.9399, MAE=0.3135 eV, 0.005s
-- TOM: ρ=+0.2557, MAE=3.7823 eV, 0.021s
+- TOM: ρ=+0.2648, MAE=3.8045 eV, 0.022s
 - Span: 8.48 eV, 81 distinct values
 
 ### Dielectric (Kirkwood-Fröhlich)
@@ -64,24 +64,24 @@
 - Commercial solvents (n=10): ρ=+0.9879, MAE=1.8016
 
 ### Bulk Properties (External Benchmark)
-- Dielectric: ρ=+0.6651, MAE=6.7748, n=99
-- Viscosity: ρ=+0.5624, MAE=1.4695, n=98
+- Dielectric: ρ=+0.7166, MAE=6.4232, n=99
+- Viscosity: ρ=+0.5736, MAE=1.5009, n=98
 - Donor_Number: ρ=+0.1885, MAE=18.6259, n=33
 
 ### Oracle vs ML Baseline (ECFP4+RF)
-- HOMO: Oracle ρ=+0.5680, RF ρ=+0.3872 ± 0.3172, gap=+0.1808 ✅
+- HOMO: Oracle ρ=+0.6332, RF ρ=+0.3872 ± 0.3172, gap=+0.2460 ✅
 - LUMO: Oracle ρ=+0.2744, RF ρ=+0.2947 ± 0.2352, gap=-0.0203 ✅
-- Dielectric: Oracle ρ=+0.6417, RF ρ=+0.6331 ± 0.1392, gap=+0.0085 ✅
-- Viscosity: Oracle ρ=+0.6359, RF ρ=+0.4207 ± 0.2293, gap=+0.2152 ✅
+- Dielectric: Oracle ρ=+0.7362, RF ρ=+0.6331 ± 0.1392, gap=+0.1030 ✅
+- Viscosity: Oracle ρ=+0.6535, RF ρ=+0.4207 ± 0.2293, gap=+0.2328 ✅
 - Donor Number: Oracle ρ=+0.2993, RF ρ=+0.3726 ± 0.3684, gap=-0.0733 ⚠️
 
 ### Discovery Metrics
-- Rediscovery rate (seeded-exact recovery, GATING): 68.8% (33/48 knowns recovered in the screened pool; target >=50%)
-- Rediscovery exact-match rate (gating number): 68.8% (33/48 exact SMILES)
-- Rediscovery coverage rate (transparency-only, top 25%): 7.5% (does not gate)
-- Novel scaffold ratio: 100.0% (target ≥80%)
-- Known mean score: 46.53
-- Top mean score: 85.52
-- Score gap: +38.99
+- Rediscovery rate MIN (seeded-exact recovery, GATING): 80.7% (33/48 knowns recovered in the screened pool; target >=50%)
+- Rediscovery exact-match rate MIN (gating number): 80.7% (33/48 exact SMILES)
+- Rediscovery coverage rate MIN (transparency-only, top 25%): 4.2% (does not gate)
+- Novel scaffold ratio MIN: 96.4% (target >=80%)
+- Known mean score MIN: 48.39
+- Top mean score MIN: 82.27
+- Score gap MIN: +33.88
 
 ## ✅ All Tolerances Met

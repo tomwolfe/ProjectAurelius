@@ -21,6 +21,12 @@ import numpy as np
 from rdkit import Chem
 
 from aurelius.agent.mutation.retrosynthetic import brics_retrosynthetic_depth
+# Perf Tier 1: memoize synthesis depth + grounding lookups per SMILES string.
+# Both are pure functions of the input molecule, hence of the SMILES string;
+# caching avoids recomputation when the same molecule is revisited across
+# generations. Bit-identical: same input -> same output.
+_SYNTH_DEPTH_CACHE: dict[str, int] = {}
+_GROUNDING_CACHE: dict[str, float] = {}
 from aurelius.constants import (
     AL_CORROSION_LUMO_THRESHOLD,
     AL_CORROSION_MIN_FLUORINE,
@@ -405,10 +411,15 @@ class AureliusPipeline:
         selection objective read the same value.
         """
         from aurelius.agent.mutation.brics import combined_grounding_score
+        key = ctx.smiles
+        if key in _GROUNDING_CACHE:
+            return _GROUNDING_CACHE[key]
         try:
-            return float(combined_grounding_score(ctx.mol))
+            result = float(combined_grounding_score(ctx.mol))
         except Exception:
-            return 0.0
+            result = 0.0
+        _GROUNDING_CACHE[key] = result
+        return result
 
     @staticmethod
     def _check_building_block_grounding(grounding: float) -> float:
@@ -491,7 +502,12 @@ class AureliusPipeline:
             except Exception:
                 sa_score = 5.0
             try:
-                synthesis_depth = brics_retrosynthetic_depth(ctx.mol)
+                depth_key = ctx.smiles
+                if depth_key in _SYNTH_DEPTH_CACHE:
+                    synthesis_depth = _SYNTH_DEPTH_CACHE[depth_key]
+                else:
+                    synthesis_depth = brics_retrosynthetic_depth(ctx.mol)
+                    _SYNTH_DEPTH_CACHE[depth_key] = synthesis_depth
             except Exception:
                 synthesis_depth = 3
             grounding = self._grounding_score(ctx)

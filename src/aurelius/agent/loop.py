@@ -70,6 +70,31 @@ if TYPE_CHECKING:
 log = logging.getLogger(__name__)
 
 
+# Perf Tier 1: memoize Murcko scaffold computation per SMILES string.
+# MurckoScaffoldSmiles(mol) is a pure function of the parsed molecule, hence
+# a pure function of the input SMILES string; caching by that string is
+# bit-identical (same input -> same output) and avoids recomputation when the
+# same molecule is revisited across generations.
+_MURCKO_CACHE: dict[str, str | None] = {}
+
+
+def _murcko_of(ctx: Any) -> str | None:
+    """Cached Murcko scaffold SMILES for a MoleculeContext (None on failure)."""
+    key = ctx.smiles
+    if key in _MURCKO_CACHE:
+        return _MURCKO_CACHE[key]
+    try:
+        if MurckoScaffold is None:
+            _MURCKO_CACHE[key] = None
+            return None
+        scaffold = MurckoScaffold.MurckoScaffoldSmiles(mol=ctx.mol)
+        result = scaffold if scaffold else None
+    except Exception:
+        result = None
+    _MURCKO_CACHE[key] = result
+    return result
+
+
 def _loop_sha_bucket(seed: int, tag: str, key: str, mod: int = 100) -> int:
     """Stateless hash bucket in [0, mod) keyed by (seed, tag, key)."""
     import hashlib
@@ -387,6 +412,16 @@ class DiscoveryLoop:
         self.all_results: list[ScreeningResult] = []
         self.discoveries: list[ScreeningResult] = []
         self.screened_smiles: set[str] = set()
+        # Perf Tier 1: incremental SMILES -> first-seen score dict. Every SMILES
+        # is screened at most once per run (screened_smiles dedupe in
+        # _filter_candidates), so first-result == only-result and this dict is
+        # exactly equivalent to scanning all_results per seed-pool member.
+        self._score_by_smi: dict[str, float] = {}
+        self._score_by_smi_n: int = 0
+        # Perf Tier 1: cached seed-pool ranking + incremental depth stats.
+        self._seed_rank_cache: tuple[tuple[str, ...], int, list[tuple[float, str]]] | None = None
+        self._depths: list[float] = []
+        self._depths_n: int = 0
 
         # Active learning budget tracking
         self._xtb_escalation_count: int = 0
@@ -399,6 +434,11 @@ class DiscoveryLoop:
         # reuse across generations instead of per-molecule/per-generation init.
         self.tier0_prefilter = Tier0Prefilter()
         self._xtb_pipeline: Any = None
+        # Perf Tier 1: one long-lived xTB single-point oracle per run, reused
+        # across generations instead of constructing (and reloading the disk
+        # cache for) a new one per generation. Flushed at most once per
+        # generation; cache file content converges to the same entries.
+        self._xtb_sp_oracle: Any = None
 
     @property
     def xtb_sp_report(self) -> dict[str, Any]:
@@ -1067,6 +1107,7 @@ class DiscoveryLoop:
         moves even when absolute scores stay low.
         """
         relative_bar = self._relative_evolution_bar(batch_scores)
+        existing = set(self.engine.seed_pool)
         for ctx, sc in zip(batch_contexts, batch_scores, strict=False):
             if is_mixture_smiles(ctx.smiles):
                 continue
@@ -1075,7 +1116,6 @@ class DiscoveryLoop:
             if not (is_absolute or is_relative):
                 continue
             smi = ctx.smiles
-            existing = set(self.engine.seed_pool)
             if smi not in existing:
                 self.engine.seed_pool.append(smi)
                 existing.add(smi)
@@ -1131,12 +1171,9 @@ class DiscoveryLoop:
             ctx = MoleculeContext.from_smiles(smi)
             if ctx is None:
                 continue
-            try:
-                scaffold = MurckoScaffold.MurckoScaffoldSmiles(mol=ctx.mol)
-                if scaffold:
-                    known_scaffolds.add(scaffold)
-            except Exception:
-                pass
+            scaffold = _murcko_of(ctx)
+            if scaffold:
+                known_scaffolds.add(scaffold)
         return known_scaffolds
 
     def _find_novel_scaffold_candidates(
@@ -1159,23 +1196,40 @@ class DiscoveryLoop:
             ctx = MoleculeContext.from_smiles(r.smiles)
             if ctx is None:
                 continue
-            try:
-                scaffold = MurckoScaffold.MurckoScaffoldSmiles(mol=ctx.mol)
-                if scaffold and scaffold not in known_scaffolds:
-                    novel_candidates.append((r.total_score, r.smiles, scaffold))
-            except Exception:
-                pass
+            scaffold = _murcko_of(ctx)
+            if scaffold and scaffold not in known_scaffolds:
+                novel_candidates.append((r.total_score, r.smiles, scaffold))
         novel_candidates.sort(key=lambda x: -x[0])
         return novel_candidates
 
+    def _sync_score_dict(self) -> None:
+        """Advance the incremental SMILES -> first-seen score dict.
+
+        First-result-wins: only SMILES not already present are inserted, which
+        exactly replicates the old ``[r for r in all_results if ...][0]``
+        scan given single-screening per run.
+        """
+        results = self.all_results
+        start = self._score_by_smi_n
+        if start < len(results):
+            d = self._score_by_smi
+            for r in results[start:]:
+                if r.smiles not in d:
+                    d[r.smiles] = r.total_score
+            self._score_by_smi_n = len(results)
+
     def _score_seed_pool(self) -> list[tuple[float, str]]:
         """Score each seed-pool molecule with its best available result, ascending."""
-        pool_scored = []
-        for smi in self.engine.seed_pool:
-            scored_results = [r for r in self.all_results if r.smiles == smi]
-            score = scored_results[0].total_score if scored_results else 0.0
-            pool_scored.append((score, smi))
+        self._sync_score_dict()
+        pool = self.engine.seed_pool
+        key = (tuple(pool), len(self.all_results))
+        cached = self._seed_rank_cache
+        if cached is not None and cached[0] == key[0] and cached[1] == key[1]:
+            return cached[2]
+        d = self._score_by_smi
+        pool_scored = [(d.get(smi, 0.0), smi) for smi in pool]
         pool_scored.sort(key=lambda x: x[0])
+        self._seed_rank_cache = (key[0], key[1], pool_scored)
         return pool_scored
 
     def _record_scaffolds(self, batch_contexts: list[MoleculeContext]) -> None:
@@ -1185,12 +1239,9 @@ class DiscoveryLoop:
         for ctx in batch_contexts:
             if is_mixture_smiles(ctx.smiles):
                 continue
-            try:
-                scaffold = MurckoScaffold.MurckoScaffoldSmiles(mol=ctx.mol)
-                if scaffold:
-                    scaffolds.append(scaffold)
-            except Exception:
-                continue
+            scaffold = _murcko_of(ctx)
+            if scaffold:
+                scaffolds.append(scaffold)
         if scaffolds:
             self.state.record_scaffolds(scaffolds)
 
@@ -1202,6 +1253,7 @@ class DiscoveryLoop:
     ) -> None:
         """Record batch results, update state, and evolve seeds/fragments."""
         batch_viable = sum(1 for s in batch_scores if s >= DISCOVERY_THRESHOLD)
+        self._sync_score_dict()
         self._evolve_seed_pool(batch_contexts, batch_scores)
         self._rotate_seed_pool(generation)
         # Basin-hop stall accounting: strict improvement moves the basin
@@ -1216,14 +1268,18 @@ class DiscoveryLoop:
             else:
                 self._basin_stall += 1
         self._record_scaffolds(batch_contexts)
-        self._record_scaffolds(batch_contexts)
         self.state.record_batch(batch_scores, batch_viable)
 
         mean_div = compute_pairwise_diversity(batch_contexts)
 
-        # Retrosynthetic depth statistics (W7)
-        depths = [r.synthesis_depth for r in self.all_results
-                  if r.synthesis_depth is not None and r.synthesis_depth > 0]
+        # Retrosynthetic depth statistics (W7) - incremental: self._depths
+        # mirrors [r.synthesis_depth for r in all_results if ...] exactly
+        # (same order, same filter) without rescanning every generation.
+        for r in self.all_results[self._depths_n:]:
+            if r.synthesis_depth is not None and r.synthesis_depth > 0:
+                self._depths.append(r.synthesis_depth)
+        self._depths_n = len(self.all_results)
+        depths = self._depths
         depth_msg = ""
         if depths:
             recent_depths = depths[-len(batch_contexts):] if len(depths) >= len(batch_contexts) else depths
@@ -1307,8 +1363,16 @@ class DiscoveryLoop:
 
         from aurelius.scoring.oracle.xtb_single_point import XTBSinglePointOracle
 
-        oracle = _LockedXTBSinglePointOracle(XTBSinglePointOracle())
+        if self._xtb_sp_oracle is None:
+            self._xtb_sp_oracle = _LockedXTBSinglePointOracle(XTBSinglePointOracle())
+        oracle = self._xtb_sp_oracle
         ranked = self._rank_by_xtb(contexts, scores, oracle._wrapped)
+        # Flush-once-per-generation: the in-memory cache accumulates across
+        # generations and is persisted here instead of per cold single point.
+        try:
+            oracle._persist()
+        except Exception:
+            pass
         # Top decile of xTB-ranked survivors is eligible for ORCA escalation;
         # the remainder is confirmed good enough by the SP alone.
         decile = max(1, len(ranked) // 10)

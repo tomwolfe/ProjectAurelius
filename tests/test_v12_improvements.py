@@ -484,7 +484,12 @@ class TestMutationKillPinsClosure:
         # TOM-family LUMO gated out of ranking (fail-closed): electronic
         # stability ranks on LPM HOMO only, so -4.0 (exact pin preserved).
         assert got["electronic_stability"] == [-4.0]
-        assert got["ionic_transport"] == [4.4]
+        # Donor number gated OUT of ranking (fail-closed frozen bar:
+        # donor rho is transparency-only, must NOT be in pipeline
+        # scoring). ionic_transport = 0.5*dielectric + 0.5*(1/viscosity)
+        # + 0.0*li_solvation, so 0.5*10.0 + 0.5*0.5 + 0.0*1.0 = 5.25.
+        # The pre-gate-out value 4.4 (with 0.2 donor weight) is forbidden.
+        assert got["ionic_transport"] == [5.25]
 
     def test_selection_composite_synthetic_exact(self):
         from aurelius.agent.selection import build_npga2_composite_objectives

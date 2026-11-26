@@ -116,12 +116,35 @@ def _fp_to_numpy(fp: Any, n_bits: int = 2048) -> np.ndarray:
     return arr
 
 
+# Perf Tier 1: module-level memo caches keyed by SMILES string. Fingerprint
+# computation and Murcko scaffold extraction are pure functions of the input
+# SMILES, so caching is bit-identical (same input -> same output). Keyed by
+# the as-given SMILES string: same string always parses to the same mol.
+_FP_CACHE: dict[str, Any] = {}
+_SCAFFOLD_CACHE: dict[str, str | None] = {}
+
+
+def _cached_fp(ctx: MoleculeContext) -> Any:
+    """Memoized ECFP4 fingerprint for a MoleculeContext (read-only use)."""
+    key = ctx.smiles
+    fp = _FP_CACHE.get(key)
+    if fp is None:
+        fp = ctx.get_ecfp4()
+        _FP_CACHE[key] = fp
+    return fp
+
+
 def _adjusted_score(idx: int, scores: list[float], fps_list: list[Any], selected_fps: list[Any], diversity_lambda: float, sim_matrix: np.ndarray | None = None) -> float:
     """Compute diversity-penalised score for a candidate."""
     if not selected_fps:
         return scores[idx]
     if sim_matrix is not None:
-        max_sim = float(np.max(sim_matrix[idx, [fps_list.index(sfp) for sfp in selected_fps]]))
+        # Perf Tier 1: index map built ONCE per call instead of
+        # fps_list.index(sfp) (O(n) scan) per selected element per call.
+        # selected_fps elements are identical objects from fps_list, so
+        # id()-based lookup returns the exact same indices.
+        _pos = {id(fp): j for j, fp in enumerate(fps_list)}
+        max_sim = float(np.max(sim_matrix[idx, [_pos[id(sfp)] for sfp in selected_fps]]))
     else:
         fp = fps_list[idx]
         max_sim = max(_tanimoto_single(fp, sfp) for sfp in selected_fps)
@@ -182,6 +205,28 @@ def _grounding_weight(grounding: list[float] | None, i: int) -> float:
     return 1.0 - GROUNDING_SELECTION_LAMBDA * (1.0 - g)
 
 
+def _selected_max_sim(
+    i: int,
+    fps_list: list[Any],
+    selected_fps: list[Any],
+    sim_matrix: np.ndarray | None,
+    idx_map: dict[int, int] | None,
+) -> float:
+    """Max Tanimoto similarity of candidate ``i`` to the selected set.
+
+    ``idx_map`` maps ``id(fp)`` -> column in ``sim_matrix``; it is built once
+    per enclosing call because ``selected_fps`` elements are identical objects
+    from ``fps_list``, so id()-based lookup returns the exact same indices as
+    ``fps_list.index(sfp)``.
+    """
+    if not selected_fps:
+        return 0.0
+    if sim_matrix is not None:
+        assert idx_map is not None
+        return float(np.max(sim_matrix[i, [idx_map[id(sfp)] for sfp in selected_fps]]))
+    return max(_tanimoto_single(fps_list[i], sfp) for sfp in selected_fps)
+
+
 def _best_in_tournament(
     tournament: list[int],
     scores: list[float],
@@ -210,14 +255,16 @@ def _best_in_tournament(
     covered by ``known_electrolytes.json`` (novel-scaffold bonus, Gap 3).
     """
     tournament_adjusted_scores = {}
+    # Perf Tier 1: index map built ONCE per call instead of fps_list.index
+    # per tournament member. selected_fps elements are identical objects
+    # from fps_list (tournament_select appends fps_list[best_idx]), so
+    # id()-based lookup returns the exact same max_sim values.
+    _idx_map: dict[int, int] | None = None
+    if selected_fps and sim_matrix is not None:
+        _idx_map = {id(fp): j for j, fp in enumerate(fps_list)}
     for i in tournament:
         conf = confidences[i] if confidences and i < len(confidences) else 1.0
-        if selected_fps and sim_matrix is not None:
-            max_sim = float(np.max(sim_matrix[i, [fps_list.index(sfp) for sfp in selected_fps]]))
-        elif selected_fps:
-            max_sim = max(_tanimoto_single(fps_list[i], sfp) for sfp in selected_fps)
-        else:
-            max_sim = 0.0
+        max_sim = _selected_max_sim(i, fps_list, selected_fps, sim_matrix, _idx_map)
 
         base_score = scores[i] * conf * (1.0 - diversity_lambda * max_sim)
         base_score *= _grounding_weight(grounding, i)
@@ -379,7 +426,8 @@ def tournament_select(
 
     _seed = int(rng_seed)
     _legacy_rng = _tournament_legacy_rng(rng_seed)
-    fps_list = [ctx.get_ecfp4() for ctx in contexts]
+    # Perf Tier 1: memoized fingerprints (pure function of SMILES string).
+    fps_list = [_cached_fp(ctx) for ctx in contexts]
 
     # Pre-compute pairwise similarity matrix with batch Tanimoto
     sim_matrix = batch_tanimoto(fps_list)
@@ -458,17 +506,27 @@ def _scaffold_specific_or_self(ctx: MoleculeContext) -> str | None:
     (e.g. ethanol ``CCO`` and acetonitrile ``CC#N`` both generify to ``CCC``),
     which would falsely mark innocent candidates as known-scaffold families.
     Acyclic molecules are identified by their canonical SMILES instead.
+
+    Perf Tier 1: memoized by SMILES string (pure function of input).
     """
     if ctx is None or ctx.mol is None:
         return
+    key = ctx.smiles
+    if key in _SCAFFOLD_CACHE:
+        return _SCAFFOLD_CACHE[key]
     try:
         from rdkit.Chem.Scaffolds import MurckoScaffold
         scaffold = MurckoScaffold.MurckoScaffoldSmiles(mol=ctx.mol)
         if scaffold:
+            _SCAFFOLD_CACHE[key] = scaffold
             return scaffold
-        return Chem.MolToSmiles(ctx.mol)
+        result = Chem.MolToSmiles(ctx.mol)
+        _SCAFFOLD_CACHE[key] = result
+        return result
     except Exception:
-        return Chem.MolToSmiles(ctx.mol)
+        result = Chem.MolToSmiles(ctx.mol)
+        _SCAFFOLD_CACHE[key] = result
+        return result
 
 
 def compute_pairwise_diversity(contexts: list[MoleculeContext]) -> float:
@@ -480,7 +538,8 @@ def compute_pairwise_diversity(contexts: list[MoleculeContext]) -> float:
     if len(contexts) < 2:
         return 0.0
 
-    fps = [ctx.get_ecfp4() for ctx in contexts]
+    # Perf Tier 1: memoized fingerprints (pure function of SMILES string).
+    fps = [_cached_fp(ctx) for ctx in contexts]
     sim_matrix = batch_tanimoto(fps)
     n = sim_matrix.shape[0]
     # Mean of upper triangle (excluding diagonal)
@@ -505,16 +564,22 @@ minimisation internally; ``"max"`` objectives are negated before comparison.
 # dimensionality of the search from 8 objectives to 4.
 #
 # Physical groupings (ADR-2026-08-07-05):
-#   1. ionic_transport        = dielectric × 0.4 + (1/viscosity) × 0.4 + li_solvation × 0.2
+#   1. ionic_transport        = dielectric × 0.5 + (1/viscosity) × 0.5
+#       (donor number REMOVED from scoring: unseen ρ ≈ 0.19, no silent
+#       use via the NSGA-II path - li_solvation_proxy weight pinned at 0.0
+#       with a fail-closed check in benchmark_unified.check_tolerances)
 #   2. electronic_stability   = homo × 1.0 (LPM HOMO only; TOM-family LUMO
 #       gated out - unseen ρ ≈ 0.07-0.09, fail-closed, see weights below)
 #   3. synthetic_accessibility = synthesis_depth × -0.5 (min) + grounding × 0.5 (max)
 #   4. chemical_complexity    = sa_score × -0.5 (min) + novelty × 0.5 (max)
 _COMPOSITE_WEIGHTS: dict[str, dict[str, float]] = {
     "ionic_transport": {
-        "dielectric_proxy": 0.4,
-        "viscosity_proxy_inv": 0.4,
-        "li_solvation_proxy": 0.2,
+        # Donor number gated out of ranking (fail-closed): li_solvation
+        # unseen ρ ≈ 0.19. Dielectric vs (1/viscosity) keeps its 1:1 ratio
+        # (0.5/0.5) so the remaining trade-off is unchanged in shape.
+        "dielectric_proxy": 0.5,
+        "viscosity_proxy_inv": 0.5,
+        "li_solvation_proxy": 0.0,
     },
     "electronic_stability": {
         # TOM-family LUMO gated out of ranking (fail-closed): raw TOM LUMO
@@ -545,11 +610,11 @@ def build_npga2_composite_objectives(
     Consolidates the high-dimensional objective space into four physically
     meaningful composite scores, each combining related properties:
 
-    1. ``ionic_transport`` - dielectric permittivity (max),
-       inverse viscosity (max), and Li+ solvation energy (max).
-       Physical justification: ionic conductivity σ ∝ ε/η where ε is the
-       dielectric constant and η is the viscosity. Li+ solvation modulates
-       the effective charge-carrier density.
+    1. ``ionic_transport`` - dielectric permittivity (max) and
+       inverse viscosity (max). Physical justification: ionic
+       conductivity σ ∝ ε/η where ε is the dielectric constant and η
+       is the viscosity. Donor number (Li+ solvation) is gated out of
+       ranking fail-closed (unseen ρ ≈ 0.19); its composite weight is 0.0.
 
     2. ``electronic_stability`` - HOMO energy (max, LPM HOMO only).
        TOM-family LUMO (and the LUMO-derived gap) are gated out of ranking
