@@ -159,6 +159,18 @@ theorem weightvec_mono (w1 w2 w3 w4 w5 w6 x1 x2 x3 x4 x5 x6 y1 : ℝ)
   have hm := mul_le_mul_of_nonneg_left h hw1
   linarith
 
+-- GC out-of-domain class penalty: the final clamp keeps every domain
+-- penalty in [0.75, 1.0], so OOD marking can only discount, never zero
+-- out or inflate a score.
+def oodClamp (p : ℝ) : ℝ := min 1 (max 0.75 p)
+
+theorem ood_penalty_bounds (p : ℝ) :
+    0.75 ≤ oodClamp p ∧ oodClamp p ≤ 1 := by
+  unfold oodClamp
+  constructor
+  · exact le_min (by norm_num) (le_max_left _ _)
+  · exact min_le_left _ _
+
 #print axioms ea_calibration_affine
 #print axioms born_solvation_pos
 #print axioms ea_bounds
@@ -173,3 +185,4 @@ theorem weightvec_mono (w1 w2 w3 w4 w5 w6 x1 x2 x3 x4 x5 x6 y1 : ℝ)
 #print axioms conformal_coverage
 #print axioms gc_xterm_bounds
 #print axioms weightvec_mono
+#print axioms ood_penalty_bounds

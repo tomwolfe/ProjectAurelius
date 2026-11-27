@@ -129,6 +129,32 @@ def build_from_simulator():
     _t1 = _W_RS * 1.0 + _W_DI * 2.0
     _t2 = _W_RS * 2.0 + _W_DI * 2.0
     assert _t1 <= _t2
+    # OOD class-penalty pin (fail-closed for ood_penalty_bounds): the
+    # Phase-3 out-of-domain multiplier lives in [0.75, 1.0]; in-domain
+    # molecules (DMC) are untouched; each demonstrated OOD class is
+    # flagged with a reason.
+    from aurelius.scoring.oracle.gc import (
+        _ood_class_penalty as _ood,
+        compute_gc_domain_penalty as _gcdp,
+    )
+    from aurelius.types import MoleculeContext as _MC2
+    _m_dmc, _ = _ood(_MC2.from_smiles("COC(=O)OC").mol, 0, 90.0)
+    assert _m_dmc == 1.0, f"DMC must stay in-domain: {_m_dmc}"
+    _p_dmc, _r_dmc = _gcdp(_MC2.from_smiles("COC(=O)OC"))
+    assert _p_dmc == 1.0 and _r_dmc == "within domain"
+    _m_fs, _w_fs = _ood(
+        _MC2.from_smiles("OCCS(=O)(=O)C(F)(F)F").mol, 3, 200.0)
+    assert _m_fs == 0.80 and any("sulfone" in _w for _w in _w_fs)
+    _m_p, _w_p = _ood(_MC2.from_smiles("COP(=O)(OC)OC").mol, 0, 140.0)
+    assert _m_p == 0.82 and any("phosphorus" in _w for _w in _w_p)
+    _m_a, _w_a = _ood(_MC2.from_smiles("O=CO").mol, 0, 46.0)
+    assert _m_a == 0.84 and any("carboxylic" in _w for _w in _w_a)
+    _m_g, _w_g = _ood(_MC2.from_smiles("OCCO").mol, 0, 62.0)
+    assert _m_g == 0.84 and any("polyol" in _w for _w in _w_g)
+    for _smi in ("COC(=O)OC", "OCCS(=O)(=O)C(F)(F)F",
+                 "COP(=O)(OC)OC", "O=CO", "OCCO"):
+        _pp, _ = _gcdp(_MC2.from_smiles(_smi))
+        assert 0.75 <= _pp <= 1.0, f"OOD clamp violated for {_smi}: {_pp}"
     _pin_oracle_invariants(R)
     return {"a_ea": A_EA, "b_ea": B_EA, "born_c": BORN_C}
 
@@ -531,6 +557,18 @@ theorem weightvec_mono (w1 w2 w3 w4 w5 w6 x1 x2 x3 x4 x5 x6 y1 : ℝ)
   have hm := mul_le_mul_of_nonneg_left h hw1
   linarith
 
+-- GC out-of-domain class penalty: the final clamp keeps every domain
+-- penalty in [0.75, 1.0], so OOD marking can only discount, never zero
+-- out or inflate a score.
+def oodClamp (p : ℝ) : ℝ := min 1 (max 0.75 p)
+
+theorem ood_penalty_bounds (p : ℝ) :
+    0.75 ≤ oodClamp p ∧ oodClamp p ≤ 1 := by
+  unfold oodClamp
+  constructor
+  · exact le_min (by norm_num) (le_max_left _ _)
+  · exact min_le_left _ _
+
 #print axioms ea_calibration_affine
 #print axioms born_solvation_pos
 #print axioms ea_bounds
@@ -545,6 +583,7 @@ theorem weightvec_mono (w1 w2 w3 w4 w5 w6 x1 x2 x3 x4 x5 x6 y1 : ℝ)
 #print axioms conformal_coverage
 #print axioms gc_xterm_bounds
 #print axioms weightvec_mono
+#print axioms ood_penalty_bounds
 """
 
 TEXT_TEMPLATE = """{a_num} * x / 1000 + ({b_num}) / 10000 = {a_num} * x / 1000 + ({b_num}) / 10000
