@@ -1,7 +1,7 @@
 # Unified Benchmark Report
 
-**Status**: ✅ PASS
-**Generated**: 2026-11-26 16:39:56
+**Status**: ❌ FAIL
+**Generated**: 2026-11-26 19:17:27
 
 ## Tolerances
 ### Orbital
@@ -56,7 +56,7 @@
 
 #### Experimental IPs (NIST, no leakage)
 - LPM: ρ=+0.9399, MAE=0.3135 eV, 0.005s
-- TOM: ρ=+0.2648, MAE=3.8045 eV, 0.022s
+- TOM: ρ=+0.2648, MAE=3.8045 eV, 0.023s
 - Span: 8.48 eV, 81 distinct values
 
 ### Dielectric (Kirkwood-Fröhlich)
@@ -84,4 +84,5 @@
 - Top mean score MIN: 82.27
 - Score gap MIN: +33.88
 
-## ✅ All Tolerances Met
+## ❌ CI Failures
+- mixture-math pin failures: ["synergy_defined requires binary blend, got 3 for ['C1COC(=O)O1', 'O=C1OCCO1', 'CC#N']"]

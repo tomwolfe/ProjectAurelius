@@ -1,187 +1,70 @@
 {
   "candidates": [
     {
-      "smiles": "CCOCC#N",
-      "score": 100.0,
+      "smiles": "COC(=O)OC.O=C1OCCO1",
+      "score": 82.1013858233264,
       "dielectric": null,
       "viscosity": null,
       "li_solv": null,
       "retro_depth": 2,
-      "scaffold": ""
+      "scaffold": "O=C1OCCO1"
     },
     {
-      "smiles": "COCC#N",
-      "score": 100.0,
+      "smiles": "CCOC(=O)OCC.O=C1OCCO1",
+      "score": 71.76012869784289,
       "dielectric": null,
       "viscosity": null,
       "li_solv": null,
       "retro_depth": 2,
-      "scaffold": ""
+      "scaffold": "O=C1OCCO1"
     },
     {
-      "smiles": "N#CCOC(F)(F)F",
-      "score": 100.0,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "N#CF",
-      "score": 100.0,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "N#CCOCOC(F)(F)F",
-      "score": 99.99,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "COCOCC#N",
-      "score": 99.99,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "CCOCS(=O)(=O)F",
-      "score": 99.97,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "CS(=O)(=O)COCC#N",
-      "score": 99.92,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "N#CCOCS(=O)(=O)CF",
-      "score": 99.92,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "COC(=O)OCS(C)(=O)=O",
-      "score": 99.64,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "CCOCS(=O)(=O)CF",
-      "score": 99.5056659231796,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "CCS(C)(=O)=O",
-      "score": 97.60158371565873,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "COC(=O)OCS(=O)(=O)CF",
-      "score": 96.58702707146762,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "COCS(C)(=O)=O",
-      "score": 95.67982845710958,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "N#CCOCS(=O)(=O)F",
-      "score": 94.20367143426108,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
-    },
-    {
-      "smiles": "CS(=O)(=O)COC(F)(F)F",
-      "score": 93.9140997419354,
+      "smiles": "CS(C)(=O)=O.O=C1OCCO1",
+      "score": 68.18018619926671,
       "dielectric": null,
       "viscosity": null,
       "li_solv": null,
       "retro_depth": 5,
-      "scaffold": ""
+      "scaffold": "O=C1OCCO1"
     },
     {
-      "smiles": "CC(C)OCS(=O)(=O)F",
-      "score": 93.86323881742148,
+      "smiles": "O=C1OCCO1.O=C1OCCO1",
+      "score": 64.14895590357006,
       "dielectric": null,
       "viscosity": null,
       "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
+      "retro_depth": 5,
+      "scaffold": "O=C1OCCO1.O=C1OCCO1"
     },
     {
-      "smiles": "CCOCS(C)(=O)=O",
-      "score": 93.18863825708658,
+      "smiles": "O=C1OCC(F)O1.O=C1OCCO1",
+      "score": 61.54038788648485,
       "dielectric": null,
       "viscosity": null,
       "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
+      "retro_depth": 5,
+      "scaffold": "O=C1OCCO1.O=C1OCCO1"
     },
     {
-      "smiles": "COCCOCS(C)(=O)=O",
-      "score": 91.68425923731606,
+      "smiles": "O=C1C=CC2(CO2)O1",
+      "score": 60.82156374696749,
       "dielectric": null,
       "viscosity": null,
       "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
+      "retro_depth": 5,
+      "scaffold": "O=C1C=CC2(CO2)O1"
     },
     {
-      "smiles": "CC(C)OCS(=O)(=O)CF",
-      "score": 90.51107853914205,
+      "smiles": "CC#N.O=C1OCCO1.O=C1OCCO1",
+      "score": 57.045949548076806,
       "dielectric": null,
       "viscosity": null,
       "li_solv": null,
-      "retro_depth": 2,
-      "scaffold": ""
+      "retro_depth": 5,
+      "scaffold": "O=C1OCCO1.O=C1OCCO1"
     }
   ],
-  "count": 20,
+  "count": 7,
   "provenance": {
     "generator": "scripts/build_validated_candidates.py",
     "seeds_tested": [
