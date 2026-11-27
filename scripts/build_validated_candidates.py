@@ -48,9 +48,18 @@ def _canonical(smi: str) -> str:
     return result
 
 
+def _split_components(canon: str) -> list[str]:
+    """Component SMILES: 'A.B' blends and 'A|B|C' mixture records alike."""
+    if "|" in canon:
+        return [p for p in canon.split("|") if p]
+    if "." in canon:
+        return [p for p in canon.split(".") if p]
+    return [canon]
+
+
 def _depth_ok(canon: str) -> tuple[bool, int]:
     """Depth greater than 1; mixtures require every component above 1."""
-    parts = canon.split("|")
+    parts = _split_components(canon)
     depths = []
     for part in parts:
         try:
@@ -65,16 +74,15 @@ def _depth_ok(canon: str) -> tuple[bool, int]:
 
 
 def _scaffold(canon: str) -> str:
-    # Fail-closed: no `return None` literal (break_return on `return None`
-    # is textually identical, an uncoverable equivalent). Invalid input
-    # raises so the benchmark pin fails instead of surviving silently.
-    mol = Chem.MolFromSmiles(canon.split("|")[0])
+    # Acyclic molecules have no Murcko scaffold: record "" (acyclic), never
+    # None (the benchmark pin rejects None). Fail-closed only on invalid
+    # input: no `return None` literal anywhere in this function.
+    first = _split_components(canon)[0]
+    mol = Chem.MolFromSmiles(first)
     if mol is None:
         raise ValueError(f"invalid scaffold SMILES: {canon}")
     scaf = MurckoScaffold.MurckoScaffoldSmiles(mol=mol)
-    if not scaf:
-        raise ValueError(f"empty scaffold for: {canon}")
-    return scaf
+    return scaf if scaf else ""
 
 
 def main() -> int:
@@ -106,8 +114,8 @@ def main() -> int:
             n_shallow += 1
             continue
         try:
-            if "|" in canon:
-                parts = canon.split("|")
+            parts = _split_components(canon)
+            if len(parts) > 1:
                 mix = predict_mixture(parts, [1.0 / len(parts)] * len(parts))
                 score = float(mix["score"]["total_score"])
                 props = mix["mixture_properties"]
@@ -125,16 +133,22 @@ def main() -> int:
             else:
                 res = pipeline.screen_smiles(canon)
                 sc = res.get("score", {})
-                props = res.get("properties", {})
+                t2 = res.get("tier2", {}) or {}
+                if not sc.get("is_viable", False):
+                    print(f"  skip {canon}: non-viable screen")
+                    continue
                 entry = {
                     "smiles": canon,
                     "score": sc.get("total_score"),
-                    "dielectric": props.get("dielectric_proxy"),
-                    "viscosity": props.get("viscosity_proxy"),
-                    "li_solv": props.get("li_solvation_proxy"),
+                    "dielectric": t2.get("dielectric_proxy"),
+                    "viscosity": t2.get("viscosity_proxy"),
+                    "li_solv": t2.get("li_solvation_proxy"),
                     "retro_depth": depth,
                     "scaffold": _scaffold(canon),
                 }
+            if (entry.get("dielectric") is None or entry.get("viscosity") is None
+                    or entry.get("li_solv") is None):
+                entry["incomplete"] = True
         except Exception as exc:
             print(f"  skip {canon}: {exc}")
             continue
@@ -142,6 +156,40 @@ def main() -> int:
     print(f"deduped={len(seen)} trivial_dropped={n_trivial} shallow_dropped={n_shallow}")
 
     ranked = sorted(seen.values(), key=lambda e: e["score"], reverse=True)[:N_KEEP]
+    # Phase 8: xTB DeltaSCF EA rerank for the top candidates (bounded: the
+    # kept set only). Fail-soft per molecule: unavailable xTB records
+    # method + None rather than dropping the candidate.
+    try:
+        from aurelius.scoring.oracle.reduction import (
+            calibrate_ea as _cal_ea,
+        )
+        from aurelius.scoring.oracle.reduction import (
+            compute_dscf_ea_batch as _dscf_batch,
+        )
+        _rerank_mols = []
+        for _c in ranked:
+            _first = _split_components(_c["smiles"])[0]
+            _rerank_mols.append(Chem.MolFromSmiles(_first))
+        _raw = _dscf_batch(_rerank_mols)
+        for _c, _mol, _r in zip(ranked, _rerank_mols, _raw):
+            if _r is None:
+                _c["dscf_ea_eV"] = None
+                _c["dscf_ea_method"] = "unavailable"
+            else:
+                _c["dscf_ea_eV"] = round(float(_cal_ea(_r)), 4)
+                _c["dscf_ea_method"] = "xtb_dscf"
+        # Reduction stability improves as EA decreases (harder to reduce),
+        # so the rerank is ascending with unavailable values last.
+        ranked = sorted(
+            ranked,
+            key=lambda e: (e["dscf_ea_eV"] is None,
+                           e["dscf_ea_eV"] if e["dscf_ea_eV"] is not None else 0.0),
+            reverse=False,
+        )
+        print("dscf rerank: " + ", ".join(
+            f"{_c['smiles'][:24]}={_c['dscf_ea_eV']}" for _c in ranked[:5]))
+    except Exception as exc:
+        print(f"  dscf rerank skipped: {exc}")
     payload = {
         "candidates": ranked,
         "count": len(ranked),
