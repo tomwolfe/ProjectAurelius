@@ -1687,6 +1687,59 @@ def predict_mixture_viscosity_nonideal(
     return math.exp(ln_ideal + excess)
 
 
+def pairwise_defined_synergy(
+    ds: list[float], vs: list[float], ls: list[float], fracs: list[float]
+) -> dict[str, float]:
+    """Pairwise-sum defined synergy for N-component (N > 2) mixtures.
+
+    Each pair contributes its binary excess scaled by the pair's combined
+    fraction. Binary mixtures use ``defined_mixture_synergy`` directly.
+    """
+    pair_excess: dict[str, float] = {
+        "dielectric_proxy": 0.0, "viscosity_proxy": 0.0,
+        "li_solvation_proxy": 0.0}
+    n = len(ds)
+    for i in range(n):
+        for j in range(i + 1, n):
+            fij = fracs[i] + fracs[j]
+            if fij <= 0:
+                continue
+            pair = defined_mixture_synergy(
+                ds[i], ds[j], vs[i], vs[j], ls[i], ls[j], fracs[i] / fij)
+            for k in pair:
+                pair_excess[k] += round(pair[k] * fij, 4)
+    return {k: round(v, 4) for k, v in pair_excess.items()}
+
+
+def defined_mixture_synergy(
+    d1: float, d2: float, v1: float, v2: float,
+    ls1: float, ls2: float, frac1: float = 0.5,
+) -> dict[str, float]:
+    """Defined mixture synergy: mixture property minus the fraction-weighted
+    sum of pure components (excess over ideal mixing).
+
+    Unlike the Margules-style ``mixture_synergy_bonus`` score bonus, this is
+    a per-property excess in physical units: positive means the mixture
+    over-delivers the linear blend for that property, negative means it
+    under-delivers. Uses the non-ideal mixing models against the ideal
+    (linear / log-linear / additive) rules. Binary mixtures only; the
+    discovery loop generates binary blends.
+    """
+    f2 = 1.0 - frac1
+    d_ideal = frac1 * d1 + f2 * d2
+    ln_ideal = frac1 * math.log(max(v1, 0.001)) + f2 * math.log(max(v2, 0.001))
+    v_ideal = math.exp(ln_ideal)
+    ls_ideal = frac1 * ls1 + f2 * ls2
+    return {
+        "dielectric_proxy": round(
+            predict_mixture_dielectric_nonideal(d1, d2, frac1) - d_ideal, 4),
+        "viscosity_proxy": round(
+            predict_mixture_viscosity_nonideal(v1, v2, frac1) - v_ideal, 4),
+        "li_solvation_proxy": round(
+            predict_mixture_li_solvation_nonideal(ls1, ls2, frac1) - ls_ideal, 4),
+    }
+
+
 def predict_mixture_reduction_ea(
     ea1: float | None, ea2: float | None, frac1: float = 0.5
 ) -> float | None:

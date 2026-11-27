@@ -69,13 +69,13 @@
         "n": 88,
         "spearman_rho": 0.93991951111468,
         "mae": 0.31350594119269815,
-        "seconds": 0.0048
+        "seconds": 0.0049
       },
       "tom": {
         "n": 88,
         "spearman_rho": 0.2647723672012054,
         "mae": 3.804541751904921,
-        "seconds": 0.0224
+        "seconds": 0.0222
       },
       "n": 88,
       "span_eV": 8.48,
@@ -87,7 +87,7 @@
       "n": 55,
       "spearman_rho": 0.9339634554812198,
       "mae": 3.2583742807884852,
-      "seconds": 0.0079,
+      "seconds": 0.0078,
       "max_err": 43.0976,
       "p95_err": 12.4903
     },
@@ -1994,6 +1994,83 @@
         6.0,
         4.2657
       ]
-    }
+    },
+    "synergy_defined": [
+      {
+        "dielectric_proxy": -9.4222,
+        "viscosity_proxy": 0.1042,
+        "li_solvation_proxy": 0.0093
+      },
+      {
+        "dielectric_proxy": -9.4993,
+        "viscosity_proxy": 0.1177,
+        "li_solvation_proxy": 0.0076
+      },
+      {
+        "dielectric_proxy": 0.0,
+        "viscosity_proxy": 0.2675,
+        "li_solvation_proxy": 0.0
+      },
+      {
+        "dielectric_proxy": -0.0249,
+        "viscosity_proxy": 0.3062,
+        "li_solvation_proxy": 0.0056
+      },
+      {
+        "dielectric_proxy": -4.0341,
+        "viscosity_proxy": 0.1277,
+        "li_solvation_proxy": 0.011
+      },
+      {
+        "dielectric_proxy": -2.8172,
+        "viscosity_proxy": 0.2564,
+        "li_solvation_proxy": 0.0
+      },
+      {
+        "dielectric_proxy": -3.9866,
+        "viscosity_proxy": 0.4271,
+        "li_solvation_proxy": 0.0402
+      },
+      {
+        "dielectric_proxy": -9.4993,
+        "viscosity_proxy": 0.1177,
+        "li_solvation_proxy": 0.0076
+      },
+      {
+        "dielectric_proxy": -0.0041,
+        "viscosity_proxy": 0.0458,
+        "li_solvation_proxy": 0.0001
+      },
+      {
+        "dielectric_proxy": -9.4222,
+        "viscosity_proxy": 0.1042,
+        "li_solvation_proxy": 0.0093
+      },
+      {
+        "dielectric_proxy": -9.4002,
+        "viscosity_proxy": 0.1096,
+        "li_solvation_proxy": 0.0085
+      },
+      {
+        "dielectric_proxy": -8.8978,
+        "viscosity_proxy": 0.1255,
+        "li_solvation_proxy": 0.0004
+      },
+      {
+        "dielectric_proxy": -0.2252,
+        "viscosity_proxy": 0.3642,
+        "li_solvation_proxy": 0.0063
+      },
+      {
+        "dielectric_proxy": -7.1084,
+        "viscosity_proxy": 0.1401,
+        "li_solvation_proxy": 0.0018
+      },
+      {
+        "dielectric_proxy": -0.001,
+        "viscosity_proxy": 0.0644,
+        "li_solvation_proxy": 0.008
+      }
+    ]
   }
 }

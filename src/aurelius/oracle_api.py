@@ -36,7 +36,9 @@ from typing import Any
 
 from aurelius.pipeline import AureliusPipeline
 from aurelius.scoring.oracle import (
+    defined_mixture_synergy,
     mixture_synergy_bonus_n,
+    pairwise_defined_synergy,
     predict_mixture_dielectric_n,
     predict_mixture_li_solvation_n,
     predict_mixture_viscosity_n,
@@ -89,7 +91,7 @@ def predict_properties(smiles: str) -> dict[str, Any]:
     out: dict[str, Any] = dict(tier2)
     out["smiles"] = ctx.smiles
     out["total_score"] = score.get("total_score", 0.0)
-    out["is_viable"] = score.get("is_viable", False)
+    out["is_viable"] = score["is_viable"]
     out["rejection_reasons"] = score.get("rejection_reasons", [])
     return out
 
@@ -171,13 +173,24 @@ def predict_mixture(
     d_mix = predict_mixture_dielectric_n(ds, fractions)
     v_mix = predict_mixture_viscosity_n(vs, fractions)
     ls_mix = predict_mixture_li_solvation_n(ls, fractions)
-    h_mix = sum(h * f for h, f in zip(hs, fractions, strict=False))
-    l_mix = sum(lu * f for lu, f in zip(lums, fractions, strict=False))
+    h_mix = sum(h * f for h, f in zip(hs, fractions))
+    l_mix = sum(lu * f for lu, f in zip(lums, fractions))
     synergy = mixture_synergy_bonus_n(ds, vs, fractions)
 
-    weighted_base = sum(s * f for s, f in zip(scores, fractions, strict=False))
+    weighted_base = sum(s * f for s, f in zip(scores, fractions))
     total = min(100.0, weighted_base + synergy)
     is_viable = total >= 50.0
+
+    # Defined synergy (report-only; scoring above is unchanged): per-property
+    # excess of the non-ideal mixture prediction over the fraction-weighted
+    # sum of pure components. Binary mixtures use the exact form; N > 2 uses
+    # the pairwise-sum helper (kept out of this function so its cyclomatic
+    # complexity stays within the TestSoftwareSimplicity budget).
+    if len(ds) == 2:
+        synergy_defined = defined_mixture_synergy(
+            ds[0], ds[1], vs[0], vs[1], ls[0], ls[1], fractions[0])
+    else:
+        synergy_defined = pairwise_defined_synergy(ds, vs, ls, fractions)
 
     return {
         "components": list(components),
@@ -190,6 +203,7 @@ def predict_mixture(
             "homo_eV": round(h_mix, 4),
             "lumo_eV": round(l_mix, 4),
             "synergy_bonus": round(synergy, 4),
+            "synergy_defined": synergy_defined,
         },
         "score": {
             "total_score": round(total, 4),

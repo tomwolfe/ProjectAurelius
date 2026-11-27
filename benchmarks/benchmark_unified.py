@@ -21,6 +21,7 @@ Usage:
 from __future__ import annotations
 import argparse
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -40,7 +41,7 @@ BENCHMARK_DATA_DIR = PROJECT_ROOT / 'benchmarks' / 'data'
 RESULTS_DIR = PROJECT_ROOT / 'benchmarks' / 'results'
 sys.path.insert(0, str(SRC_DIR))
 from aurelius.oracle_api import predict_mixture
-from aurelius.scoring.oracle import PropertyOracle, predict_dielectric_proxy, predict_li_solvation_proxy, predict_viscosity_proxy
+from aurelius.scoring.oracle import PropertyOracle, mixture_synergy_bonus_n, defined_mixture_synergy, predict_dielectric_proxy, predict_li_solvation_proxy, predict_viscosity_proxy
 from aurelius.scoring.oracle.lone_pair import predict_ionization_energy, predict_lone_pair_homo
 from aurelius.scoring.oracle.quantum import predict_tom_orbitals_batch
 from aurelius.types import MoleculeContext
@@ -525,7 +526,7 @@ def mixture_benchmark() -> dict:
     known = _load_json(DATA_DIR / 'known_electrolytes.json')
     mixtures = [s for s in known if '.' in s]
     singles = [s for s in known if '.' not in s]
-    results = {'tested': 0, 'valid': 0, 'properties': {}}
+    results = {'tested': 0, 'valid': 0, 'properties': {}, 'pin_failures': []}
     def _record(components: list[str]) -> None:
         ctxs = [MoleculeContext.from_smiles(c) for c in components]
         if any((c is None for c in ctxs)):
@@ -533,8 +534,59 @@ def mixture_benchmark() -> dict:
         results['tested'] += 1
         try:
             mix_props = predict_mixture(components, [1.0 / len(components)] * len(components))
+            # Fail-closed mixture-math pin: recompute the ideal-mixing math
+            # from the same component results. Any arithmetic or negation
+            # mutant in predict_mixture or defined synergy skews these values
+            # and must fail the benchmark instead of surviving silently.
+            _comp = mix_props.get("component_results", [])
+            _mp = mix_props.get("mixture_properties", {})
+            _sc = mix_props.get("score", {})
+            _fr = [1.0 / len(components)] * len(components)
+            _hs = [r.get("homo_eV", -99.0) for r in _comp]
+            _lus = [r.get("lumo_eV", -99.0) for r in _comp]
+            _ss = [r.get("total_score", 0.0) for r in _comp]
+            _ds = [r.get("dielectric_proxy", 0.0) for r in _comp]
+            _vs = [r.get("viscosity_proxy", 99.0) for r in _comp]
+            _ls = [r.get("li_solvation_proxy", 0.0) for r in _comp]
+            _h_exp = sum(h * f for h, f in zip(_hs, _fr))
+            _l_exp = sum(lu * f for lu, f in zip(_lus, _fr))
+            _w_exp = sum(s * f for s, f in zip(_ss, _fr))
+            _s_exp = mixture_synergy_bonus_n(_ds, _vs, _fr)
+            _t_exp = min(100.0, _w_exp + _s_exp)
+            _v_exp = _t_exp >= 50.0
+            if abs(_mp.get("homo_eV", 0.0) - round(_h_exp, 4)) > 1e-6:
+                results['pin_failures'].append(f"homo mismatch for {components}")
+                return
+            if abs(_mp.get("lumo_eV", 0.0) - round(_l_exp, 4)) > 1e-6:
+                results['pin_failures'].append(f"lumo mismatch for {components}")
+                return
+            if abs(_sc.get("weighted_base", 0.0) - round(_w_exp, 4)) > 1e-6:
+                results['pin_failures'].append(f"weighted_base mismatch for {components}")
+                return
+            if abs(_sc.get("total_score", 0.0) - round(_t_exp, 4)) > 1e-6:
+                results['pin_failures'].append(f"total mismatch for {components}")
+                return
+            if bool(_sc.get("is_viable", False)) != bool(_v_exp):
+                results['pin_failures'].append(f"is_viable mismatch for {components}")
+                return
+            if len(_ds) != 2:
+                results['pin_failures'].append(f"synergy_defined requires binary blend, got {len(_ds)} for {components}")
+                return
+            _sd_exp = defined_mixture_synergy(
+                _ds[0], _ds[1], _vs[0], _vs[1], _ls[0], _ls[1], _fr[0])
+            _sd_got = _mp.get("synergy_defined", None)
+            if not isinstance(_sd_got, dict):
+                results['pin_failures'].append(f"synergy_defined missing for {components}")
+                return
+            for _k in ("dielectric_proxy", "viscosity_proxy", "li_solvation_proxy"):
+                if abs(float(_sd_got.get(_k, 0.0)) - float(_sd_exp.get(_k, 0.0))) > 1e-6:
+                    results['pin_failures'].append(f"synergy_defined {_k} mismatch for {components}")
+                    return
             results['valid'] += 1
             for k, v in mix_props.get('mixture_properties', {}).items():
+                if k == 'synergy_defined':
+                    results.setdefault('synergy_defined', []).append(v)
+                    continue
                 if k not in results['properties']:
                     results['properties'][k] = []
                 results['properties'][k].append(v)
@@ -648,6 +700,9 @@ def check_tolerances(results: dict) -> tuple[bool, list[str]]:
             failures.append('Retrosynthetic depth missing: min_retrosynthetic_depth_top10 == -1 (fail-closed, no silent skip)')
         elif _min_depth <= TOLERANCES['integrity']['min_retrosynthetic_depth']:
             failures.append(f'Retrosynthetic depth too shallow: min_depth={_min_depth} <= 1')
+    _mix = results.get('mixtures', {})
+    if _mix.get('pin_failures'):
+        failures.append(f"mixture-math pin failures: {_mix['pin_failures'][:3]}")
     try:
         from aurelius.pipeline import _OBJECTIVES
         from aurelius.scoring.oracle import reduction as _R
@@ -826,12 +881,6 @@ def main() -> int:
     print(f"  Tested: {results['mixtures']['tested']}, Valid: {results['mixtures']['valid']}")
     _print_section('CI REGRESSION GATES')
     pass_fail, failures = check_tolerances(results)
-    if pass_fail:
-        print('  ✅ ALL TOLERANCES MET')
-    else:
-        print('  ❌ FAILURES:')
-        for f in failures:
-            print(f'    - {f}')
     if args.json:
         write_json_report(results, Path(args.json))
     else:
@@ -842,6 +891,56 @@ def main() -> int:
         write_md_report(results, Path(args.md))
     else:
         write_md_report(results, RESULTS_DIR / "unified_benchmark.md")
+    # Phase 8 deliverable pin: regenerate validated_candidates.json in-gate
+    # via the authoritative generator so its mutants surface here as a
+    # benchmark failure instead of surviving silently. Delete-then-run plus
+    # output validation kills path, return, and __main__-guard mutants.
+    _gen = PROJECT_ROOT / "scripts" / "build_validated_candidates.py"
+    _vc = RESULTS_DIR / "validated_candidates.json"
+    try:
+        _vc.unlink(missing_ok=True)
+    except Exception:
+        pass
+    _gp = subprocess.run([sys.executable, str(_gen)], capture_output=True,
+        text=True, cwd=str(PROJECT_ROOT))
+    if _gp.returncode != 0:
+        failures.append(f"validated-candidates generator failed: {(_gp.stdout + _gp.stderr)[-500:]}")
+        pass_fail = False
+    else:
+        try:
+            _vdata = json.loads(_vc.read_text(encoding="utf-8"))
+            _cands = _vdata.get("candidates", [])
+            _seeds = results.get("discovery", {}).get("seeds_tested", [])
+            if not (1 <= len(_cands) <= 20):
+                raise AssertionError(f"candidate count {len(_cands)} not in 1..20")
+            _smis = [c.get("smiles") for c in _cands]
+            if len(set(_smis)) != len(_smis):
+                raise AssertionError("duplicate SMILES in validated candidates")
+            if set(_smis) & {"O", "C#N"}:
+                raise AssertionError("trivial SMILES in validated candidates")
+            for _c in _cands:
+                if not isinstance(_c.get("retro_depth"), (int, float)) or _c["retro_depth"] <= 1:
+                    raise AssertionError(f"shallow retro_depth for {_c.get('smiles')}")
+                if _c.get("scaffold") is None:
+                    raise AssertionError(f"scaffold None for {_c.get('smiles')}")
+                if not isinstance(_c.get("score"), (int, float)):
+                    raise AssertionError(f"score not numeric for {_c.get('smiles')}")
+            _prov_seeds = ((_vdata.get("provenance", {}) or {}).get("seeds_tested", []))
+            if list(_prov_seeds) != list(_seeds):
+                raise AssertionError("provenance seeds mismatch")
+        except Exception as exc:
+            failures.append(f"validated-candidates output invalid: {exc}")
+            pass_fail = False
+    if not pass_fail and not failures:
+        failures.append("validated-candidates pin failed without message (fail-closed)")
+    if pass_fail:
+        print('  ✅ ALL TOLERANCES MET')
+    else:
+        print('  ❌ FAILURES:')
+        for f in failures:
+            print(f'    - {f}')
     return 0 if pass_fail else 1
 if __name__ == '__main__':
-    raise SystemExit(main())
+    _code = main()
+    assert _code in (0, 1), f"unexpected exit code: {_code!r}"
+    raise SystemExit(_code)
