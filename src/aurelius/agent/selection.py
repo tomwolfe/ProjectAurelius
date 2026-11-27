@@ -759,7 +759,7 @@ def _compute_dominance_vectorized(adjusted: np.ndarray) -> tuple[list[set[int]],
         j_final = mx.logical_and(j_dominates, j_mask)
 
         i_final_np = np.array(i_final)
-        np.array(j_final)
+        j_final_np = np.array(j_final)
 
         dominates = [set[int]() for _ in range(n_pop)]
         dominated_count = np.zeros(n_pop, dtype=int)
@@ -769,6 +769,9 @@ def _compute_dominance_vectorized(adjusted: np.ndarray) -> tuple[list[set[int]],
                 if i_final_np[i, j]:
                     dominates[i].add(j)
                     dominated_count[j] += 1
+                elif j_final_np[i, j]:
+                    dominates[j].add(i)
+                    dominated_count[i] += 1
 
         return dominates, dominated_count
 
@@ -824,8 +827,12 @@ def _compute_dominance_mlx(adjusted: np.ndarray, n_pop: int) -> tuple[list[set[i
     i_strictly = mx.any(diff_matrix < 0, axis=2)
 
     i_final = mx.logical_and(mx.logical_and(i_better, i_strictly), mx.triu(mx.ones((n_pop, n_pop), dtype=mx.bool_), k=1))  # type: ignore[arg-type]
+    j_better = mx.all(-diff_matrix <= 0, axis=2)
+    j_strictly = mx.any(-diff_matrix < 0, axis=2)
+    j_final = mx.logical_and(mx.logical_and(j_better, j_strictly), mx.triu(mx.ones((n_pop, n_pop), dtype=mx.bool_), k=1))  # type: ignore[arg-type]
 
     i_final_np = np.array(i_final)
+    j_final_np = np.array(j_final)
 
     dominated_count = np.zeros(n_pop, dtype=int)
     dominates: list[set[int]] = [set() for _ in range(n_pop)]
@@ -834,6 +841,10 @@ def _compute_dominance_mlx(adjusted: np.ndarray, n_pop: int) -> tuple[list[set[i
     for i, j in zip(i_idx.tolist(), j_idx.tolist(), strict=False):
         dominates[i].add(j)
         dominated_count[j] += 1
+    ji_rows, ji_cols = np.where(j_final_np)
+    for i, j in zip(ji_rows.tolist(), ji_cols.tolist(), strict=False):
+        dominates[j].add(i)
+        dominated_count[i] += 1
     return dominates, dominated_count
 
 

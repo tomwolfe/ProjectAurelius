@@ -1,7 +1,7 @@
 # Unified Benchmark Report
 
 **Status**: ❌ FAIL
-**Generated**: 2026-11-26 19:17:27
+**Generated**: 2026-11-26 21:33:37
 
 ## Tolerances
 ### Orbital
@@ -56,7 +56,7 @@
 
 #### Experimental IPs (NIST, no leakage)
 - LPM: ρ=+0.9399, MAE=0.3135 eV, 0.005s
-- TOM: ρ=+0.2648, MAE=3.8045 eV, 0.023s
+- TOM: ρ=+0.2648, MAE=3.8045 eV, 0.024s
 - Span: 8.48 eV, 81 distinct values
 
 ### Dielectric (Kirkwood-Fröhlich)
@@ -78,11 +78,11 @@
 ### Discovery Metrics
 - Rediscovery rate MIN (seeded-exact recovery, GATING): 80.7% (33/48 knowns recovered in the screened pool; target >=50%)
 - Rediscovery exact-match rate MIN (gating number): 80.7% (33/48 exact SMILES)
-- Rediscovery coverage rate MIN (transparency-only, top 25%): 4.2% (does not gate)
-- Novel scaffold ratio MIN: 96.4% (target >=80%)
+- Rediscovery coverage rate MIN (transparency-only, top 25%): 2.1% (does not gate)
+- Novel scaffold ratio MIN: 96.3% (target >=80%)
 - Known mean score MIN: 48.39
-- Top mean score MIN: 82.27
-- Score gap MIN: +33.88
+- Top mean score MIN: 83.14
+- Score gap MIN: +34.75
 
 ## ❌ CI Failures
 - mixture-math pin failures: ["synergy_defined requires binary blend, got 3 for ['C1COC(=O)O1', 'O=C1OCCO1', 'CC#N']"]

@@ -53,18 +53,9 @@
       "li_solv": null,
       "retro_depth": 5,
       "scaffold": "O=C1C=CC2(CO2)O1"
-    },
-    {
-      "smiles": "CC#N.O=C1OCCO1.O=C1OCCO1",
-      "score": 57.045949548076806,
-      "dielectric": null,
-      "viscosity": null,
-      "li_solv": null,
-      "retro_depth": 5,
-      "scaffold": "O=C1OCCO1.O=C1OCCO1"
     }
   ],
-  "count": 7,
+  "count": 6,
   "provenance": {
     "generator": "scripts/build_validated_candidates.py",
     "seeds_tested": [
