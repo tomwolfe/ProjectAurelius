@@ -1,7 +1,7 @@
 # Unified Benchmark Report
 
 **Status**: ✅ PASS
-**Generated**: 2026-11-26 22:20:53
+**Generated**: 2026-11-26 23:42:25
 
 ## Tolerances
 ### Orbital
@@ -54,7 +54,7 @@
 
 #### Experimental IPs (NIST, no leakage)
 - LPM: ρ=+0.9399, MAE=0.3135 eV, 0.005s
-- TOM: ρ=+0.2648, MAE=3.8045 eV, 0.023s
+- TOM: ρ=+0.2648, MAE=3.8045 eV, 0.024s
 - Span: 8.48 eV, 81 distinct values
 
 ### Dielectric (Kirkwood-Fröhlich)
