@@ -112,6 +112,48 @@ def _load_cross_terms() -> list[tuple[str, str, float, str]]:
 _CROSS_TERMS: list[tuple[str, str, float, str]] = _load_cross_terms()
 
 
+def _ood_class_penalty(mol: Chem.Mol, n_f: int, mw: float) -> tuple[float, list[str]]:
+    """Phase 3 out-of-domain chemistry classes for the GC dielectric path.
+
+    Each class is demonstrated by multi-10s errors on held-out measurements
+    (external benchmark + verified set). The GC fragment-additivity model has
+    no calibrated parameters for these and the Kirkwood g-factor treatment
+    assumes aprotic, non-associated liquids. Returns (multiplier, reasons);
+    metadata only — point predictions are unchanged, so scores are unaffected.
+    """
+    mult = 1.0
+    why: list[str] = []
+    try:
+        if mol.HasSubstructMatch(Chem.MolFromSmarts("S(=O)(=O)")) and n_f >= 1:
+            mult *= 0.80
+            why.append(
+                "fluorinated sulfone/sulfonate outside GC dielectric "
+                "calibration (class errors 17-73 on held-out measurements)"
+            )
+        if any(a.GetAtomicNum() == 15 for a in mol.GetAtoms()):
+            mult *= 0.82
+            why.append(
+                "organophosphorus (phosphate/phosphonate/phosphite) outside "
+                "GC dielectric calibration (class errors 17-20 on held-out)"
+            )
+        if mol.HasSubstructMatch(Chem.MolFromSmarts("C(=O)[OH]")):
+            mult *= 0.84
+            why.append(
+                "carboxylic acid H-bond network outside GC calibration "
+                "(Kirkwood g>>1 unmodeled; e.g. formic acid err 43.1)"
+            )
+        n_oh = len(mol.GetSubstructMatches(Chem.MolFromSmarts("[OH]")))
+        if n_oh >= 2 and mw < 100:
+            mult *= 0.84
+            why.append(
+                "small polyol H-bond network outside GC calibration "
+                "(Kirkwood g>>1 unmodeled; e.g. ethylene glycol err 14.4)"
+            )
+    except Exception:
+        pass
+    return mult, why
+
+
 def compute_gc_domain_penalty(ctx: MoleculeContext) -> tuple[float, str]:
     """Compute domain-of-applicability penalty for GC predictions.
 
@@ -149,6 +191,12 @@ def compute_gc_domain_penalty(ctx: MoleculeContext) -> tuple[float, str]:
         rb_penalty = 0.85 + 0.15 / (1.0 + math.exp(0.3 * (ctx.rotatable_bonds - 20.0)))
         penalty *= rb_penalty
         reasons.append(f"excessive flexibility ({ctx.rotatable_bonds} rotatable bonds)")
+
+    # Phase 3: explicitly out-of-domain chemistry classes (metadata-only
+    # domain penalty; point predictions unchanged, no score impact).
+    _ood_mult, _ood_reasons = _ood_class_penalty(mol, n_f, ctx.mw)
+    penalty *= _ood_mult
+    reasons.extend(_ood_reasons)
 
     penalty = min(1.0, penalty)
     penalty = max(0.75, penalty)

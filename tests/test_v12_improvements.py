@@ -989,6 +989,50 @@ class TestMutationKillPins899942:
         assert (ok2 == _t) == _t
         assert (any("Solution EA" in f for f in fails2)) == _f
 
+    def test_tom_lumo_gate_out_negative_control(self, monkeypatch):
+        # Gate-level negative control: with TOM LUMO unseen missing the
+        # aspirational 0.30/0.60 bar, re-enabling the lumo/gap ranking
+        # weights (or restoring a lumo scoring objective) must fail the
+        # gate; the gated-out state must pass. Companion to the
+        # selection-level pin
+        # test_electronic_stability_homo_only_fail_closed.
+        import benchmarks.benchmark_unified as B
+        from aurelius.agent import selection as S
+        import aurelius.pipeline as P
+
+        results = {
+            "orbital": {
+                "unseen": {"tom_lumo": {"spearman_rho": 0.086, "mae": 0.9}},
+            },
+            "dielectric": {
+                "verified": {"mae": 0, "spearman_rho": 1.0, "max_err": 0, "p95_err": 0},
+                "commercial": {"mae": 0, "spearman_rho": 1.0},
+            },
+            "bulk_properties": {
+                "viscosity": {"spearman_rho": 1.0},
+                "donor_number": {"spearman_rho": 1.0},
+            },
+            "ml_baseline": {},
+            "discovery": {
+                "rediscovery_exact_rate": 0.6,
+                "novel_scaffold_ratio": 0.9,
+                "score_gap": 1.0,
+                "n_duplicates_top50": 0,
+                "trivial_hits_top50": [],
+                "min_retrosynthetic_depth_top10": 2,
+            },
+        }
+        ok, fails = B.check_tolerances(results)
+        assert ok is True
+        assert not any("TOM LUMO" in f for f in fails)
+
+        monkeypatch.setitem(
+            S._COMPOSITE_WEIGHTS["electronic_stability"], "lumo_eV", 1.0
+        )
+        ok2, fails2 = B.check_tolerances(results)
+        assert ok2 is False
+        assert any("TOM LUMO" in f for f in fails2)
+
     def test_mutate_mixture_fraction_perturb_exact_942(self):
         from aurelius.agent.mutation.engine import MutationEngine
 
