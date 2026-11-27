@@ -76,3 +76,42 @@ class TestGCCrossTerms:
         assert rho >= 0.0, (
             f"Dielectric Spearman rho = {rho:.4f}, expected >= 0.0"
         )
+
+
+class TestMutationKillPinsGC:
+    """Direct pins for gc.py mutants surviving the suite battery.
+
+    - gc.py:1254 arithmetic (Eyring ln_eta sum): exact viscosity pins the
+      operator chain; any Add/Sub swap moves DMC by >>1e-9.
+    - gc.py:1449 arithmetic (``*`` vs ``/``): exact ternary synergy pins
+      the Margules accumulation; the Div mutant inflates non_ideal.
+    - gc.py:1579 negate_compare (``n < 2`` vs ``>=``): the single-component
+      early return must report 'single component', not fall through to
+      the miscible verdict.
+    """
+
+    def test_viscosity_eyring_sum_exact(self):
+        from aurelius.scoring.oracle.gc import predict_viscosity_proxy
+
+        got = predict_viscosity_proxy(MoleculeContext.from_smiles("COC(=O)OC"))
+        assert abs(got - 0.30480173352970547) < 1e-9
+        # H-bond pin: the sampled arithmetic mutant negates the H-bond
+        # density term (invisible on aprotic DMC/isobutane); ethanol
+        # exposes it.
+        got_hb = predict_viscosity_proxy(MoleculeContext.from_smiles("CCO"))
+        assert abs(got_hb - 1.49196892317933) < 1e-9
+
+    def test_ternary_synergy_accumulation_exact(self):
+        from aurelius.scoring.oracle.gc import mixture_synergy_bonus_n
+
+        got = mixture_synergy_bonus_n([5.0, 1.0], [1.0, 2.0], [0.5, 0.5])
+        assert abs(got - 1.9356601717798214) < 1e-9
+
+    def test_single_component_miscibility_early_return(self):
+        from aurelius.scoring.oracle.gc import check_mixture_miscibility
+
+        ctx = MoleculeContext.from_smiles("CCO")
+        assert check_mixture_miscibility([ctx], [1.0]) == (
+            True, 0.0, "single component",
+        )
+

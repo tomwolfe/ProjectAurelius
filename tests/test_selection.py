@@ -694,6 +694,48 @@ def _valid_context(smiles: str) -> MoleculeContext:
     return ctx
 
 
+class TestMutationKillPinsSelection:
+    """Direct pins for mutants surviving the suite battery.
+
+    - selection.py:548 break_return (``return float(...)`` vs ``None``):
+      pairwise diversity must return a float in [0, 1].
+    - selection.py:1028 arithmetic (``+=`` vs ``-=``): crowding-distance
+      interior contributions must accumulate positively.
+    (selection.py:474 ``*=`` is a dead store — the penalized best_score
+    is never consumed downstream — so no behavioral pin can kill it;
+    left untouched per minimal-change discipline.)
+    """
+
+    def test_pairwise_diversity_returns_bounded_float(self):
+        from aurelius.agent.selection import batch_tanimoto, compute_pairwise_diversity
+
+        contexts = [_valid_context("CCO"), _valid_context("CCCO")]
+        got = compute_pairwise_diversity(contexts)
+        assert isinstance(got, float)
+        assert 0.0 <= got <= 1.0
+        # Exact pin: upper-triangle mean of the batch similarity matrix.
+        # The break_return mutant (None) fails the isinstance check above;
+        # the exact value pins the averaging convention.
+        fps = [c.get_ecfp4() for c in contexts]
+        expected = 1.0 - float(batch_tanimoto(fps)[0, 1])
+        assert got == expected
+
+    def test_crowding_distance_interior_positive(self):
+        from aurelius.agent.selection import (
+            _crowding_distance,
+            _crowding_distance_numpy,
+        )
+
+        objectives = [[0.0], [1.0], [2.0], [3.0]]
+        maximise = [True]
+        for fn in (_crowding_distance, _crowding_distance_numpy):
+            dist = fn([0, 1, 2, 3], np.array(objectives), np.array(maximise))
+            assert float(dist[0]) == float("inf")
+            assert float(dist[3]) == float("inf")
+            assert abs(float(dist[1]) - 2.0 / 3.0) < 1e-6
+            assert abs(float(dist[2]) - 2.0 / 3.0) < 1e-6
+
+
 def _tanimoto_similarity(fp_a, fp_b):
     from rdkit.DataStructs import TanimotoSimilarity
     return TanimotoSimilarity(fp_a, fp_b)

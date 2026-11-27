@@ -202,6 +202,40 @@ def test_batch_handles_empty_input():
     assert compute_dscf_ea_batch([]) == []
 
 
+class TestMutationKillPinsReduction:
+    """Direct pins for reduction.py mutants surviving the suite battery.
+
+    - reduction.py:546 break_return (fallback list vs ``None``): when the
+      thread pool cannot be created, the batch must still return the
+      serial fallback, not None.
+    - reduction.py:783 arithmetic (``- start`` vs ``+ start``): the
+      unavailable-path cpu_seconds must be a small non-negative elapsed
+      time, not perf_counter() + start (~1e9).
+    """
+
+    def test_batch_fallback_when_pool_fails(self, monkeypatch):
+        import aurelius.scoring.oracle.reduction as R
+
+        class _Boom:
+            def __init__(self, *a, **k):
+                raise RuntimeError("no threads")
+
+        monkeypatch.setattr("concurrent.futures.ThreadPoolExecutor", _Boom)
+        monkeypatch.setattr(R, "compute_dscf_ea", lambda mol, **k: 1.5)
+        mols = [Chem.MolFromSmiles(s) for s in ("CCO", "CCC")]
+        assert R.compute_dscf_ea_batch(mols) == [1.5, 1.5]
+
+    def test_unavailable_path_cpu_seconds_bounded(self, tmp_path, monkeypatch):
+        import aurelius.scoring.oracle.reduction as R
+
+        monkeypatch.setattr(R, "has_xtb", lambda: False)
+        monkeypatch.setattr(R._StructuralEAModel, "available", False)
+        oracle = R.ReductionOracle(cache_path=str(tmp_path / "cache.json"))
+        result = oracle.evaluate(Chem.MolFromSmiles("O=C1OCCO1"))
+        assert result["method"] == "unavailable"
+        assert 0.0 <= result["cpu_seconds"] < 3600.0
+
+
 @pytest.mark.skipif(not has_xtb(), reason="xTB not available")
 def test_sei_additive_ordering():
     """Known battery chemistry: SEI-formers must be easier to reduce.
