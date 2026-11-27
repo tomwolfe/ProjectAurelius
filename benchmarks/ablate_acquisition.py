@@ -46,6 +46,8 @@ ARMS = {
     },
 }
 
+HYBRID_ARMS = ("rtk_pool_uncertainty", "rtk_pool_diverse")
+
 BUDGET = 20
 
 
@@ -77,7 +79,7 @@ def acquire_arm(unmeasured, k, refit, weights):
 def main():
     entries = CL._load_calibration("orbital_calibration.json")
     seeds = tuple(range(10))
-    per_arm = {name: [] for name in list(ARMS) + ["random", "random_top_k"]}
+    per_arm = {name: [] for name in list(ARMS) + ["random", "random_top_k"] + list(HYBRID_ARMS)}
     for seed in seeds:
         holdout, seed_calib, unmeasured = CL._split_scaffold_disjoint(entries, seed)
         eff = max(1, min(BUDGET, len(unmeasured)))
@@ -102,21 +104,52 @@ def main():
         m = CL._evaluate(CL._fit(seed_calib + [pool[i] for i in order]), holdout)
         per_arm["random_top_k"].append((m["mae_eV"] - base["mae_eV"],
                                         m["spearman_rho"] - base["spearman_rho"]))
+        # Hybrids: same rtk pool (identical seed), smarter ranking within it.
+        # rtk_pool_uncertainty: rank the 2x pool by GPR std (epistemic
+        # uncertainty within the decision-relevant region) instead of by
+        # point prediction. rtk_pool_diverse: greedy max-min Tanimoto
+        # within the pool (coverage of the top region).
+        try:
+            _, _, std_h, _ = refit.predict_deltas_batch(mols, return_std=True)
+            u_order = sorted(range(len(pool)), key=lambda i: -float(std_h[i]))[:eff]
+        except Exception:
+            u_order = list(order)
+        m = CL._evaluate(CL._fit(seed_calib + [pool[i] for i in u_order]), holdout)
+        per_arm["rtk_pool_uncertainty"].append((m["mae_eV"] - base["mae_eV"],
+                                               m["spearman_rho"] - base["spearman_rho"]))
+        try:
+            from rdkit import DataStructs
+            fps = [Chem.RDKFingerprint(Chem.MolFromSmiles(e["smiles"])) for e in pool]
+            picked = [int(order[0])]
+            while len(picked) < min(eff, len(pool)):
+                best, best_d = None, -1.0
+                for i in range(len(pool)):
+                    if i in picked:
+                        continue
+                    d = min(1.0 - DataStructs.TanimotoSimilarity(fps[i], fps[j]) for j in picked)
+                    if d > best_d:
+                        best, best_d = i, d
+                picked.append(best)
+            d_order = picked
+        except Exception:
+            d_order = list(order)
+        m = CL._evaluate(CL._fit(seed_calib + [pool[i] for i in d_order]), holdout)
+        per_arm["rtk_pool_diverse"].append((m["mae_eV"] - base["mae_eV"],
+                                            m["spearman_rho"] - base["spearman_rho"]))
     print(f"{'arm':>14s} {'dMAE':>9s} {'drho':>8s} | vs random p(mae/rho) | vs rtk p(mae/rho)")
     for name, vals in per_arm.items():
         if name in ("random", "random_top_k"):
             dmae = float(np.mean([v[0] for v in vals]))
             drho = float(np.mean([v[1] for v in vals]))
             print(f"{name:>14s} {dmae:>+9.4f} {drho:>+8.4f}")
-    for name, vals in per_arm.items():
-        if name in ("random", "random_top_k"):
-            continue
+    for name in list(ARMS) + list(HYBRID_ARMS):
+        vals = per_arm[name]
         e_r = np.array([a[0] - b[0] for a, b in zip(per_arm["random"], vals)])
         e_rk = np.array([a[0] - b[0] for a, b in zip(per_arm["random_top_k"], vals)])
         g_r = np.array([b[1] - a[1] for a, b in zip(per_arm["random"], vals)])
         g_rk = np.array([b[1] - a[1] for a, b in zip(per_arm["random_top_k"], vals)])
         p = lambda x: float(ttest_1samp(x, 0.0).pvalue)  # noqa: E731
-        print(f"{name:>14s} {np.mean([v[0] for v in vals]):>+9.4f} "
+        print(f"{name:>20s} {np.mean([v[0] for v in vals]):>+9.4f} "
               f"{np.mean([v[1] for v in vals]):>+8.4f} | "
               f"{p(e_r):.4f}/{p(g_r):.4f} | {p(e_rk):.4f}/{p(g_rk):.4f}")
 
