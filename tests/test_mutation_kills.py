@@ -49,3 +49,16 @@ def test_epsilon_for_solvent_named():
 def test_dscf_ea_batch_empty_is_empty_list():
     from aurelius.scoring.oracle.reduction import compute_dscf_ea_batch
     assert compute_dscf_ea_batch([]) == []  # kills break_return (None); None is not iterable
+
+
+def test_reduction_cache_flush_writes_existing_dir(tmp_path):
+    from aurelius.scoring.oracle.reduction import ReductionOracle
+    cache_file = tmp_path / "sub" / "cache.json"
+    cache_file.parent.mkdir(parents=True, exist_ok=True)  # dir pre-exists
+    oracle = ReductionOracle(cache_path=str(cache_file))
+    oracle._cache["K"] = 1.0
+    oracle._dirty = True
+    oracle.flush()  # kills flip_bool exist_ok=True->False: must not raise/skip
+    assert cache_file.is_file(), "flush must persist the cache into a pre-existing dir"
+    import json
+    assert json.loads(cache_file.read_text())["K"] == 1.0

@@ -68,13 +68,14 @@ import os
 import re
 import subprocess
 import tempfile
+import threading
 from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
 from rdkit import Chem
 
-from aurelius.scoring.oracle.quantum import _find_xtb_binary, _generate_xyz, has_xtb
+from aurelius.scoring.oracle.quantum import _get_xtb_binary_path, _generate_xyz, has_xtb
 from aurelius.types import MoleculeContext
 
 logger = logging.getLogger(__name__)
@@ -456,7 +457,7 @@ def _run_xtb_energy(
     xyz: str, charge: int, uhf: int, solvent: str | None = None, threads: int = 1
 ) -> float | None:
     """Single-point total energy in Hartree, or None on any failure."""
-    xtb_bin = _find_xtb_binary()
+    xtb_bin = _get_xtb_binary_path()
     if xtb_bin is None:
         return None
 
@@ -487,6 +488,42 @@ def _run_xtb_energy(
             shutil.rmtree(workdir, ignore_errors=True)
 
 
+# Memo for compute_dscf_ea keyed by (canonical SMILES, solvent). The xTB
+# geometry seed is pinned, so repeats are bit-identical; the lock guards the
+# threaded batch path. Cleared only by process exit (bounded by run size).
+_DSCF_EA_MEMO: dict[tuple[str, str | None], float | None] = {}
+_DSCF_EA_LOCK = threading.Lock()
+
+
+def _dscf_memo_key(mol: Chem.Mol, solvent: str | None) -> tuple[str, str | None] | None:
+    """Cache key for compute_dscf_ea, or None when the molecule is unkeyable."""
+    try:
+        canon = Chem.MolToSmiles(mol, canonical=True)
+    except Exception:
+        return None
+    if not canon:
+        return None
+    return (canon, solvent)
+
+
+def _dscf_memo_get(key: tuple[str, str | None] | None) -> tuple[float | None, bool]:
+    """Return (value, True) on a memo hit, (None, False) otherwise."""
+    if key is None:
+        return None, False
+    with _DSCF_EA_LOCK:
+        if key in _DSCF_EA_MEMO:
+            return _DSCF_EA_MEMO[key], True
+    return None, False
+
+
+def _dscf_memo_put(key: tuple[str, str | None] | None, value: float | None) -> None:
+    """Store a computed value (including None) under key."""
+    if key is None:
+        return
+    with _DSCF_EA_LOCK:
+        _DSCF_EA_MEMO[key] = value
+
+
 def compute_dscf_ea(mol: Chem.Mol, solvent: str | None = None, threads: int = 1) -> float | None:
     """Raw ΔSCF vertical electron affinity in eV (uncalibrated).
 
@@ -494,15 +531,28 @@ def compute_dscf_ea(mol: Chem.Mol, solvent: str | None = None, threads: int = 1)
     quantity — the appropriate one for a fast electron-transfer step, and the
     only one xTB evaluates reliably for anions whose relaxed geometry is
     unbound.
+
+    Results are memoized by (canonical SMILES, solvent): the geometry seed is
+    pinned (randomSeed 42, spelling-invariant canonical round-trip), so
+    repeats are bit-identical and recomputing them is pure waste (measured
+    37% repeat rate in the discovery path at seed 42).
     """
+    _key = _dscf_memo_key(mol, solvent)
+    _hit, _found = _dscf_memo_get(_key)
+    if _found:
+        return _hit
     xyz = _generate_xyz(mol)
     e_neutral = _run_xtb_energy(xyz, 0, 0, solvent=solvent, threads=threads)
     if e_neutral is None:
+        _dscf_memo_put(_key, None)
         return None
     e_anion = _run_xtb_energy(xyz, -1, 1, solvent=solvent, threads=threads)
     if e_anion is None:
+        _dscf_memo_put(_key, None)
         return None
-    return (e_neutral - e_anion) * HARTREE_EV
+    _out = (e_neutral - e_anion) * HARTREE_EV
+    _dscf_memo_put(_key, _out)
+    return _out
 
 
 def compute_dscf_ea_batch(

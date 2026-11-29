@@ -51,7 +51,7 @@ from typing import Any
 
 from rdkit import Chem
 
-from aurelius.scoring.oracle.quantum import _find_xtb_binary, _generate_xyz, has_xtb
+from aurelius.scoring.oracle.quantum import _get_xtb_binary_path, _generate_xyz, has_xtb
 from aurelius.types import MoleculeContext
 
 logger = logging.getLogger(__name__)
@@ -180,7 +180,7 @@ class XTBSinglePointOracle:
             )
 
         xyz = _generate_xyz(mol)
-        xtb_bin = _find_xtb_binary()
+        xtb_bin = _get_xtb_binary_path()
         if xtb_bin is None:
             return XTBResult(
                 homo_eV=None, lumo_eV=None, dipole_D=0.0,
