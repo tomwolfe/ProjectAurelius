@@ -37,3 +37,15 @@ def test_cavity_radius_positive_scale():
     small = _cavity_radius(Chem.MolFromSmiles("C"))
     big = _cavity_radius(Chem.MolFromSmiles("c1ccccc1C(=O)O"))
     assert small > 0 and big > small  # kills arithmetic mutants
+
+
+def test_epsilon_for_solvent_named():
+    from aurelius.scoring.oracle.reduction import _epsilon_for_solvent
+    assert _epsilon_for_solvent(None) is None
+    assert _epsilon_for_solvent("acetonitrile") == 37.5  # kills break_return (None)
+    assert _epsilon_for_solvent("nope-not-a-solvent") is None
+
+
+def test_dscf_ea_batch_empty_is_empty_list():
+    from aurelius.scoring.oracle.reduction import compute_dscf_ea_batch
+    assert compute_dscf_ea_batch([]) == []  # kills break_return (None); None is not iterable

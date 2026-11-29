@@ -28,6 +28,7 @@ from rdkit.Chem.Scaffolds import MurckoScaffold  # noqa: E402
 from aurelius.agent.mutation.retrosynthetic import brics_retrosynthetic_depth  # noqa: E402
 from aurelius.oracle_api import predict_mixture  # noqa: E402
 from aurelius.pipeline import AureliusPipeline  # noqa: E402
+from aurelius.safety import is_safe  # noqa: E402  (re-exported for tests)
 
 RESULTS_DIR = PROJECT_ROOT / "benchmarks" / "results"
 OUT_PATH = RESULTS_DIR / "validated_candidates.json"
@@ -85,7 +86,14 @@ def _scaffold(canon: str) -> str:
     return scaf if scaf else ""
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--out", default=str(OUT_PATH),
+        help="output JSON path (default: validated_candidates.json)")
+    args = parser.parse_args(argv)
+    out_path = Path(args.out)
     unified = json.load(open(RESULTS_DIR / "unified_benchmark.json"))
     disc = unified.get("discovery", {})
     seeds = disc.get("seeds_tested", [])
@@ -103,11 +111,17 @@ def main() -> int:
     seen: dict[str, dict] = {}
     n_trivial = 0
     n_shallow = 0
+    n_unsafe = 0
     for smi in pool:
         canon = _canonical(smi)
         if canon is None or canon in seen or canon in TRIVIAL_SMILES:
             if canon in TRIVIAL_SMILES:
                 n_trivial += 1
+            continue
+        # Fail-closed safety filter: unsafe candidates never reach the
+        # deliverable, regardless of proxy score.
+        if not is_safe(canon):
+            n_unsafe += 1
             continue
         ok, depth = _depth_ok(canon)
         if not ok:
@@ -153,7 +167,7 @@ def main() -> int:
             print(f"  skip {canon}: {exc}")
             continue
         seen[canon] = entry
-    print(f"deduped={len(seen)} trivial_dropped={n_trivial} shallow_dropped={n_shallow}")
+    print(f"deduped={len(seen)} trivial_dropped={n_trivial} shallow_dropped={n_shallow} unsafe_dropped={n_unsafe}")
 
     ranked = sorted(seen.values(), key=lambda e: e["score"], reverse=True)[:N_KEEP]
     # Phase 8: xTB DeltaSCF EA rerank for the top candidates (bounded: the
@@ -179,7 +193,30 @@ def main() -> int:
                 _c["dscf_ea_eV"] = round(float(_cal_ea(_r)), 4)
                 _c["dscf_ea_method"] = "xtb_dscf"
         # Reduction stability improves as EA decreases (harder to reduce),
-        # so the rerank is ascending with unavailable values last.
+        # so the rerank is ascending with unavailable values last. The xTB
+        # single-point HOMO is recorded alongside (same first component,
+        # fail-soft) so the top-20 carry both DeltaSCF EA and HOMO.
+        try:
+            from aurelius.scoring.oracle.xtb_single_point import (
+                XTBSinglePointOracle as _XSP,
+            )
+            from aurelius.types import MoleculeContext as _MC
+            _xsp = _XSP()
+            for _c, _mol in zip(ranked, _rerank_mols):
+                try:
+                    _ctx = _MC.from_smiles(Chem.MolToSmiles(_mol)) if _mol is not None else None
+                    _sp = _xsp.evaluate(_ctx) if _ctx is not None else {}
+                    _h = (_sp or {}).get("homo_eV")
+                    _c["dscf_homo_eV"] = round(float(_h), 4) if _h is not None else None
+                    _c["dscf_homo_method"] = "xtb_sp" if _h is not None else "unavailable"
+                except Exception:
+                    _c["dscf_homo_eV"] = None
+                    _c["dscf_homo_method"] = "unavailable"
+        except Exception as exc:
+            print(f"  dscf homo skipped: {exc}")
+            for _c in ranked:
+                _c.setdefault("dscf_homo_eV", None)
+                _c.setdefault("dscf_homo_method", "unavailable")
         ranked = sorted(
             ranked,
             key=lambda e: (e["dscf_ea_eV"] is None,
@@ -201,14 +238,15 @@ def main() -> int:
                 "dedupe": "canonical SMILES",
                 "trivial": sorted(TRIVIAL_SMILES),
                 "min_retrosynthetic_depth": "> 1",
+                "safety": "fail-closed safety filter (aurelius.safety)",
                 "scores": "recomputed fresh via pipeline",
                 "mixture_synergy": "defined (non-ideal minus linear blend)",
             },
             "n_keep": N_KEEP,
         },
     }
-    OUT_PATH.write_text(json.dumps(payload, indent=2))
-    print(f"wrote {OUT_PATH} count={len(ranked)}")
+    out_path.write_text(json.dumps(payload, indent=2))
+    print(f"wrote {out_path} count={len(ranked)}")
     if ranked:
         print(f"top score={ranked[0]['score']} worst={ranked[-1]['score']}")
         depths = [c["retro_depth"] for c in ranked]

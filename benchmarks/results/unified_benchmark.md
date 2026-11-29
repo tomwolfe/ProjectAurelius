@@ -1,7 +1,7 @@
 # Unified Benchmark Report
 
 **Status**: ✅ PASS
-**Generated**: 2026-11-26 23:44:55
+**Generated**: 2026-11-28 15:11:00
 
 ## Tolerances
 ### Orbital
@@ -58,7 +58,7 @@
 - Span: 8.48 eV, 81 distinct values
 
 ### Dielectric (Kirkwood-Fröhlich)
-- Verified set (n=55): ρ=+0.9340, MAE=3.2584
+- Verified set (n=55): ρ=+0.9585, MAE=2.7833
 - Commercial solvents (n=10): ρ=+0.9879, MAE=1.8016
 
 ### Bulk Properties (External Benchmark)
@@ -76,10 +76,10 @@
 ### Discovery Metrics
 - Rediscovery rate MIN (seeded-exact recovery, GATING): 80.7% (33/48 knowns recovered in the screened pool; target >=50%)
 - Rediscovery exact-match rate MIN (gating number): 80.7% (33/48 exact SMILES)
-- Rediscovery coverage rate MIN (transparency-only, top 25%): 8.3% (does not gate)
+- Rediscovery coverage rate MIN (transparency-only, top 25%): 6.2% (does not gate)
 - Novel scaffold ratio MIN: 96.4% (target >=80%)
-- Known mean score MIN: 48.04
+- Known mean score MIN: 47.81
 - Top mean score MIN: 79.47
-- Score gap MIN: +31.44
+- Score gap MIN: +31.66
 
 ## ✅ All Tolerances Met
