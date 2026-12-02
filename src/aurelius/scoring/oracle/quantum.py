@@ -105,9 +105,26 @@ def _get_xtb_binary_path() -> str | None:
 
 
 def _generate_xyz(mol: Chem.Mol) -> str:
-    """Generate an XYZ string from a molecule with a 3D conformer."""
+    """Generate an XYZ string from a molecule with a 3D conformer.
+
+    Canonical SMILES round-trip first: ETKDG consumes its random stream
+    in atom order, so different SMILES spellings of the same molecule
+    embedded different conformers and gave different xTB energies
+    (order-dependent raw EA straddling the 4dp rounding boundary).
+    CanonicalRankAtoms alone does not suffice: symmetric atoms share a
+    rank and keep input-relative order. Reparsing the canonical SMILES
+    puts atoms in canonical traversal order — a pure function of the
+    molecule — so the conformer and every downstream xTB value are
+    spelling-invariant, matching what the canonical-SMILES caches
+    already assume (see test_oracle_caches_by_canonical_smiles).
+    """
     from rdkit.Chem import AllChem
 
+    canon = Chem.MolToSmiles(mol, canonical=True)
+    if canon:
+        reparsed = Chem.MolFromSmiles(canon)
+        if reparsed is not None:
+            mol = reparsed
     mol = Chem.RWMol(mol)
     mol.UpdatePropertyCache()
     with contextlib.suppress(Exception):

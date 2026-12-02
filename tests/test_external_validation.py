@@ -235,6 +235,34 @@ def test_benchmark_has_minimum_60_molecules():
     )
 
 
+def test_audit_flags_structurally_mislabeled_entries():
+    """The integrity audit must catch name/structure mismatches.
+
+    Pins the Phase 3 viscosity data-error findings: 'Diethylene glycol'
+    paired with ethoxyethanol (C4H10O2, one OH) and 'Malonic acid dimethyl
+    ester' paired with an amide-acid (C4H7NO3, has N). Removing either rule
+    lets a mislabeled entry back into the gated numbers undetected.
+    """
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "benchmarks"))
+    from audit_benchmark_integrity import audit_entry
+    deg = {"name": "Diethylene glycol", "smiles": "CCOCCO",
+           "dielectric_constant": 30.0}
+    assert any("glycol" in r for r in audit_entry(deg, {})), (
+        "audit must flag mislabeled diethylene glycol")
+    mal = {"name": "Malonic acid dimethyl ester", "smiles": "CC(=O)NCC(=O)O",
+           "dielectric_constant": 1.8}
+    assert any("ester" in r for r in audit_entry(mal, {})), (
+        "audit must flag mislabeled malonic ester")
+    # No false positives on the true structures.
+    real_deg = {"name": "Diethylene glycol", "smiles": "OCCOCCO",
+                "dielectric_constant": 30.0}
+    assert audit_entry(real_deg, {}) == []
+    real_mal = {"name": "Malonic acid dimethyl ester", "smiles": "COC(=O)CC(=O)OC",
+                "dielectric_constant": 1.8}
+    assert audit_entry(real_mal, {}) == []
+
+
 def test_ml_baseline_oracle_comparison():
     """Load ML baseline comparison results and print WARNING if oracle
     underperforms RF baseline by >0.05 rho on any property.

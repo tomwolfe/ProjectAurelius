@@ -909,6 +909,19 @@ def _molecular_dipole(groups: dict[str, int]) -> float:
     return dipole
 
 
+_FORMIC_TYPE_ACID_SMARTS = Chem.MolFromSmarts("[CX3H1](=O)[OX2H]")
+"""Formic-type carboxylic acid: carbonyl carbon bears H, no carbon substituent."""
+
+
+def _is_all_formic_type_acid(mol: Chem.Mol, n_acid: int) -> bool:
+    """True when every carboxylic acid group is formic-type (H-C(=O)OH)."""
+    try:
+        n_formic = len(mol.GetSubstructMatches(_FORMIC_TYPE_ACID_SMARTS))
+    except Exception:
+        return False
+    return n_formic > 0 and n_formic >= n_acid
+
+
 def _kirkwood_g_factor(mol: Chem.Mol, groups: dict[str, int]) -> float:
     """Estimate the Kirkwood dipole correlation factor g.
 
@@ -921,9 +934,17 @@ def _kirkwood_g_factor(mol: Chem.Mol, groups: dict[str, int]) -> float:
 
     # Carboxylic dimerisation is checked first and is exclusive: the closed
     # dimer consumes both H-bond donors, so open-chain association does not
-    # also occur.
+    # also occur. Formic-type acids (H-C(=O)OH, no carbon substituent on the
+    # carbonyl carbon) are the documented exception: without an alkyl group
+    # the closed cyclic-dimer geometry is disfavoured and open H-bonded
+    # chains dominate (formic acid eps = 51.1, back-solved g = 4.60 versus
+    # the dimer 0.63). When every acid group in the molecule is formic-type,
+    # the H-bonded chain factor applies instead of the dimer factor.
     if groups.get("carboxylic_acid_group", 0) > 0:
-        g *= _G_CARBOXYLIC_DIMER
+        if _is_all_formic_type_acid(mol, groups["carboxylic_acid_group"]):
+            g *= _G_HYDROGEN_BONDED
+        else:
+            g *= _G_CARBOXYLIC_DIMER
     elif groups.get("alcohol_group", 0) > 0 or groups.get("water_molecule", 0) > 0:
         g *= _G_HYDROGEN_BONDED
 
@@ -1411,18 +1432,18 @@ def predict_mixture_li_solvation(ls1: float, ls2: float, frac1: float = 0.5) -> 
 
 def predict_mixture_dielectric_n(ds: list[float], fracs: list[float]) -> float:
     """Ideal volume-fraction weighted dielectric for an N-component mixture."""
-    return sum(d * f for d, f in zip(ds, fracs, strict=False))
+    return sum(d * f for d, f in zip(ds, fracs))
 
 
 def predict_mixture_viscosity_n(vs: list[float], fracs: list[float]) -> float:
     """Ideal log-linear (Grunberg-Nissan) viscosity for an N-component mixture."""
-    ln_mix = sum(f * math.log(max(v, 0.001)) for v, f in zip(vs, fracs, strict=False))
+    ln_mix = sum(f * math.log(max(v, 0.001)) for v, f in zip(vs, fracs))
     return math.exp(ln_mix)
 
 
 def predict_mixture_li_solvation_n(ls: list[float], fracs: list[float]) -> float:
     """Additive Li+ solvation for an N-component mixture."""
-    return sum(lu * f for lu, f in zip(ls, fracs, strict=False))
+    return sum(lu * f for lu, f in zip(ls, fracs))
 
 
 def mixture_synergy_bonus_n(
@@ -1451,9 +1472,9 @@ def mixture_synergy_bonus_n(
     if not has_complementary_pair:
         return 0.0
 
-    d_mix = sum(max(d, 0.0) * f for d, f in zip(ds, fracs, strict=False))
+    d_mix = sum(max(d, 0.0) * f for d, f in zip(ds, fracs))
     v_mix = math.exp(
-        sum(f * math.log(max(v, 0.001)) for v, f in zip(vs, fracs, strict=False))
+        sum(f * math.log(max(v, 0.001)) for v, f in zip(vs, fracs))
     )
 
     score = d_mix / 4.0 + 1.5 / max(v_mix, 0.01)
@@ -1813,8 +1834,8 @@ def predict_mixture_reduction_ea(
         vals.append(ea2)
         weights.append(f2)
     if not vals:
-        return None
+        return
     # Weighted max: the component that's both present and most reducible dominates
-    weighted = sum(v * w for v, w in zip(vals, weights, strict=False))
+    weighted = sum(v * w for v, w in zip(vals, weights))
     max_val = max(vals)
     return min(weighted, max_val)

@@ -183,6 +183,19 @@ DEFAULT_WEIGHTS: dict[str, float] = {
     "expected_improvement": 0.0,
 }
 
+# NOTE (aurelius-global-closure Phase 2): model-disagreement modulator.
+# Conformal widths (CV 6%) and GPR posterior std (CV 7%) are near-uniform at
+# small-pool scale, so uncertainty sampling cannot rank. What DOES vary is
+# oracle-vs-GPR disagreement: the physics oracle outranks the 20-point GPR on
+# the pool (rho 0.46-0.66 vs 0.29-0.54), so points where they disagree are
+# where a measurement resolves model conflict. Screening showed disagreement
+# separates the suggester from random_top_k on both delta-MAE and delta-rho.
+# The modulator lives INSIDE expected_impact (multiplicative boost) rather
+# than as a competing weight: contestedness only matters where the decision
+# hinges, ungated disagreement promotes low-region junk the campaign would
+# never make, and the dominance test (EI largest weight) keeps holding.
+_DISAGREEMENT_MODULATOR = 1.5
+
 # ADR-2026-08-12-003: the closed-loop benchmark showed that the EA greedy
 # acquisition path (BALD/fantasize + diversity only) was actively *worse* than
 # random when the GPR posterior variance is near-uniform — the epistemic term
@@ -356,7 +369,7 @@ def _strip_brics_dummy_atoms(frag_smi: str) -> str | None:
     """Remove BRICS dummy-atom labels (*) from a fragment SMILES."""
     mol = Chem.MolFromSmiles(frag_smi)
     if mol is None:
-        return None
+        return
     rw = Chem.RWMol(mol)
     for idx in sorted(
         (a.GetIdx() for a in rw.GetAtoms() if a.GetAtomicNum() == 0),
@@ -367,7 +380,7 @@ def _strip_brics_dummy_atoms(frag_smi: str) -> str | None:
         rw.UpdatePropertyCache()
         Chem.SanitizeMol(rw)
     except Exception:
-        return None
+        return
     return Chem.MolToSmiles(rw)
 
 
@@ -725,7 +738,7 @@ def _model_training_fingerprints(delta_correction: Any) -> list[Any] | None:
     try:
         train_smiles = list(getattr(delta_correction, "calib_smiles_list", None) or [])
         if not train_smiles:
-            return None
+            return
         fps: list[Any] = []
         seen: set[str] = set()
         for smi in train_smiles:
@@ -741,7 +754,7 @@ def _model_training_fingerprints(delta_correction: Any) -> list[Any] | None:
                 fps.append(ctx.get_ecfp4())
         return fps or None
     except Exception:
-        return None
+        return
 
 
 def _load_calibration_fingerprints() -> list[Any]:
@@ -887,6 +900,10 @@ def _build_rationale(
             "measuring this molecule would most reduce uncertainty across the "
             "entire candidate pool (fantasized batch information gain)"
         ),
+        "disagreement": (
+            "the physics oracle and the data-driven correction disagree here, "
+            "so a measurement resolves model conflict where it matters"
+        ),
     }
     secondary = [name for name, value in drivers[1:] if value > 0.4]
     text = f"Measure {prop}: {phrases.get(lead, lead)} (weight {lead_value:.2f})."
@@ -908,20 +925,27 @@ def _score_property(
     bald_score: float = 0.0,
     pareto_score: float = 0.0,
     batch_ei_score: float = 0.0,
+    disagreement_score: float = 0.0,
     membership: bool = True,
 ) -> tuple[float, dict[str, float], tuple[float, float]]:
     uncertainty, interval = _normalised_interval_width(predictor, prop, point, mol)
+    _ei = _expected_impact_score(
+        point, interval, threshold, membership=membership, novelty=novelty
+    )
+    # Disagreement modulates EI from inside: contested shortlist points rank
+    # above agreed ones; junk-region disagreement cannot promote (EI ~ 0).
+    # Zeroing EI zeroes the boost too, so single-term arms stay single-term.
+    _boosted_ei = _ei * (1.0 + _DISAGREEMENT_MODULATOR * disagreement_score)
     components = {
         "uncertainty": round(uncertainty, 4),
-        "expected_impact": _expected_impact_score(
-            point, interval, threshold, membership=membership, novelty=novelty
-        ),
+        "expected_impact": round(_boosted_ei, 4),
         "novelty": round(novelty, 4),
         "doa_proximity": round(doa, 4),
         "bias": round(biases.get(prop, 0.0), 4),
         "bald": round(bald_score, 4),
         "pareto_ucb": round(pareto_score, 4),
         "batch_ei": round(batch_ei_score, 4),
+        "disagreement": round(disagreement_score, 4),
     }
     score = sum(weights.get(name, 0.0) * value for name, value in components.items())
     return round(score, 6), components, interval
@@ -977,6 +1001,76 @@ def _evaluate_candidates(
     return evaluated, fingerprints
 
 
+def _corrected_orbital_arrays(
+    delta_correction: Any | None, mols: list[Any]
+) -> tuple[list[float], list[float]] | None:
+    """GPR-corrected (homo, lumo) arrays, or None when unavailable (fail-closed)."""
+    try:
+        batch = getattr(delta_correction, "predict_corrected_batch", None)
+        if batch is None or not mols:
+            return
+        homo_corr, lumo_corr = batch(mols)
+        return [float(x) for x in homo_corr], [float(x) for x in lumo_corr]
+    except Exception:
+        return
+
+
+def _pool_normalised_diff(points: list[float], corrected: list[float]) -> list[float]:
+    """Absolute residual normalised by the pool maximum (spread signal)."""
+    diffs = [
+        abs(float(p) - float(c)) for p, c in zip(points, corrected, strict=False)
+    ]
+    scale = max(diffs) if diffs else 0.0
+    if scale <= 0:
+        return [0.0] * len(diffs)
+    return [d / scale for d in diffs]
+
+
+def _disagreement_for_prop(
+    evaluated: list[_Evaluated],
+    keys: list[str],
+    prop: str,
+    corrected: list[float],
+) -> dict[str, float]:
+    """Pool-normalised |oracle - corrected| for one property."""
+    points = [pred[prop] for _, pred, *_ in evaluated]
+    normed = _pool_normalised_diff(points, corrected)
+    return {key: v for key, v in zip(keys, normed, strict=False) if v > 0}
+
+
+def _compute_disagreement_scores(
+    evaluated: list[_Evaluated],
+    delta_correction: Any | None,
+    wanted: list[str],
+) -> dict[str, dict[str, float]]:
+    """Oracle-vs-GPR disagreement per candidate per property, in [0, 1].
+
+    Must run BEFORE ``_override_with_corrected_orbitals`` replaces the
+    oracle predictions. Fail-closed: any problem returns {} (no boost
+    downstream), preserving legacy behaviour exactly.
+    """
+    if delta_correction is None or not evaluated:
+        return {}
+    from rdkit import Chem as _Chem
+
+    arrays = _corrected_orbital_arrays(
+        delta_correction, [ctx.mol for ctx, *_ in evaluated]
+    )
+    if arrays is None:
+        return {}
+    corr = {"homo": arrays[0], "lumo": arrays[1]}
+    keys = [_Chem.MolToSmiles(ctx.mol) for ctx, *_ in evaluated]
+    result: dict[str, dict[str, float]] = {}
+    for prop in wanted:
+        if prop not in corr:
+            continue
+        for key, val in _disagreement_for_prop(
+            evaluated, keys, prop, corr[prop]
+        ).items():
+            result.setdefault(key, {})[prop] = val
+    return result
+
+
 def _collect_raw_suggestions(
     evaluated: list[_Evaluated],
     all_predictions: list[dict[str, float]],
@@ -989,6 +1083,7 @@ def _collect_raw_suggestions(
     weights: dict[str, float],
     thresholds: dict[str, float],
     membership: bool = True,
+    disagreement_scores: dict[str, dict[str, float]] | None = None,
 ) -> tuple[list[_RawSuggestion], list[float]]:
     """Pass 2 of suggestion: score each (molecule, property) pair.
 
@@ -1019,6 +1114,8 @@ def _collect_raw_suggestions(
                 weights, thresholds.get(prop),
                 bald_score=bald, pareto_score=pareto,
                 batch_ei_score=batch_ei, membership=membership,
+                disagreement_score=(disagreement_scores or {}).get(
+                    smiles_key, {}).get(prop, 0.0),
             )
             prop_values = [p[prop] for _, p, *_ in evaluated]
             if membership:
@@ -1102,12 +1199,48 @@ def _elite_predictions_for_diversification(
     cyclomatic complexity within budget.
     """
     if len(wanted) <= 1:
-        return None
+        return
     all_pred_by_smiles: dict[str, dict[str, float]] = {}
     for ctx, predictions, *_ in evaluated:
         smi = Chem.MolToSmiles(ctx.mol)
         all_pred_by_smiles[smi] = predictions
     return all_pred_by_smiles
+
+
+def _override_with_corrected_orbitals(
+    evaluated: list[_Evaluated],
+    delta_correction: Any | None,
+    wanted: list[str],
+) -> None:
+    """Replace static oracle points with GPR-corrected orbitals, in place.
+
+    When the caller supplies a fitted DeltaCorrection, its corrected HOMO /
+    LUMO replace the static pool-oracle values so the decision ranking
+    reflects the current model. Only properties in ``wanted`` are touched.
+    Fail-safe: a missing correction (or batch failure) leaves every point
+    untouched.
+    """
+    if delta_correction is None or not evaluated:
+        return
+    batch = getattr(delta_correction, "predict_corrected_batch", None)
+    if batch is None:
+        return
+    try:
+        homo_corr, lumo_corr = batch([ctx.mol for ctx, *_ in evaluated])
+    except Exception:
+        return
+    corr = {"homo": list(homo_corr), "lumo": list(lumo_corr)}
+    for entry, values in zip(
+        evaluated,
+        zip(corr["homo"], corr["lumo"], strict=False),
+        strict=False,
+    ):
+        predictions = entry[1]
+        homo_value, lumo_value = values
+        if "homo" in wanted:
+            predictions["homo"] = float(homo_value)
+        if "lumo" in wanted:
+            predictions["lumo"] = float(lumo_value)
 
 
 def suggest_experiments(
@@ -1185,6 +1318,14 @@ def suggest_experiments(
     # The conformal predictor has no GPR; use the caller's DeltaCorrection
     # (e.g. a refit model) when available — this is what makes acquisition
     # model-aware in the closed-loop benchmark.
+    # Model-aware ranking: when the caller supplies a fitted DeltaCorrection,
+    # its GPR-corrected orbitals replace the static pool-oracle values so the
+    # decision ranking reflects the current model (see helper docstring).
+    # Disagreement is captured first, while oracle predictions are intact.
+    disagreement_scores = _compute_disagreement_scores(
+        evaluated, delta_correction, wanted
+    )
+    _override_with_corrected_orbitals(evaluated, delta_correction, wanted)
     all_predictions = [pred for _c, pred, *_ in evaluated]
     gpr_model = _gpr_model_from_delta(delta_correction) if delta_correction is not None else _gpr_model_from_predictor(predictor)
     bald_scores = _compute_bald_scores(evaluated, gpr_model)
@@ -1215,6 +1356,7 @@ def suggest_experiments(
         bald_scores, per_prop_uncertainty, batch_ei_scores, biases,
         active_weights, thresholds,
         membership=len(wanted) == 1,
+        disagreement_scores=disagreement_scores,
     )
 
     ei_max = max(ei_values) if ei_values else 1.0
@@ -1268,17 +1410,17 @@ def _gpr_model_from_predictor(predictor: Any) -> Any | None:
     try:
         delta = getattr(predictor, "_delta_correction", None)
         if delta is None:
-            return None
+            return
         gpr = getattr(delta, "_gpr_model", None)
         if gpr is None:
             gpr = getattr(delta, "gpr_model", None)
         if gpr is None:
-            return None
+            return
         if getattr(gpr, "X_train_", None) is None:
-            return None
+            return
         return gpr
     except Exception:
-        return None
+        return
 
 
 def _gpr_model_from_delta(delta_correction: Any) -> Any | None:
@@ -1290,9 +1432,9 @@ def _gpr_model_from_delta(delta_correction: Any) -> Any | None:
     """
     gpr = getattr(delta_correction, "_homo_model", None)
     if gpr is None:
-        return None
+        return
     if getattr(gpr, "X_train_", None) is None:
-        return None
+        return
     return gpr
 
 
@@ -1428,11 +1570,11 @@ def _compute_bald_mlx(
 
     surrogate = MLXGPRSurrogate(gpr_model)
     if not surrogate.is_available:
-        return None
+        return
 
     _, stds = surrogate.predict_batch(mols, return_std=True)
     if stds is None:
-        return None
+        return
 
     _, means = surrogate.predict_batch(mols)
     top_k = min(20, len(evaluated))

@@ -211,6 +211,10 @@ class TestMutationKillPinsReduction:
     - reduction.py:783 arithmetic (``- start`` vs ``+ start``): the
       unavailable-path cpu_seconds must be a small non-negative elapsed
       time, not perf_counter() + start (~1e9).
+    - reduction.py:774 negate_compare (``==`` vs ``!=`` on the identity
+      placeholder): with uncalibrated identity solution calibration, the
+      solution path must stay fail-closed (out of span, low confidence)
+      even when the raw value sits inside the calibrated span.
     """
 
     def test_batch_fallback_when_pool_fails(self, monkeypatch):
@@ -234,6 +238,24 @@ class TestMutationKillPinsReduction:
         result = oracle.evaluate(Chem.MolFromSmiles("O=C1OCCO1"))
         assert result["method"] == "unavailable"
         assert 0.0 <= result["cpu_seconds"] < 3600.0
+
+    def test_identity_calibration_keeps_solution_out_of_span(
+        self, tmp_path, monkeypatch
+    ):
+        import aurelius.scoring.oracle.reduction as R
+
+        assert R._EA_SOLUTION_CALIBRATION == (1.0, 0.0)
+        monkeypatch.setattr(R, "has_xtb", lambda: True)
+        monkeypatch.setattr(
+            R, "compute_solution_ea", lambda mol, **k: (-1.5, -1.5, -1.5)
+        )
+        oracle = R.ReductionOracle(
+            cache_path=str(tmp_path / "cache.json"), solvent="acetonitrile"
+        )
+        result = oracle.evaluate(Chem.MolFromSmiles("CCO"))
+        assert result["method"] == "xtb_dscf_solution"
+        assert result["in_calibrated_span"] is False
+        assert result["confidence"] == 0.45
 
 
 @pytest.mark.skipif(not has_xtb(), reason="xTB not available")

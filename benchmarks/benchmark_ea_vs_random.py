@@ -11,6 +11,14 @@ Compares:
 Matched-budget design: 15 seeds × 3 evaluation budgets (20/40/60) × 3 strategies.
 Reports: top-k enrichment, candidates above viability threshold (score >= 65),
 novel Murcko scaffold ratio, paired Wilcoxon + Cohen's d.
+
+Scale note (Phase 4 reconciliation): singleton scores here are raw-proxy
+composites (0.3*eps + 0.3*(1/eta) + 0.25*li_solv), on which even EC scores
+~28 — so n_above_65 is expected to be 0 and is informational only. The
+DISCOVERY_THRESHOLD 65.0 lives on the pipeline 0-100 composite scale used by
+DiscoveryLoop (best 100, top-mean ~79-86). The gate (gate_pass) is therefore
+relative-only: EA must beat random AND random_top_k at 20/40/60 with p<0.05.
+Do not compare this benchmark's absolute means against 65.0.
 """
 from __future__ import annotations
 import json

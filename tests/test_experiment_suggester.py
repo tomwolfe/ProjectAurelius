@@ -1065,3 +1065,81 @@ class TestSingleAxisEIOrientation:
             "expansion produced no novel molecules although BRICS harvesting "
             "yields recombination products for this pool"
         )
+
+
+class TestModelAwareRanking:
+    def test_corrected_orbitals_override_static_points(self):
+        """The refit DeltaCorrection must flow into ranking points.
+
+        Pins the Phase 5 root-cause fix: without the override, the suggester
+        ranks on static pool-oracle values while random_top_k ranks on the
+        refit GPR-corrected model. A stub correction returning shifted HOMO
+        must move the evaluated points; reverting the override keeps them.
+        """
+        import numpy as np
+        from aurelius.agent.experiment_suggester import (
+            _evaluate_candidates,
+            _override_with_corrected_orbitals,
+        )
+
+        evaluated, _fps = _evaluate_candidates(
+            ["CCO", "CC#N"], calibration_fps=[], max_sa_score=10.0)
+        before = {Chem.MolToSmiles(c.mol): dict(p) for c, p, *_ in evaluated}
+
+        class _StubCorrection:
+            def predict_corrected_batch(self, mols):
+                n = len(mols)
+                return (np.full(n, -7.0, dtype=np.float32),
+                        np.full(n, 1.0, dtype=np.float32))
+
+        _override_with_corrected_orbitals(evaluated, _StubCorrection(), ["homo"])
+        for c, p, *_ in evaluated:
+            assert p["homo"] == -7.0, "corrected HOMO must replace static point"
+            assert p["lumo"] == before[Chem.MolToSmiles(c.mol)]["lumo"], (
+                "unwanted properties must keep static values")
+
+    def test_no_correction_keeps_static_points(self):
+        """Without a supplied correction the static values stand (fail-safe)."""
+        from aurelius.agent.experiment_suggester import (
+            _evaluate_candidates,
+            _override_with_corrected_orbitals,
+        )
+        evaluated, _fps = _evaluate_candidates(
+            ["CCO"], calibration_fps=[], max_sa_score=10.0)
+        before = dict(evaluated[0][1])
+        _override_with_corrected_orbitals(evaluated, None, ["homo"])
+        assert evaluated[0][1] == before
+
+    def test_disagreement_scores_spread_and_fail_closed(self):
+        """Disagreement is a normalised spread signal, zero without correction.
+
+        Pins the Phase 2 acquisition mechanism: with a stub correction, the
+        per-candidate |oracle - corrected| residuals must normalise to [0, 1]
+        with the most contested candidate at exactly 1.0; without a
+        correction the modulator input is empty so ranking is unchanged.
+        """
+        import numpy as np
+        from aurelius.agent.experiment_suggester import (
+            _compute_disagreement_scores,
+            _evaluate_candidates,
+        )
+        evaluated, _fps = _evaluate_candidates(
+            ["CCO", "CC#N"], calibration_fps=[], max_sa_score=10.0)
+
+        assert _compute_disagreement_scores(evaluated, None, ["homo"]) == {}
+
+        class _StubCorrection:
+            def predict_corrected_batch(self, mols):
+                n = len(mols)
+                return (np.full(n, -7.0, dtype=np.float32),
+                        np.full(n, 1.0, dtype=np.float32))
+
+        scores = _compute_disagreement_scores(
+            evaluated, _StubCorrection(), ["homo"])
+        valid_keys = {
+            __import__("rdkit").Chem.MolToSmiles(c.mol) for c, *_ in evaluated
+        }
+        assert set(scores) <= valid_keys and len(scores) > 0
+        flat = [v.get("homo", 0.0) for v in scores.values()]
+        assert all(0.0 <= v <= 1.0 for v in flat)
+        assert max(flat) == 1.0

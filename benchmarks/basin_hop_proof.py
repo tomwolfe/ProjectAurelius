@@ -78,11 +78,11 @@ class TracingLoop:
         orig_hop = loop._basin_hop
         tracer = self
 
-        def _traced_record(batch_contexts, batch_scores, generation):
+        def _traced_record(batch_contexts, batch_scores, generation, *args, **kwargs):
             basin_before = float(loop._basin_best)
             stall_before = int(loop._basin_stall)
             in_hop = tracer._in_hop
-            orig_record(batch_contexts, batch_scores, generation)
+            orig_record(batch_contexts, batch_scores, generation, *args, **kwargs)
             if batch_scores and batch_contexts:
                 best_idx = max(range(len(batch_scores)), key=lambda i: batch_scores[i])
                 best_smi = batch_contexts[best_idx].smiles

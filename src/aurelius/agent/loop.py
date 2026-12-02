@@ -588,7 +588,7 @@ class DiscoveryLoop:
         if not batch_contexts:
             return
         batch_contexts, batch_scores = self._xtb_single_point_gate(batch_contexts, batch_scores)
-        self._record_results(batch_contexts, batch_scores, generation)
+        self._record_results(batch_contexts, batch_scores, generation, basin_only=True)
         if batch_scores and max(batch_scores) > self._basin_best:
             log.info("  Generation %d: basin hop accepted (best %.1f).", generation, max(batch_scores))
 
@@ -1245,28 +1245,47 @@ class DiscoveryLoop:
         if scaffolds:
             self.state.record_scaffolds(scaffolds)
 
+    def _update_basin_accounting(
+        self,
+        batch_contexts: list[MoleculeContext],
+        batch_scores: list[float],
+    ) -> None:
+        """Accept-if-better basin center/stall update shared by both record paths."""
+        if not batch_scores:
+            return
+        # Basin-hop stall accounting: strict improvement moves the basin
+        # center and clears the stall; anything else deepens it. The hop
+        # trigger in execute() reads _basin_stall.
+        _best_idx = max(range(len(batch_scores)), key=lambda i: batch_scores[i])
+        if batch_scores[_best_idx] > self._basin_best:
+            self._basin_best = float(batch_scores[_best_idx])
+            self._basin_center = batch_contexts[_best_idx].smiles
+            self._basin_stall = 0
+        else:
+            self._basin_stall += 1
+
     def _record_results(
         self,
         batch_contexts: list[MoleculeContext],
         batch_scores: list[float],
         generation: int,
+        basin_only: bool = False,
     ) -> None:
-        """Record batch results, update state, and evolve seeds/fragments."""
+        """Record batch results, update state, and evolve seeds/fragments.
+
+        ``basin_only=True`` (basin-hop path) updates only the basin
+        accept-if-better center/stall accounting. Generation-scoped
+        counters (seed-pool evolution/rotation, scaffold and batch
+        recording) advance exactly once per generation in the main flow;
+        recording them again here double-counted hop generations.
+        """
+        self._update_basin_accounting(batch_contexts, batch_scores)
+        if basin_only:
+            return
         batch_viable = sum(1 for s in batch_scores if s >= DISCOVERY_THRESHOLD)
         self._sync_score_dict()
         self._evolve_seed_pool(batch_contexts, batch_scores)
         self._rotate_seed_pool(generation)
-        # Basin-hop stall accounting: strict improvement moves the basin
-        # center and clears the stall; anything else deepens it. The hop
-        # trigger in execute() reads _basin_stall.
-        if batch_scores:
-            _best_idx = max(range(len(batch_scores)), key=lambda i: batch_scores[i])
-            if batch_scores[_best_idx] > self._basin_best:
-                self._basin_best = float(batch_scores[_best_idx])
-                self._basin_center = batch_contexts[_best_idx].smiles
-                self._basin_stall = 0
-            else:
-                self._basin_stall += 1
         self._record_scaffolds(batch_contexts)
         self.state.record_batch(batch_scores, batch_viable)
 

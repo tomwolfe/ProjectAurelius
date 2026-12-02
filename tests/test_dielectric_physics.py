@@ -398,3 +398,19 @@ def test_phosphonate_uses_phosphoryl_dipole() -> None:
         groups = _count_dipole_groups(ctx.mol)
         assert groups.get("phosphate_group", 0) == 1
         assert groups.get("phosphonate_group", 0) == 0
+
+
+def test_formic_acid_chain_association_not_dimer() -> None:
+    """Formic-type acids (H-C(=O)OH) associate in open chains, not dimers.
+
+    Pins the Phase 3 carboxylic-tail fix: formic acid back-solves to g = 4.60
+    (open H-bonded chains, eps = 51.1), so the closed-dimer factor (0.63)
+    must not apply. Reverting the fix returns pred ~8.0 (err ~43).
+    Alkyl acids keep the dimer factor (acetic stays low, pinned above).
+    """
+    pred = _eps("O=CO")
+    assert abs(pred - 51.1) < 20.0, (
+        f"formic acid dielectric {pred:.2f} far from 51.1: chain association missing")
+    assert pred > 20.0, (
+        f"formic acid dielectric {pred:.2f}: dimer factor wrongly applied")
+    assert _eps("CC(=O)O") < 12.0, "acetic acid must keep the dimer factor"

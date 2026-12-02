@@ -14,7 +14,7 @@ EA_solution = EA_gas + delta_solv, and emits:
     boundedness/damping), conformal_coverage (conformal coverage),
     gc_xterm_bounds (GC cross-terms), weightvec_mono (pipeline weight vector)
   - a Lean file (--lean-out, default QED/AureliusExport.lean)
-with 14 theorems, pinned axioms [propext, Classical.choice, Quot.sound], zero admits.
+with 15 theorems, pinned axioms [propext, Classical.choice, Quot.sound], zero admits.
 """
 from __future__ import annotations
 

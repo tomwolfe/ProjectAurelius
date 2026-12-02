@@ -619,3 +619,48 @@ class TestMutationKillPins:
         assert test, "stratified split must keep a non-empty test share"
         frac = len(test) / (len(train) + len(test))
         assert 0.05 < frac < 0.35, f"test share {frac:.3f} must reflect ratio 0.2"
+
+    def test_corrected_batch_ood_lift_uses_multiply(self):
+        # Pins delta_correction.py:552 `_lifts * _ood_w`: a Mult->Div
+        # mutant (`_lifts / _ood_w`) inflates the HOMO lift by ~1.0 eV
+        # on polyfluorinated OOD molecules yet no accuracy assertion
+        # covers the batch path (all existing pins use predict_corrected).
+        dc = DeltaCorrection()
+        mols = [Chem.MolFromSmiles(s) for s in
+                ["FC(F)(F)OC(F)(F)F", "CCO", "CS(=O)(=O)C"]]
+        assert all(m is not None for m in mols)
+        homo, _lumo = dc.predict_corrected_batch(mols)
+        assert abs(float(homo[0]) - (-8.123456001281738)) < 1e-6
+        assert abs(float(homo[1]) - (-7.570085525512695)) < 1e-6
+        assert abs(float(homo[2]) - (-7.455757141113281)) < 1e-6
+
+    def test_batch_conductivity_uses_divide(self):
+        # Pins gc.py:506 `walden / _WALDEN_HALF_SATURATION` in the batch
+        # path: a Div->Mult mutant scales by 4.89 instead of dividing,
+        # shifting every output by 1.9-6.6 with zero rank change, so
+        # monotone/rank assertions cannot see it. Only an absolute pin
+        # on the batch path is observable.
+        import numpy as np
+
+        from aurelius.scoring.oracle.gc import (
+            predict_ionic_conductivity_proxy_batch,
+        )
+        d = np.array([60.0, 10.0, 90.0], dtype=np.float32)
+        v = np.array([1.5, 0.8, 3.0], dtype=np.float32)
+        ls = np.array([3.5, 2.0, 5.0], dtype=np.float32)
+        got = predict_ionic_conductivity_proxy_batch(d, v, ls)
+        assert abs(float(got[0]) - 8.894248962402344) < 1e-6
+        assert abs(float(got[1]) - 5.825318813323975) < 1e-6
+        assert abs(float(got[2]) - 7.863111972808838) < 1e-6
+
+    def test_defined_synergy_li_ideal_uses_add(self):
+        # Pins gc.py:1780 `frac1 * ls1 + f2 * ls2`: an Add->Sub mutant
+        # (or inner Mult->Div) shifts ls_ideal by 1.3-3.5, moving
+        # li_solvation_proxy far outside rounding noise. Dielectric and
+        # viscosity proxies use different ideals, so only the Li channel
+        # with asymmetric fractions exposes this line.
+        from aurelius.scoring.oracle.gc import defined_mixture_synergy
+
+        got = defined_mixture_synergy(30.0, 5.0, 1.0, 3.0, 4.5, 2.5, 0.3)
+        assert abs(got["li_solvation_proxy"] - 0.056) < 1e-9
+        assert abs(got["dielectric_proxy"] - (-2.1875)) < 1e-9

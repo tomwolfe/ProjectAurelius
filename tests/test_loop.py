@@ -341,3 +341,43 @@ class TestXtbSinglePointThreadSafety:
         # fine, but the cache must be sane and flush must not raise.
         assert 1 <= oracle.n_cached <= len(distinct_smiles)
         oracle.flush()
+
+    def test_basin_only_record_counts_generation_once(self, tmp_path):
+        """Basin-hop records must not double-count generation-scoped state.
+
+        Pins the Phase 1 double-_record_results fix: the hop path updates
+        only basin accept-if-better accounting. Generation, screened-count,
+        and scaffold batches advance exactly once (main flow). Reverting the
+        fix double-increments generations/total_screened on hop generations.
+        """
+        mock_pipeline = _make_mock_pipeline()
+        mock_engine = _make_mock_engine()
+        state = _make_loop_state(str(tmp_path / "basin_state.json"))
+
+        loop = DiscoveryLoop(
+            pipeline=mock_pipeline,
+            engine=mock_engine,
+            state=state,
+            max_generations=2,
+            batch_size=3,
+        )
+        ctxs = [MoleculeContext.from_smiles(s) for s in
+                ["CC(=O)OC", "CCO", "C1CCOC1"]]
+        ctxs = [c for c in ctxs if c is not None]
+        assert len(ctxs) == 3
+        loop._basin_best = 100.0
+        loop._basin_stall = 3
+
+        gen_before = state.generations
+        screened_before = state.total_screened
+        scaff_before = len(state.scaffolds_per_batch)
+        loop._record_results(ctxs, [10.0, 20.0, 30.0], 1, basin_only=True)
+
+        assert state.generations == gen_before, "hop must not advance generation"
+        assert state.total_screened == screened_before, "hop must not recount batch"
+        assert len(state.scaffolds_per_batch) == scaff_before, "hop must not rerecord scaffolds"
+        assert loop._basin_stall == 4, "non-improving hop deepens stall by exactly one"
+
+        loop._record_results(ctxs, [10.0, 20.0, 30.0], 1)
+        assert state.generations == gen_before + 1
+        assert state.total_screened == screened_before + 3
