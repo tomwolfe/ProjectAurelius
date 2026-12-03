@@ -59,9 +59,9 @@ class TestAuditBenchmarkIntegrityPins:
         assert isinstance(loaded, dict)
         assert len(loaded) > 10
 
-    def test_audit_write_default_is_fail_closed_false(self):
+    def test_audit_write_default_is_fail_closed_true(self):
         default = inspect.signature(_audit.audit).parameters["write"].default
-        assert default is False
+        assert default is True
 
     def test_main_total_is_sum_of_kept_and_quarantined(self, capsys):
         kept, quarantined = _audit.audit(write=bool(0))

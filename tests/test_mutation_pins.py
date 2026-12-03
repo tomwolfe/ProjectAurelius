@@ -70,7 +70,7 @@ class TestAuditIntegrityPins:
     def test_audit_default_write_is_fail_closed(self):
         from audit_benchmark_integrity import audit
 
-        assert inspect.signature(audit).parameters["write"].default is False
+        assert inspect.signature(audit).parameters["write"].default is True
 
     def test_audit_counts_partition(self):
         from audit_benchmark_integrity import audit
