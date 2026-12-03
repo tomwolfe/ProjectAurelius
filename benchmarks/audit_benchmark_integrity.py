@@ -51,7 +51,7 @@ def audit_entry(entry: dict[str, Any], verified: dict[str, dict[str, Any]]) -> l
     for keyword, smarts, message in _NAME_STRUCTURE_RULES:
         if keyword in name and (not mol.HasSubstructMatch(Chem.MolFromSmarts(smarts))):
             reasons.append(f"name says '{keyword}' but structure has {message}")
-    if _FLUORINE_NAME_PATTERN.search(name) and any((atom.GetAtomicNum() == 9 for atom in mol.GetAtoms())):
+    if _FLUORINE_NAME_PATTERN.search(name) and not any((atom.GetAtomicNum() == 9 for atom in mol.GetAtoms())):
         reasons.append('name says fluorinated but structure has no F')
     if 'glycol' in name and 'ether' not in name:
         n_oh = len(mol.GetSubstructMatches(Chem.MolFromSmarts('[OX2H]')))
