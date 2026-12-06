@@ -508,11 +508,11 @@ def run() -> int:
     if not (ea_better_rt > rt_better_ea):
         _gate_failures.append(f'EA must match-or-beat random_top_k on budget wins ({ea_better_rt} vs {rt_better_ea})')
     if _gate_failures:
-        print('  FAIL-CLOSED GATE FAILURES:')
+        print('  FAIL-CLOSED GATE FAILURES gate_pass=False:')
         for _f in _gate_failures:
             print(f'    - {_f}')
     else:
-        print('  EA GATE: PASS (beats random AND random_top_k at 20/40/60, p<0.05)')
+        print('  EA GATE: PASS gate_pass=True (beats random AND random_top_k at 20/40/60, p<0.05)')
     output: dict = {'candidate_count': len(CANDIDATE_SMILES), 'evaluations_per_strategy': budgets, 'total_evaluations': sum(budgets) * len(strategies) * len(seeds), 'strategies compared': strategies, 'seeds': seeds, 'budgets': budgets, 'budget_summary': budget_summary, 'wilcoxon_results': wilcoxon_results, 'cohens_d_results': cohens_d_results}
     output['verdict'] = '; '.join(verdict_parts)
     output['gate_failures'] = _gate_failures
