@@ -1,0 +1,7 @@
+{
+  "status": "RERANKED",
+  "reason": "xTB at /opt/homebrew/Caskroom/miniforge/base/envs/xtbtools/bin/xtb",
+  "candidates_not_reranked": [],
+  "n_candidates": 20,
+  "input": "benchmarks/results/validated_candidates.json"
+}
