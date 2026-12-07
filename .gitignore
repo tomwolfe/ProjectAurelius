@@ -28,6 +28,7 @@ wheels/
 # Pytest
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
 
 # Virtual environments
