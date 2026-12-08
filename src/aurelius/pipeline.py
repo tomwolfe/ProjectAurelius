@@ -576,7 +576,7 @@ class AureliusPipeline:
         total_score: float,
         lumo_eV: float,
         ctx: MoleculeContext | None,
-        grounding: float = 1.0,
+        grounding: float,
     ) -> float:
         # TOM LUMO gated out of ranking (fail-closed): raw unseen rho ~0.09
         # and Delta-corrected rho ~0.07 both miss the 0.30/0.60 aspirational
