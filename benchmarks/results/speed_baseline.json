@@ -3,30 +3,30 @@
   "seed": 42,
   "n_generations": 3,
   "batch_size": 24,
-  "wall_seconds": 8.667,
-  "pipeline_init_seconds": 0.004,
+  "wall_seconds": 5.2,
+  "pipeline_init_seconds": 0.005,
   "per_generation": [
     {
       "generation": 1,
       "n_evaluated": 23,
       "best": 100.0,
-      "record_overhead_s": 0.009
+      "record_overhead_s": 0.0085
     },
     {
       "generation": 2,
       "n_evaluated": 24,
       "best": 100.0,
-      "record_overhead_s": 0.0098
+      "record_overhead_s": 0.0112
     },
     {
       "generation": 3,
       "n_evaluated": 24,
       "best": 100.0,
-      "record_overhead_s": 0.0155
+      "record_overhead_s": 0.0162
     }
   ],
-  "n_screened": 124,
-  "throughput_mols_per_sec": 14.3064,
+  "n_screened": 133,
+  "throughput_mols_per_sec": 25.5749,
   "best_score": 100.0,
   "xtb_calls": 0,
   "xtb_cache_hits": 0,
@@ -37,34 +37,34 @@
   "tier0_prefilter_inits": 1,
   "stage_profile": {
     "generate": {
-      "total_s": 0.4444,
+      "total_s": 0.2909,
       "calls": 3,
-      "mean_s_per_call": 0.1481,
-      "share": 0.0513
+      "mean_s_per_call": 0.097,
+      "share": 0.0559
     },
     "filter": {
-      "total_s": 0.0056,
+      "total_s": 0.0062,
       "calls": 3,
-      "mean_s_per_call": 0.0019,
-      "share": 0.0007
+      "mean_s_per_call": 0.0021,
+      "share": 0.0012
     },
     "evaluate": {
-      "total_s": 8.1544,
+      "total_s": 4.8467,
       "calls": 3,
-      "mean_s_per_call": 2.7181,
-      "share": 0.9408
+      "mean_s_per_call": 1.6156,
+      "share": 0.932
     },
     "select": {
-      "total_s": 0.0989,
+      "total_s": 0.1399,
       "calls": 3,
-      "mean_s_per_call": 0.033,
-      "share": 0.0114
+      "mean_s_per_call": 0.0466,
+      "share": 0.0269
     },
     "record": {
-      "total_s": 0.0343,
+      "total_s": 0.0358,
       "calls": 3,
-      "mean_s_per_call": 0.0114,
-      "share": 0.004
+      "mean_s_per_call": 0.0119,
+      "share": 0.0069
     }
   },
   "note": "Baseline before any optimization. Do not optimize without this baseline.",
