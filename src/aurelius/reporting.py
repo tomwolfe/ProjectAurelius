@@ -241,12 +241,12 @@ class ReportingEngine:
         # DFT geometry-optimization gate (mandatory unless --skip-dft).
         # Runs xTB GFN2-xTB --opt to confirm a realistic 3-D geometry.
         if skip_dft:
-            dft_grounding_score = 1.0
+            dft_grounding_score = 0.0
             dft_final_energy_eV = float("nan")
-            dft_method = "skipped (--skip-dft)"
+            dft_method = "skipped (--skip-dft): ungrounded, never defaulted to 1.0"
         else:
             dft_result: dict[str, Any] = dft_geometry_optimize(mol, cache_path=dft_cache_path)
-            dft_grounding_score = float(dft_result.get("dft_grounding_score", 1.0))
+            dft_grounding_score = float(dft_result.get("dft_grounding_score", 0.0))
             dft_final_energy_eV = dft_result.get("dft_final_energy_eV", float("nan"))
             dft_method = dft_result.get("dft_method", "unknown")
 

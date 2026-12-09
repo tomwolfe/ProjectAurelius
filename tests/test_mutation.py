@@ -325,6 +325,97 @@ class TestMixtureFractionCmaEs:
         repeated = engine._mutate_mixture_fraction_cma_es(components, fracs)
         assert repeated == mixture
 
+    def test_optimizer_falls_back_to_perturbation_without_scipy(self, monkeypatch):
+        """Without scipy the optimizer must return perturbed fractions, not None.
+
+        Kills engine.py:934 break_return (``return
+        self._perturb_fractions(...)`` -> ``return None``): under the mutant
+        the ImportError fallback yields None, which is unparseable downstream.
+        """
+        import sys
+
+        import aurelius.agent.mutation.engine as E
+
+        engine = E.MutationEngine(
+            seed_smiles=["C1COC(=O)O1", "COCCOC"], n_jobs=1
+        )
+        monkeypatch.setitem(sys.modules, "scipy.optimize", None)
+        # Bypass the fraction cache so the scipy import path is exercised.
+        monkeypatch.setattr(
+            E.MutationEngine, "_cached_mixture_fractions", lambda self, c: None
+        )
+        mixture = engine._mutate_mixture_fraction_cma_es(
+            ["C1COC(=O)O1", "COCCOC"], [0.5, 0.5]
+        )
+        assert mixture is not None, "scipy-less fallback returned None"
+        parsed = parse_mixture_smiles_n(mixture)
+        assert parsed is not None, f"Unparseable fallback mixture: {mixture}"
+
+    def test_optimizer_falls_back_when_contexts_unbuildable(self, monkeypatch):
+        """Unparseable components must yield perturbed fractions, not None.
+
+        Kills engine.py:934 break_return (``return
+        self._perturb_fractions(...)`` -> ``return None``): under the mutant
+        the contexts-is-None fallback yields None.
+        """
+        import aurelius.agent.mutation.engine as E
+
+        engine = E.MutationEngine(
+            seed_smiles=["C1COC(=O)O1", "COCCOC"], n_jobs=1
+        )
+        monkeypatch.setattr(
+            E.MutationEngine, "_cached_mixture_fractions", lambda self, c: None
+        )
+        monkeypatch.setattr(E, "_mixture_proxy_targets", lambda components: None)
+        mixture = engine._mutate_mixture_fraction_cma_es(
+            ["C1COC(=O)O1", "COCCOC"], [0.5, 0.5]
+        )
+        assert mixture is not None, "contexts-None fallback returned None"
+        parsed = parse_mixture_smiles_n(mixture)
+        assert parsed is not None, f"Unparseable fallback mixture: {mixture}"
+
+    def test_brics_pair_order_legacy_path_on_default_seed(self, monkeypatch):
+        """Seed-42 engines must use the legacy stream, not the stateless shuffle.
+
+        Kills engine.py:266 negate_compare (``== 42`` -> ``!= 42``): under the
+        mutant the default-seed engine takes the stateless branch and calls
+        ``_proposal_shuffle``, which the legacy path never touches.
+        """
+        import aurelius.agent.mutation.engine as E
+
+        engine = E.MutationEngine(seed_smiles=["CCO"], seed=42)
+        calls: list = []
+        monkeypatch.setattr(
+            E.MutationEngine,
+            "_proposal_shuffle",
+            lambda self, items, tag, key: calls.append((tag, key)),
+        )
+        order = engine._brics_pair_order("CCO", n_pairs=8, budget=10)
+        assert calls == [], "legacy seed-42 path must not call _proposal_shuffle"
+        assert len(order) == min(10, 8 * 5)
+        assert all(0 <= i < 8 for i in order)
+
+    def test_mutate_batch_default_is_not_forced_exploration(self):
+        """The mutate_batch force_exploration default must stay False.
+
+        Kills engine.py:788 flip_bool (default False -> True): under the
+        mutant every default call runs in exploration mode. The default call
+        must match an explicit force_exploration=False call exactly.
+        """
+        import inspect
+
+        import aurelius.agent.mutation.engine as E
+
+        sig = inspect.signature(E.MutationEngine.mutate_batch)
+        assert sig.parameters["force_exploration"].default is False
+        e_default = E.MutationEngine(seed_smiles=["CCO"], seed=7, n_jobs=1)
+        out_default = e_default.mutate_batch(["CCO"], batch_size=5)
+        e_explicit = E.MutationEngine(seed_smiles=["CCO"], seed=7, n_jobs=1)
+        out_explicit = e_explicit.mutate_batch(
+            ["CCO"], batch_size=5, force_exploration=False
+        )
+        assert out_default == out_explicit
+
 
 # ---------------------------------------------------------------------------
 # BRICS pairing correctness (ADR-2026-08-07-10)

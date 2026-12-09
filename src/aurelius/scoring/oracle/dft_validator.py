@@ -340,7 +340,8 @@ def dft_geometry_optimize(
     Returns:
         Dict with keys:
           - ``dft_grounding_score`` (float): 1.0 if converged, 0.5 if failed,
-            1.0 if xTB unavailable (graceful degradation).
+            0.0 if xTB unavailable (fail-closed: uncomputed geometry never
+            passes the >= 0.80 cascade gate).
           - ``dft_final_energy_eV`` (float | None): Final SCF energy after
             optimization, or ``float('nan')`` if not computed.
           - ``dft_method`` (str): Description of the method used.
@@ -358,9 +359,9 @@ def dft_geometry_optimize(
     xtb_bin = _find_xtb_binary()
     if xtb_bin is None:
         result: dict[str, float | str | None] = {
-            "dft_grounding_score": 1.0,
+            "dft_grounding_score": 0.0,
             "dft_final_energy_eV": float("nan"),
-            "dft_method": "xTB unavailable (dft_grounding_score defaulted to 1.0)",
+            "dft_method": "xTB unavailable (fail-closed: ungrounded, dft_grounding_score=0.0)",
         }
     else:
         result = _run_xtb_optimization(mol, xtb_bin, timeout)

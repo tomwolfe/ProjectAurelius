@@ -215,7 +215,22 @@ class TestMutationKillPinsReduction:
       placeholder): with uncalibrated identity solution calibration, the
       solution path must stay fail-closed (out of span, low confidence)
       even when the raw value sits inside the calibrated span.
+    - reduction.py:843 flip_bool (``exist_ok=True`` vs ``False``): flushing
+      into a pre-existing directory must succeed; under the mutant makedirs
+      raises FileExistsError, the write is skipped and _dirty stays True.
     """
+
+    def test_flush_into_existing_directory(self, tmp_path):
+        import aurelius.scoring.oracle.reduction as R
+
+        subdir = tmp_path / "nested"
+        subdir.mkdir()
+        oracle = R.ReductionOracle(cache_path=str(subdir / "cache.json"))
+        oracle._cache = {"x": 1}
+        oracle._dirty = True
+        oracle.flush()
+        assert oracle._dirty is False
+        assert (subdir / "cache.json").is_file()
 
     def test_batch_fallback_when_pool_fails(self, monkeypatch):
         import aurelius.scoring.oracle.reduction as R

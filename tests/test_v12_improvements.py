@@ -844,6 +844,28 @@ class TestMutationKillPins:
         assert AureliusPipeline._check_al_corrosion_risk(Chem.MolFromSmiles("FC(F)(F)F")) == 0.7
         assert AureliusPipeline._check_al_corrosion_risk(Chem.MolFromSmiles("CCO")) == 1.0
 
+    def test_al_corrosion_ewg_fluorine_penalized(self):
+        """EWG-adjacent fluorine (no CF3) must trigger the Al-corrosion penalty.
+
+        Kills pipeline.py:399 negate_compare (n_f_ewg >= 1 -> < 1): both
+        molecules have n_f >= 2, no CF3, and >= 1 EWG-adjacent fluorine, so
+        only the n_f_ewg disjunct fires. Under the mutant both score 1.0.
+        """
+        from rdkit import Chem
+        from aurelius.pipeline import AureliusPipeline
+        assert AureliusPipeline._check_al_corrosion_risk(Chem.MolFromSmiles("FCC(=O)CF")) == 0.7
+        assert AureliusPipeline._check_al_corrosion_risk(Chem.MolFromSmiles("FS(=O)(=O)CF")) == 0.7
+        assert AureliusPipeline._check_al_corrosion_risk(Chem.MolFromSmiles("CCO")) == 1.0
+
+    def test_apply_penalties_none_ctx_passthrough(self):
+        """_apply_penalties with ctx=None must return total_score unchanged.
+
+        Kills pipeline.py:589 break_return (return total_score -> return
+        None): under the mutant the fail-closed passthrough returns None.
+        """
+        from aurelius.pipeline import AureliusPipeline
+        assert AureliusPipeline._apply_penalties(50.0, -1.0, None, 1.0) == 50.0
+
     def test_rank_by_xtb_residual_is_homo_minus_lpm(self):
         from aurelius.agent.loop import DiscoveryLoop
         from aurelius.scoring.oracle.lone_pair import predict_lone_pair_homo

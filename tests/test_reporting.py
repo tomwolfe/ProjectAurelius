@@ -156,13 +156,13 @@ class TestDFTCascadeGate:
     """Tests for the mandatory DFT geometry-optimization cascade gate."""
 
     def test_dft_grounding_score_defaulted_in_build_candidate(self) -> None:
-        """_build_candidate with skip_dft=True gives dft_grounding_score=1.0."""
+        """_build_candidate with skip_dft=True gives dft_grounding_score=0.0 (fail-closed)."""
         engine = ReportingEngine()
         result = _make_result()
         cand = engine._build_candidate(result, [], skip_dft=True)
         assert cand is not None
-        assert cand["dft_grounding_score"] == 1.0
-        assert cand["dft_method"] == "skipped (--skip-dft)"
+        assert cand["dft_grounding_score"] == 0.0
+        assert cand["dft_method"] == "skipped (--skip-dft): ungrounded, never defaulted to 1.0"
 
     def test_dft_gate_rejects_low_grounding_score(self) -> None:
         """Candidates with dft_grounding_score below 0.80 are rejected by cascade."""
