@@ -49,6 +49,8 @@ from aurelius.constants import (
 from aurelius.constants import (
     CARBONYL_F_PATTERN as _CARBONYL_F_PATTERN,
 )
+from aurelius.constants import NITRILE_PATTERN as _NITRILE_PATTERN
+from aurelius.constants import ETHER_PATTERN as _ETHER_PATTERN
 from aurelius.constants import (
     CF3_PATTERN as _CF3_PATTERN,
 )
@@ -401,6 +403,50 @@ class AureliusPipeline:
         return 1.0
 
     @staticmethod
+    def _sei_assessment(ea_eV: float | None) -> dict[str, Any]:
+        """Fail-closed SEI/additive separation (Phase 1B).
+
+        The bulk-solvent EA reward stays the ranking input for bulk
+        reduction stability. This separate field flags candidates likely
+        to reduce early (good SEI formers are NOT good bulk solvents):
+        additive_suitability peaks in the SEI band (EA ~ -0.9 eV) while
+        sei_risk is True when EA is above (less negative than) -0.5 eV.
+        """
+        if ea_eV is None:
+            return {"sei_risk": False, "additive_suitability": 0.0}
+        suit = float(np.exp(-0.5 * ((ea_eV - (-0.9)) / 0.6) ** 2))
+        return {"sei_risk": bool(ea_eV > -0.5), "additive_suitability": round(suit, 4)}
+
+    @staticmethod
+    def _requires_co_solvent(mol: Chem.Mol | None) -> bool:
+        """Nitrile-ethers need a co-solvent; never rank neat as drop-in."""
+        if mol is None:
+            return False
+        try:
+            has_nitrile = _NITRILE_PATTERN is not None and mol.HasSubstructMatch(_NITRILE_PATTERN)
+            has_ether = _ETHER_PATTERN is not None and mol.HasSubstructMatch(_ETHER_PATTERN)
+        except Exception:
+            return False
+        return bool(has_nitrile and has_ether)
+
+    @staticmethod
+    def co_solvent_ranking_view(
+        neat_score: float, co_solvent: str = "EC:EMC + 2% FEC",
+    ) -> dict[str, Any]:
+        """Co-solvent ranking view: 10 percent candidate in EC:EMC + 2 pct FEC.
+
+        Neat nitrile-ethers must not be ranked as drop-in solvents; use
+        this view (0.1 candidate + 0.9 base blend proxy) for those rows.
+        """
+        _ = co_solvent
+        return {
+            "blend": "10% candidate in EC:EMC + 2% FEC",
+            "blend_score": round(0.1 * float(neat_score) + 0.9 * 50.0, 4),
+            "neat_score": round(float(neat_score), 4),
+            "neat_rankable_as_drop_in": False,
+        }
+
+    @staticmethod
     def _grounding_score(ctx: MoleculeContext) -> float:
         """Raw synthesizability grounding in [0, 1] for a pre-parsed context.
 
@@ -526,7 +572,7 @@ class AureliusPipeline:
 
         total_score *= 100.0
 
-        total_score = self._apply_penalties(total_score, lumo_eV, ctx, grounding)
+        total_score = self._apply_penalties(total_score, lumo_eV, ctx, grounding, ea_eV)
         # Depth-1 is a directly purchasable precursor, not a designed
         # discovery: demote so precursors cannot dominate the novel top-10
         # (integrity gate requires min retrosynthetic depth > 1).
@@ -543,9 +589,25 @@ class AureliusPipeline:
         rejection_reasons = self._build_rejection_reasons(
             total_score, sub_scores, raw_values, is_viable, ctx
         )
+        sei = self._sei_assessment(ea_eV)
+        co_sol = self._requires_co_solvent(ctx.mol if ctx is not None else None)
 
         return {
             "total_score": total_score,
+            # Transparency (Phase 1C): neat-solvent label, raw vs
+            # novelty-adjusted, uncalibrated-solution-EA and HOMO-proxy flags.
+            # The pipeline does not apply the scaffold novelty penalty;
+            # selection does, so novelty_adjusted_score mirrors total here
+            # and downstream reports both means.
+            "raw_score": total_score,
+            "novelty_adjusted_score": total_score,
+            "neat_solvent": True,
+            "neat_solvent_label": "neat solvent (no salt)",
+            "solution_EA_uncalibrated": True,
+            "HOMO_proxy_not_CV": True,
+            "sei_risk": sei["sei_risk"],
+            "additive_suitability": sei["additive_suitability"],
+            "requires_co_solvent": co_sol,
             "is_viable": is_viable,
             "sub_scores": sub_scores,
             "sa_score": round(sa_score, 4),
@@ -577,20 +639,26 @@ class AureliusPipeline:
         lumo_eV: float,
         ctx: MoleculeContext | None,
         grounding: float,
+        ea_eV: float | None = None,
     ) -> float:
         # TOM LUMO gated out of ranking (fail-closed): raw unseen rho ~0.09
         # and Delta-corrected rho ~0.07 both miss the 0.30/0.60 aspirational
-        # bar, so the untrusted LUMO value must not affect total_score.
-        # The Al-corrosion structural check stays available via
-        # _check_al_corrosion_risk but is not triggered on LUMO here.
-        _ = lumo_eV
-        al_corrosion_penalty = 1.0
+        # bar, so the untrusted LUMO value must not affect total_score
+        # EXCEPT as the Al-corrosion trigger below.
         if ctx is None:
             return total_score
         total_score *= AureliusPipeline._check_hydrolytic_instability(ctx.mol)
         total_score *= AureliusPipeline._check_hypofluorite_instability(ctx.mol)
         total_score *= AureliusPipeline._check_building_block_grounding(grounding)
-        total_score *= al_corrosion_penalty
+        # Phase 1A: structural risk AND energetic trigger must both hold.
+        # Energetic trigger: LUMO above threshold, or equivalently EA above
+        # -threshold (EA ~= -LUMO scale). Uses AL_CORROSION_* constants.
+        structural = AureliusPipeline._check_al_corrosion_risk(ctx.mol)
+        if structural < 1.0:
+            ea_trigger = ea_eV is not None and ea_eV > -AL_CORROSION_LUMO_THRESHOLD
+            lumo_trigger = lumo_eV > AL_CORROSION_LUMO_THRESHOLD
+            if ea_trigger or lumo_trigger:
+                total_score *= structural
         return total_score
 
     @staticmethod

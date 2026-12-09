@@ -110,3 +110,10 @@ format used by the mutation engine. Output is a JSON dictionary.
 - `src/aurelius/types.py` — `parse_mixture_smiles_n`, `format_mixture_smiles_n`
 - `src/aurelius/scoring/oracle/dft_validator.py` — ORCA re-ranking gate
   (`DFTValidator`, `spearman_correlation`, `has_orca`)
+
+## Phase 1 transparency and SEI separation
+
+- Every scored output carries: `neat_solvent` (True, label "neat solvent (no salt)"), `raw_score` vs `novelty_adjusted_score` (pipeline reports both; selection applies KNOWN_SCAFFOLD_PENALTY=0.2 downstream), `solution_EA_uncalibrated` (True: solution EA calibration is the identity placeholder (1.0, 0.0)), `HOMO_proxy_not_CV` (True: HOMO is a proxy, not cyclic voltammetry).
+- Known means are reported BOTH with and without the novelty penalty (`known_mean_score_raw`, `known_mean_score_novelty_adjusted`); the penalty itself is kept.
+- Bulk-solvent ranking keeps the EA reward for bulk reduction stability. A separate fail-closed field `sei_risk` / `additive_suitability` flags early reducers; a good SEI former must NOT score as a good bulk solvent.
+- Nitrile-ethers carry `requires_co_solvent=True` and must be ranked via the co-solvent view (10 percent candidate in EC:EMC + 2 percent FEC), never as neat drop-in solvents. If nitriles still dominate the neat ranking, that is reported as a remaining proxy failure.

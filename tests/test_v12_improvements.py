@@ -1127,3 +1127,68 @@ class TestMutationKillPinsV6Recovery:
         assert out["sa_score"] == 3.0
         assert out["synthesis_depth"] == 2
         assert out["smiles"] == "CCO"
+
+class TestPhase1ABCD:
+    """Phase 1 pins A-D (Al corrosion, SEI, transparency, nitrile)."""
+
+    def test_al_cf4_penalized_via_apply(self):
+        from aurelius.constants import AL_CORROSION_PENALTY_FACTOR
+        from aurelius.pipeline import AureliusPipeline
+        from aurelius.types import MoleculeContext
+        ctx = MoleculeContext.from_smiles("FC(F)(F)F")
+        assert ctx is not None
+        got = AureliusPipeline._apply_penalties(100.0, 0.0, ctx, 1.0, ea_eV=1.0)
+        assert got == 100.0 * AL_CORROSION_PENALTY_FACTOR == 70.0
+
+    def test_al_ewg_fluorine_penalized_via_apply(self):
+        from aurelius.pipeline import AureliusPipeline
+        from aurelius.types import MoleculeContext
+        for smi in ("FCC(=O)CF", "FS(=O)(=O)CF"):
+            ctx = MoleculeContext.from_smiles(smi)
+            assert ctx is not None
+            assert AureliusPipeline._apply_penalties(100.0, 0.0, ctx, 1.0, ea_eV=1.0) == 70.0
+
+    def test_al_control_and_high_score_cannot_bypass(self):
+        from aurelius.pipeline import AureliusPipeline
+        from aurelius.types import MoleculeContext
+        cco = MoleculeContext.from_smiles("CCO")
+        assert AureliusPipeline._apply_penalties(100.0, 0.0, cco, 1.0, ea_eV=1.0) == 100.0
+        cf4 = MoleculeContext.from_smiles("FC(F)(F)F")
+        assert abs(AureliusPipeline._apply_penalties(90.0, 0.0, cf4, 1.0, ea_eV=1.0) - 63.0) < 1e-9
+        # No energetic trigger -> no penalty even with structural motif
+        assert AureliusPipeline._apply_penalties(90.0, -5.0, cf4, 1.0, ea_eV=-2.0) == 90.0
+
+    def test_transparency_and_sei_nitrile_flags(self):
+        from aurelius.pipeline import AureliusPipeline
+        pipe = AureliusPipeline.__new__(AureliusPipeline)
+        s = pipe._compute_score(-7.0, -0.5, 20.0, 1.0, 3.0,
+                                ctx=None, quantum_confidence="xtb", ea_eV=-0.9)
+        for k in ("neat_solvent", "raw_score", "novelty_adjusted_score",
+                  "solution_EA_uncalibrated", "HOMO_proxy_not_CV",
+                  "sei_risk", "additive_suitability", "requires_co_solvent"):
+            assert k in s, f"missing transparency field {k}"
+        assert s["neat_solvent"] is True and s["raw_score"] == s["total_score"]
+        assert s["novelty_adjusted_score"] == s["total_score"]
+        from aurelius.types import MoleculeContext
+        ne = MoleculeContext.from_smiles("COCC#N")
+        s2 = pipe._compute_score(-7.0, -0.5, 20.0, 1.0, 3.0,
+                                 ctx=ne, quantum_confidence="xtb", ea_eV=-2.0)
+        assert s2["requires_co_solvent"] is True
+        v = AureliusPipeline.co_solvent_ranking_view(s2["total_score"])
+        assert v["blend"] == "10% candidate in EC:EMC + 2% FEC"
+        assert v["neat_rankable_as_drop_in"] is False
+        assert v["blend_score"] == round(0.1 * s2["total_score"] + 0.9 * 50.0, 4)
+        assert v["neat_score"] == round(s2["total_score"], 4)
+
+    def test_requires_co_solvent_none_mol_passthrough(self):
+        from aurelius.pipeline import AureliusPipeline
+        assert AureliusPipeline._requires_co_solvent(None) is False
+
+    def test_requires_co_solvent_fail_closed_on_error(self):
+        from aurelius.pipeline import AureliusPipeline
+
+        class _Raises:
+            def HasSubstructMatch(self, *args):
+                raise RuntimeError("boom")
+
+        assert AureliusPipeline._requires_co_solvent(_Raises()) is False

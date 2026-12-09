@@ -155,6 +155,25 @@ def build_from_simulator():
                  "COP(=O)(OC)OC", "O=CO", "OCCO"):
         _pp, _ = _gcdp(_MC2.from_smiles(_smi))
         assert 0.75 <= _pp <= 1.0, f"OOD clamp violated for {_smi}: {_pp}"
+    # Al-corrosion monotonicity pin (fail-closed for alPenalty_mono):
+    # the 0.7 multiplicative factor from constants must actually apply when
+    # structural criteria AND the LUMO/EA threshold hold, and must not fire
+    # for the non-fluorinated control. High proxy scores cannot bypass it.
+    from aurelius.constants import (
+        AL_CORROSION_LUMO_THRESHOLD as _AL_T,
+        AL_CORROSION_PENALTY_FACTOR as _AL_F,
+    )
+    from aurelius.pipeline import AureliusPipeline as _AP
+    from aurelius.types import MoleculeContext as _MC3
+    assert _AL_F == 0.7
+    _cf4 = _MC3.from_smiles("FC(F)(F)F")
+    assert _AP._check_al_corrosion_risk(_cf4.mol) == _AL_F
+    assert abs(_AP._apply_penalties(100.0, 0.0, _cf4, 1.0, ea_eV=1.0) - 100.0 * _AL_F) < 1e-9
+    assert _AP._apply_penalties(100.0, -5.0, _cf4, 1.0, ea_eV=-2.0) == 100.0
+    _cco = _MC3.from_smiles("CCO")
+    assert _AP._apply_penalties(100.0, 0.0, _cco, 1.0, ea_eV=1.0) == 100.0
+    assert _AP._apply_penalties(90.0, 0.0, _cf4, 1.0, ea_eV=1.0) < 90.0
+    assert abs(_AP._apply_penalties(90.0, 0.0, _cf4, 1.0, ea_eV=1.0) - 90.0 * _AL_F) < 1e-9
     _pin_oracle_invariants(R)
     return {"a_ea": A_EA, "b_ea": B_EA, "born_c": BORN_C}
 
@@ -569,6 +588,14 @@ theorem ood_penalty_bounds (p : ℝ) :
   · exact le_min (by norm_num) (le_max_left _ _)
   · exact min_le_left _ _
 
+-- Al-corrosion penalty monotonicity: factor 0.7 can only discount.
+def alPen (s : ℝ) : ℝ := 0.7 * s
+
+theorem alPenalty_mono (s : ℝ) (hs : 0 ≤ s) :
+    alPen s ≤ s := by
+  unfold alPen
+  linarith
+
 #print axioms ea_calibration_affine
 #print axioms born_solvation_pos
 #print axioms ea_bounds
@@ -584,6 +611,7 @@ theorem ood_penalty_bounds (p : ℝ) :
 #print axioms gc_xterm_bounds
 #print axioms weightvec_mono
 #print axioms ood_penalty_bounds
+#print axioms alPenalty_mono
 """
 
 TEXT_TEMPLATE = """{a_num} * x / 1000 + ({b_num}) / 10000 = {a_num} * x / 1000 + ({b_num}) / 10000

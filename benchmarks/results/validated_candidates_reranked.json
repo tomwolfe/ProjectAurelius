@@ -99,6 +99,20 @@
       "homo_rerank_eV": -7.2794
     },
     {
+      "smiles": "CCOCS(=O)(=O)CF",
+      "score": 79.64435491600169,
+      "dielectric": 25.3539,
+      "viscosity": 2.4963,
+      "li_solv": 3.5118,
+      "retro_depth": 2,
+      "scaffold": "",
+      "dscf_ea_eV": -1.7139,
+      "dscf_ea_method": "xtb_dscf",
+      "dscf_homo_eV": -11.6634,
+      "dscf_homo_method": "xtb_sp",
+      "homo_rerank_eV": -7.4358
+    },
+    {
       "smiles": "COCOCC#N",
       "score": 99.99,
       "dielectric": 19.8539,
@@ -111,20 +125,6 @@
       "dscf_homo_eV": -11.6427,
       "dscf_homo_method": "xtb_sp",
       "homo_rerank_eV": -7.4224
-    },
-    {
-      "smiles": "N#CCOCOC(F)(F)F",
-      "score": 99.99,
-      "dielectric": 18.0507,
-      "viscosity": 1.3901,
-      "li_solv": 1.6349,
-      "retro_depth": 2,
-      "scaffold": "",
-      "dscf_ea_eV": -1.3282,
-      "dscf_ea_method": "xtb_dscf",
-      "dscf_homo_eV": -12.1864,
-      "dscf_homo_method": "xtb_sp",
-      "homo_rerank_eV": -7.5233
     },
     {
       "smiles": "CCOCOC(=O)OC",
@@ -142,7 +142,7 @@
     },
     {
       "smiles": "N#CCOC(F)(F)F",
-      "score": 100.0,
+      "score": 82.40679243055897,
       "dielectric": 22.8651,
       "viscosity": 1.2114,
       "li_solv": 1.0749,
@@ -225,18 +225,18 @@
       "homo_rerank_eV": -7.4252
     },
     {
-      "smiles": "COC(=O)OCOC(F)(F)F",
-      "score": 84.88462377464514,
-      "dielectric": 3.5582,
-      "viscosity": 0.477,
-      "li_solv": 1.5728,
+      "smiles": "N#CCOCS(=O)(=O)CF",
+      "score": 80.0,
+      "dielectric": 19.2333,
+      "viscosity": 2.4544,
+      "li_solv": 4.3336,
       "retro_depth": 2,
       "scaffold": "",
-      "dscf_ea_eV": -0.7492,
+      "dscf_ea_eV": -0.7597,
       "dscf_ea_method": "xtb_dscf",
-      "dscf_homo_eV": -12.5639,
+      "dscf_homo_eV": -11.9861,
       "dscf_homo_method": "xtb_sp",
-      "homo_rerank_eV": -7.6981
+      "homo_rerank_eV": -7.4588
     },
     {
       "smiles": "COC(=O)OCS(C)(=O)=O",

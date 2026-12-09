@@ -171,6 +171,14 @@ theorem ood_penalty_bounds (p : ℝ) :
   · exact le_min (by norm_num) (le_max_left _ _)
   · exact min_le_left _ _
 
+-- Al-corrosion penalty monotonicity: factor 0.7 can only discount.
+def alPen (s : ℝ) : ℝ := 0.7 * s
+
+theorem alPenalty_mono (s : ℝ) (hs : 0 ≤ s) :
+    alPen s ≤ s := by
+  unfold alPen
+  linarith
+
 #print axioms ea_calibration_affine
 #print axioms born_solvation_pos
 #print axioms ea_bounds
@@ -186,3 +194,4 @@ theorem ood_penalty_bounds (p : ℝ) :
 #print axioms gc_xterm_bounds
 #print axioms weightvec_mono
 #print axioms ood_penalty_bounds
+#print axioms alPenalty_mono
