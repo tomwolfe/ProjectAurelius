@@ -72,22 +72,37 @@ class TestV12DeRating:
         assert li_solv_obj is None, "li_solvation_reward must be removed from scoring (no silent de-rate)"
 
     def test_reduction_stability_weight_increased(self):
-        """Reduction stability (ΔSCF EA) weight should absorb freed LUMO + donor weight."""
-        from aurelius.pipeline import _SCORE_WEIGHT_REDUCTION_STABILITY
+        """Reduction stability (DeltaSCF EA) weight should absorb freed LUMO + donor weight."""
+        from aurelius.pipeline import (
+            _SCORE_WEIGHT_HOMO,
+            _SCORE_WEIGHT_NORM,
+            _SCORE_WEIGHT_REDUCTION_STABILITY,
+        )
 
         # Original: SCORE_WEIGHT_LUMO (0.23) + 0.075 from donor = 0.305, plus
-        # Phase-1 donor-removal +0.025 = 0.33
-        assert _SCORE_WEIGHT_REDUCTION_STABILITY == 0.33, \
-            f"Reduction stability weight should be 0.33, got {_SCORE_WEIGHT_REDUCTION_STABILITY}"
+        # Phase-1 donor-removal +0.025 = 0.33 raw. Weights are normalised by
+        # _SCORE_WEIGHT_NORM so the composite keeps a 0-100 scale.
+        assert _SCORE_WEIGHT_REDUCTION_STABILITY == 0.33 / _SCORE_WEIGHT_NORM
+        # Relative importance is preserved exactly by uniform normalisation:
+        # RS/HOMO must equal the raw 0.33/0.17 ratio.
+        assert abs(
+            _SCORE_WEIGHT_REDUCTION_STABILITY / _SCORE_WEIGHT_HOMO - 0.33 / 0.17
+        ) < 1e-12
 
     def test_dielectric_weight_increased(self):
         """Dielectric weight should absorb freed donor weight."""
-        from aurelius.pipeline import _SCORE_WEIGHT_DIELECTRIC
+        from aurelius.pipeline import (
+            _SCORE_WEIGHT_DIELECTRIC,
+            _SCORE_WEIGHT_HOMO,
+            _SCORE_WEIGHT_NORM,
+        )
 
         # Original: SCORE_WEIGHT_DIELECTRIC (0.17) + 0.075 from donor = 0.245,
-        # plus Phase-1 donor-removal +0.025 = 0.27
-        assert _SCORE_WEIGHT_DIELECTRIC == 0.27, \
-            f"Dielectric weight should be 0.27, got {_SCORE_WEIGHT_DIELECTRIC}"
+        # plus Phase-1 donor-removal +0.025 = 0.27 raw, normalised to scale.
+        assert _SCORE_WEIGHT_DIELECTRIC == 0.27 / _SCORE_WEIGHT_NORM
+        assert abs(
+            _SCORE_WEIGHT_DIELECTRIC / _SCORE_WEIGHT_HOMO - 0.27 / 0.17
+        ) < 1e-12
 
     def test_known_electrolytes_still_score_well(self):
         """De-rating should not break known-good electrolyte scoring.
@@ -123,8 +138,8 @@ class TestV12DeRating:
             assert score >= 0.0, f"Score should be non-negative: {score}"
 
     def test_weight_sum_unchanged(self):
-        """Total weight of all objectives should remain at the same level as before de-rating."""
-        from aurelius.pipeline import _OBJECTIVES
+        """Total weight of all objectives must sum to 1.0 with original proportions."""
+        from aurelius.pipeline import _OBJECTIVES, _SCORE_WEIGHT_NORM
         from aurelius.constants import (
             SCORE_WEIGHT_LUMO,
             SCORE_WEIGHT_HOMO,
@@ -133,18 +148,23 @@ class TestV12DeRating:
             SCORE_WEIGHT_LI_SOLVATION,
             SCORE_WEIGHT_SA,
         )
-        
+
         total_weight = sum(obj.weight for obj in _OBJECTIVES)
-        
-        # Original sum: LUMO(0.23) + HOMO(0.17) + DIELECTRIC(0.17) + VISCOSITY(0.14) + 
-        # LI_SOLVATION(0.20) + SA(0.01) + synthesizability_reward(0.20) + grounding(0.15) = 1.27
+
+        # Raw pre-normalisation sum: LUMO(0.23) + HOMO(0.17) + DIELECTRIC(0.17) +
+        # VISCOSITY(0.14) + LI_SOLVATION(0.20) + SA(0.01)
+        # + synthesizability_reward(0.20) + grounding(0.15) = 1.27.
+        # Uniform normalisation preserves every relative proportion exactly
+        # while restoring a meaningful 0-100 composite scale (previously any
+        # weighted average above 0.787 clipped to exactly 100.0, destroying
+        # top-end resolution and making strictly-better recovery unprovable).
         original_sum = (
             SCORE_WEIGHT_LUMO + SCORE_WEIGHT_HOMO + SCORE_WEIGHT_DIELECTRIC +
             SCORE_WEIGHT_VISCOSITY + SCORE_WEIGHT_LI_SOLVATION + SCORE_WEIGHT_SA + 0.20 + 0.15
         )
-        # The total should remain the same (weights just redistributed)
-        assert abs(total_weight - original_sum) < 0.01, \
-            f"Total objective weight should remain {original_sum}, got {total_weight}"
+        assert abs(original_sum - _SCORE_WEIGHT_NORM) < 1e-12
+        assert abs(total_weight - 1.0) < 1e-12, \
+            f"Total objective weight should be 1.0, got {total_weight}"
 
 
 class TestV12NovelScaffoldQuota:
@@ -541,7 +561,12 @@ class TestMutationKillPinsClosure:
         c2 = MoleculeContext.from_smiles("COC(=O)OC")
         res = pipeline.screen_mixture(c1, c2, frac1=0.25)
         assert list(res.keys()) == ["component1", "component2", "mixture_properties", "score"]
-        assert res["score"]["total_score"] == 54.6126744724258
+        # Exact total under normalised weights (sum 1.0): component
+        # weighted averages rescale by 1/1.27 while the 0..6 synergy bonus
+        # is unscaled, so the mixture total is not a pure rescale of the
+        # pre-normalisation 54.6126744724258. Frac-split math, keys, and
+        # property mixing below are scale-independent and unchanged.
+        assert res["score"]["total_score"] == 44.277696434980946
         h1 = res["component1"]["tier2"]["homo_eV"]
         h2 = res["component2"]["tier2"]["homo_eV"]
         l1 = res["component1"]["tier2"]["lumo_eV"]

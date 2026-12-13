@@ -2,7 +2,7 @@
   "candidates": [
     {
       "smiles": "CCS(C)(=O)=O",
-      "score": 97.60158371565873,
+      "score": 76.85164072099113,
       "dielectric": 32.3682,
       "viscosity": 2.0563,
       "li_solv": 2.9159,
@@ -15,7 +15,7 @@
     },
     {
       "smiles": "CC(C)OCS(C)(=O)=O",
-      "score": 86.10141940644414,
+      "score": 67.79639323342057,
       "dielectric": 23.1077,
       "viscosity": 3.8429,
       "li_solv": 4.0038,
@@ -28,7 +28,7 @@
     },
     {
       "smiles": "CCOCS(C)(=O)=O",
-      "score": 93.18863825708658,
+      "score": 73.37688051739102,
       "dielectric": 26.0487,
       "viscosity": 2.4698,
       "li_solv": 3.9757,
@@ -41,7 +41,7 @@
     },
     {
       "smiles": "COCS(C)(=O)=O",
-      "score": 95.67982845710958,
+      "score": 75.3384476040233,
       "dielectric": 29.8884,
       "viscosity": 2.1282,
       "li_solv": 3.9477,
@@ -54,7 +54,7 @@
     },
     {
       "smiles": "COCCOCS(C)(=O)=O",
-      "score": 91.68425923731606,
+      "score": 72.19233010812289,
       "dielectric": 21.9574,
       "viscosity": 3.1326,
       "li_solv": 5.1357,
@@ -67,7 +67,7 @@
     },
     {
       "smiles": "COCC#N",
-      "score": 100.0,
+      "score": 89.29855287724095,
       "dielectric": 25.9265,
       "viscosity": 0.9688,
       "li_solv": 2.8418,
@@ -80,7 +80,7 @@
     },
     {
       "smiles": "CCOCC#N",
-      "score": 100.0,
+      "score": 87.17946062548222,
       "dielectric": 21.5614,
       "viscosity": 1.059,
       "li_solv": 2.8698,
@@ -93,7 +93,7 @@
     },
     {
       "smiles": "CCOCS(=O)(=O)CF",
-      "score": 79.64435491600169,
+      "score": 62.712090485040676,
       "dielectric": 25.3539,
       "viscosity": 2.4963,
       "li_solv": 3.5118,
@@ -106,7 +106,7 @@
     },
     {
       "smiles": "COCOCC#N",
-      "score": 99.99,
+      "score": 85.61262399375646,
       "dielectric": 19.8539,
       "viscosity": 1.0894,
       "li_solv": 3.4018,
@@ -119,7 +119,7 @@
     },
     {
       "smiles": "CCOCOC(=O)OC",
-      "score": 85.18483359380292,
+      "score": 67.07467212110464,
       "dielectric": 3.5477,
       "viscosity": 0.4314,
       "li_solv": 3.3678,
@@ -132,7 +132,7 @@
     },
     {
       "smiles": "N#CCOC(F)(F)F",
-      "score": 82.40679243055897,
+      "score": 64.88723813429839,
       "dielectric": 22.8651,
       "viscosity": 1.2114,
       "li_solv": 1.0749,
@@ -145,7 +145,7 @@
     },
     {
       "smiles": "COCOC(=O)OC",
-      "score": 87.57738787156742,
+      "score": 68.95857312721846,
       "dielectric": 3.7979,
       "viscosity": 0.3722,
       "li_solv": 3.3398,
@@ -158,7 +158,7 @@
     },
     {
       "smiles": "COCCOCOC(=O)OC",
-      "score": 84.30389993751196,
+      "score": 66.38102357284406,
       "dielectric": 3.5902,
       "viscosity": 0.5614,
       "li_solv": 4.5277,
@@ -171,7 +171,7 @@
     },
     {
       "smiles": "COC(=O)C(C)(C)C",
-      "score": 82.80576277939494,
+      "score": 65.2013880152716,
       "dielectric": 5.442,
       "viscosity": 0.6546,
       "li_solv": 1.932,
@@ -184,7 +184,7 @@
     },
     {
       "smiles": "COCOC(=O)OCOC",
-      "score": 84.34432375280797,
+      "score": 66.41285334866768,
       "dielectric": 3.7811,
       "viscosity": 0.4646,
       "li_solv": 3.8998,
@@ -197,7 +197,7 @@
     },
     {
       "smiles": "CS(=O)(=O)COCC#N",
-      "score": 99.92,
+      "score": 83.55365567844648,
       "dielectric": 19.7434,
       "viscosity": 2.4277,
       "li_solv": 4.7976,
@@ -210,7 +210,7 @@
     },
     {
       "smiles": "N#CCOCS(=O)(=O)CF",
-      "score": 80.0,
+      "score": 65.05417924086272,
       "dielectric": 19.2333,
       "viscosity": 2.4544,
       "li_solv": 4.3336,
@@ -223,7 +223,7 @@
     },
     {
       "smiles": "COC(=O)OCS(C)(=O)=O",
-      "score": 99.64,
+      "score": 79.88429749270723,
       "dielectric": 24.131,
       "viscosity": 2.506,
       "li_solv": 4.2357,
@@ -236,7 +236,7 @@
     },
     {
       "smiles": "CC(C)(C)C(=O)OCS(C)(=O)=O",
-      "score": 89.20649220892349,
+      "score": 70.24133244797126,
       "dielectric": 18.6284,
       "viscosity": 5.1792,
       "li_solv": 3.8878,
@@ -249,7 +249,7 @@
     },
     {
       "smiles": "CCOCS(=O)(=O)F",
-      "score": 80.0,
+      "score": 63.720683831258114,
       "dielectric": 28.7923,
       "viscosity": 2.1136,
       "li_solv": 3.1837,

@@ -125,7 +125,14 @@ def _extract_ea(tier2_result: dict[str, Any] | None) -> float | None:
     return float(value) if isinstance(value, (int, float)) else None
 
 
-# Weight constants for the composite score.
+# Weight constants for the composite score. All seven weights are
+# normalised by _SCORE_WEIGHT_NORM (the raw sum 1.27) so the vector sums
+# to exactly 1.0 and the composite keeps a meaningful 0-100 scale.
+# Without normalisation every molecule above a 0.787 weighted average
+# clips to exactly 100.0, destroying top-end resolution (mass ties at
+# the ceiling) and making strictly-better recovery unobservable, which
+# broke the basin-hop escape proof. Uniform scaling preserves every
+# relative importance exactly; only the saturating scale is fixed.
 # ADR-2026-08-15: li_solvation_reward (donor number) de-rated from 0.20 to 0.05
 # due to poor rank correlation (ρ ≈ 0.19). Freed weight redistributed to
 # reduction_stability_reward (ΔSCF EA, ρ = 0.91) and dielectric_reward.
@@ -135,12 +142,15 @@ def _extract_ea(tier2_result: dict[str, Any] | None) -> float | None:
 # Phase 1 (aurelius-global-closure): donor number removed from scoring
 # (no silent de-rate, ρ ≈ 0.19); freed 0.05 split to reduction (+0.025)
 # and dielectric (+0.025).
-_SCORE_WEIGHT_REDUCTION_STABILITY: float = 0.33  # was 0.23 (SCORE_WEIGHT_LUMO) + 0.075 + 0.025
-_SCORE_WEIGHT_HOMO: float = 0.17
-_SCORE_WEIGHT_DIELECTRIC: float = 0.27  # was 0.17 + 0.075 + 0.025
-_SCORE_WEIGHT_VISCOSITY: float = 0.14
+_SCORE_WEIGHT_NORM: float = 1.27  # raw sum of the seven weights below
+_SCORE_WEIGHT_REDUCTION_STABILITY: float = 0.33 / _SCORE_WEIGHT_NORM  # was 0.23 (SCORE_WEIGHT_LUMO) + 0.075 + 0.025
+_SCORE_WEIGHT_HOMO: float = 0.17 / _SCORE_WEIGHT_NORM
+_SCORE_WEIGHT_DIELECTRIC: float = 0.27 / _SCORE_WEIGHT_NORM  # was 0.17 + 0.075 + 0.025
+_SCORE_WEIGHT_VISCOSITY: float = 0.14 / _SCORE_WEIGHT_NORM
 _SCORE_WEIGHT_LI_SOLVATION: float = 0.0  # removed from scoring (was de-rated 0.05)
-_SCORE_WEIGHT_SA: float = 0.01
+_SCORE_WEIGHT_SA: float = 0.01 / _SCORE_WEIGHT_NORM
+_SCORE_WEIGHT_SYNTH: float = 0.20 / _SCORE_WEIGHT_NORM
+_SCORE_WEIGHT_GROUNDING: float = 0.15 / _SCORE_WEIGHT_NORM
 
 _OBJECTIVES: list[Objective] = [
     # ADR-2026-08-10: reduction stability is ranked by ΔSCF electron affinity
@@ -166,10 +176,10 @@ _OBJECTIVES: list[Objective] = [
     Objective("sa_penalty", "sa_score", _SCORE_WEIGHT_SA,
               lambda v: _sigmoid(v, SA_THRESHOLD, 2.0, False),
               failure_reason_template="SA score={value:.2f} (hard to synthesize)"),
-    Objective("synthesizability_reward", "sa_score", 0.20,
+    Objective("synthesizability_reward", "sa_score", _SCORE_WEIGHT_SYNTH,
               lambda v: 1.0 - (v / 10.0),
               failure_reason_template="SA score={value:.2f} (hard to synthesize)"),
-    Objective("combined_grounding_score", "grounding", 0.15,
+    Objective("combined_grounding_score", "grounding", _SCORE_WEIGHT_GROUNDING,
               lambda v: v,
               failure_reason_template="grounding={value:.3f} (no BRICS grounding)"),
 ]

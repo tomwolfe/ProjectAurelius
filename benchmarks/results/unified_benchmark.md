@@ -1,7 +1,7 @@
 # Unified Benchmark Report
 
 **Status**: ✅ PASS
-**Generated**: 2026-12-09 12:36:29
+**Generated**: 2026-12-10 22:03:31
 
 ## Tolerances
 ### Orbital
@@ -74,15 +74,15 @@
 - Donor Number: Oracle ρ=+0.2993, RF ρ=+0.3726 ± 0.3684, gap=-0.0733 ⚠️
 
 ### Discovery Metrics
-- Rediscovery rate MIN (seeded-exact recovery, GATING): 80.7% (33/48 knowns recovered in the screened pool; target >=50%)
-- Rediscovery exact-match rate MIN (gating number): 80.7% (33/48 exact SMILES)
+- Rediscovery rate MIN (seeded-exact recovery, GATING): 80.6% (33/48 knowns recovered in the screened pool; target >=50%)
+- Rediscovery exact-match rate MIN (gating number): 80.6% (33/48 exact SMILES)
 - Rediscovery coverage rate MIN (transparency-only, top 25%): 6.2% (does not gate)
-- Novel scaffold ratio MIN: 96.3% (target >=80%)
-- Known mean score MIN: 45.79
-- Known mean score raw MIN (no novelty penalty): 45.79
-- Known mean score novelty-adjusted MIN (x0.2): 9.16
-- Top mean score MIN: 76.30
-- Score gap MIN: +30.52
+- Novel scaffold ratio MIN: 96.4% (target >=80%)
+- Known mean score MIN: 36.05
+- Known mean score raw MIN (no novelty penalty): 36.05
+- Known mean score novelty-adjusted MIN (x0.2): 7.21
+- Top mean score MIN: 57.02
+- Score gap MIN: +20.97
 - Scoring truthfulness: HOMO is a proxy, not cyclic voltammetry; solution EA calibration is the identity placeholder (1.0, 0.0) and uncalibrated; TOM-family LUMO and LUMO-derived gap carry zero ranking weight (gated out fail-closed); donor number (li_solvation) is transparency-only with zero ranking weight; scores are neat-solvent (no salt); bulk-solvent EA reward is separate from SEI/additive flags (sei_risk/additive_suitability); nitrile-ethers require a co-solvent view (10% in EC:EMC + 2% FEC), never neat drop-in.
 
 ## ✅ All Tolerances Met

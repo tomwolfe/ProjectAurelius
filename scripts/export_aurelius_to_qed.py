@@ -57,17 +57,24 @@ def build_from_simulator():
     # Scoring monotonicity pin (fail-closed for scoring_mono): pipeline
     # weights are non-negative so raising a component cannot lower the
     # total; donor weight is exactly zero (removed, no silent de-rate).
+    # The seven weights are normalised to sum to 1.0 so the composite
+    # keeps a meaningful 0-100 scale without ceiling saturation.
     from aurelius.pipeline import (
         _SCORE_WEIGHT_DIELECTRIC as _W_DI,
+        _SCORE_WEIGHT_GROUNDING as _W_GR,
         _SCORE_WEIGHT_HOMO as _W_HO,
         _SCORE_WEIGHT_LI_SOLVATION as _W_LI,
+        _SCORE_WEIGHT_NORM as _W_NORM,
         _SCORE_WEIGHT_REDUCTION_STABILITY as _W_RS,
         _SCORE_WEIGHT_SA as _W_SA,
+        _SCORE_WEIGHT_SYNTH as _W_SY,
         _SCORE_WEIGHT_VISCOSITY as _W_VI,
     )
-    assert _W_RS == 0.33 and _W_DI == 0.27 and _W_HO == 0.17 and _W_VI == 0.14 and _W_SA == 0.01
+    assert _W_NORM == 1.27
+    assert _W_RS == 0.33 / _W_NORM and _W_DI == 0.27 / _W_NORM and _W_HO == 0.17 / _W_NORM and _W_VI == 0.14 / _W_NORM and _W_SA == 0.01 / _W_NORM
+    assert _W_SY == 0.20 / _W_NORM and _W_GR == 0.15 / _W_NORM
     assert _W_LI == 0.0
-    assert min(_W_RS, _W_DI, _W_HO, _W_VI, _W_LI, _W_SA) >= 0.0
+    assert min(_W_RS, _W_DI, _W_HO, _W_VI, _W_LI, _W_SA, _W_SY, _W_GR) >= 0.0
     assert _W_RS * 1.0 <= _W_RS * 2.0
     # Tier-1 filter soundness pin (fail-closed for tier1_sound): a viable
     # screen carries no violations; rejected/invalid screens are non-viable.
@@ -122,10 +129,11 @@ def build_from_simulator():
     assert _xt({}) == 0.0
     _xtv = _xt({"carbonate": 1, "ether": 1, "sulfone": 1, "nitrile": 1, "fluorine": 1})
     assert -2.0 <= _xtv <= 2.0
-    # Pipeline weight-vector pin (fail-closed for weightvec_mono): exact
-    # weights are non-negative and sum to 0.92; raising one component with a
-    # non-negative weight cannot lower the weighted total.
-    assert abs((_W_RS + _W_DI + _W_HO + _W_VI + _W_LI + _W_SA) - 0.92) < 1e-12
+    # Pipeline weight-vector pin (fail-closed for weightvec_mono): the
+    # seven weights are non-negative and sum to 1.0; raising one
+    # component with a non-negative weight cannot lower the weighted
+    # total.
+    assert abs((_W_RS + _W_DI + _W_HO + _W_VI + _W_LI + _W_SA + _W_SY + _W_GR) - 1.0) < 1e-12
     _t1 = _W_RS * 1.0 + _W_DI * 2.0
     _t2 = _W_RS * 2.0 + _W_DI * 2.0
     assert _t1 <= _t2
