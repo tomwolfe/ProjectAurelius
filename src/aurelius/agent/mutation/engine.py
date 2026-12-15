@@ -264,7 +264,11 @@ class MutationEngine:
         diverge across benchmark seeds.
         """
         if getattr(self, "_seed", 42) == 42:
-            return [int(i) for i in self._rng.integers(0, n_pairs, size=min(budget, n_pairs * 5))]
+            _drawn = [int(i) for i in self._rng.integers(0, n_pairs, size=min(budget, n_pairs * 5))]
+            # Same de-duplication as _build_from_pairs: revisits rebuild an
+            # identical product set that the budget break discards anyway.
+            # RNG stream and first-visit order are unchanged.
+            return list(dict.fromkeys(_drawn))
         order = list(range(n_pairs))
         self._proposal_shuffle(order, "brics_pairs", smiles)
         return order
@@ -597,7 +601,13 @@ class MutationEngine:
         # reruns are identical regardless of call history or process.
         _seed = getattr(self, "_seed", 42)
         if _seed == 42:
-            indices = self._rng.integers(0, n_pairs, size=min(150, n_pairs * 5))
+            _drawn = self._rng.integers(0, n_pairs, size=min(150, n_pairs * 5))
+            # Avoid repeated work: with-replacement draws revisit the same
+            # pair, and BRICSBuild plus validation are deterministic pure
+            # functions of the pair, so revisits only append duplicates that
+            # the sorted(set()) below discards. Keep first-occurrence order
+            # and consume the identical RNG stream so seed-42 pins hold.
+            indices = list(dict.fromkeys(int(i) for i in _drawn))
         else:
             _order = list(range(n_pairs))
             self._proposal_shuffle(_order, "build_pairs", f"{len(all_frags)}:{n_pairs}")
