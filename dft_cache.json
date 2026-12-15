@@ -1,7 +1,1 @@
-{
-  "CCO": {
-    "dft_grounding_score": 0.0,
-    "dft_final_energy_eV": NaN,
-    "dft_method": "xTB unavailable (fail-closed: ungrounded, dft_grounding_score=0.0)"
-  }
-}
+{}

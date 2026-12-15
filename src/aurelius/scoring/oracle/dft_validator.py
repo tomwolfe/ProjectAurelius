@@ -384,11 +384,22 @@ def _read_geom_cache(cache_path: str) -> dict[str, Any]:
 
 def _write_geom_cache(cache_path: str, file_cache: dict[str, Any]) -> None:
     """Persist the geometry cache; caching is best-effort and never fatal."""
+    # Fail-closed cache hygiene: NaN energies are never persisted. JSON NaN
+    # is invalid and a NaN cache row re-opens the removed-COC(=O)OC gap
+    # class, so sanitize to null before writing.
+    def _sanitize(value: Any) -> Any:
+        if isinstance(value, float) and value != value:
+            return None
+        if isinstance(value, dict):
+            return {k: _sanitize(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [_sanitize(v) for v in value]
+        return value
     try:
         os.makedirs(os.path.dirname(cache_path) or ".", exist_ok=True)
         with open(cache_path, "w") as f:
-            json.dump(file_cache, f, indent=2, default=str)
-    except OSError:
+            json.dump(_sanitize(file_cache), f, indent=2, default=str, allow_nan=False)
+    except (OSError, ValueError):
         pass
 
 

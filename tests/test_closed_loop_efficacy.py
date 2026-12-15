@@ -430,3 +430,24 @@ class TestDecisionMetricSignificance:
         assert _top_k_enrichment(picked_bad, pool, 2, "ea_eV", minimise=True) == 0.0
         # Default orientation (maximise) treats high EA as top-k.
         assert _top_k_enrichment([pool[1]], pool, 1, "ea_eV") == 1.0
+
+
+def test_reduction_batch_pool_fallback_returns_serial(monkeypatch):
+    """Kill pin for reduction.py:596:8 break_return (batch pool fallback).
+
+    When the thread pool cannot be created, compute_dscf_ea_batch must still
+    return the serial fallback list, not None. The break_return mutant returns
+    None here, so this assert fails closed under the mutant. Lives in this
+    gate-battery file (not only test_reduction_oracle.py) so the gate's
+    verification suite measures the kill.
+    """
+    import aurelius.scoring.oracle.reduction as R
+
+    class _Boom:
+        def __init__(self, *a, **k):
+            raise RuntimeError("no threads")
+
+    monkeypatch.setattr("concurrent.futures.ThreadPoolExecutor", _Boom)
+    monkeypatch.setattr(R, "compute_dscf_ea", lambda mol, **k: 1.5)
+    mols = [Chem.MolFromSmiles(s) for s in ("CCO", "CCC")]
+    assert R.compute_dscf_ea_batch(mols) == [1.5, 1.5]
