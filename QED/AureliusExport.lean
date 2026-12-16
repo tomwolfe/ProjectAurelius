@@ -179,6 +179,17 @@ theorem alPenalty_mono (s : ℝ) (hs : 0 ≤ s) :
   unfold alPen
   linarith
 
+-- Damped correction application: scaling a delta by the shrinkage weight
+-- cannot increase its magnitude (companion to delta_damp_factor_bounds).
+theorem delta_damp_applied_bound (prior pred d : ℝ) (hp : 0 < prior) :
+    |d * dampFactor prior pred| ≤ |d| := by
+  have h := delta_damp_factor_bounds prior pred hp
+  have hmul : |d| * dampFactor prior pred ≤ |d| * 1 :=
+    mul_le_mul_of_nonneg_left h.2 (abs_nonneg d)
+  rw [mul_one] at hmul
+  rw [abs_mul, abs_of_nonneg h.1]
+  exact hmul
+
 #print axioms ea_calibration_affine
 #print axioms born_solvation_pos
 #print axioms ea_bounds
@@ -195,3 +206,4 @@ theorem alPenalty_mono (s : ℝ) (hs : 0 ≤ s) :
 #print axioms weightvec_mono
 #print axioms ood_penalty_bounds
 #print axioms alPenalty_mono
+#print axioms delta_damp_applied_bound
