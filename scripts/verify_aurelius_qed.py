@@ -28,7 +28,7 @@ r = subprocess.run([sys.executable, os.path.join(HERE, "export_aurelius_to_qed.p
                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8")
 check("export_runs", r.returncode == 0)
 lean = open(os.path.join(ROOT, "QED", "AureliusExport.lean"), encoding="utf-8").read()
-for lemma in ["ea_calibration_affine", "born_solvation_pos", "ea_bounds", "reduction_stability_mono", "eaCal_mono", "born_mono_eps", "scoring_mono", "tier1_sound", "novelty_gate_sound", "synergy_bounds", "delta_damp_factor_bounds", "conformal_coverage", "gc_xterm_bounds", "weightvec_mono", "ood_penalty_bounds", "alPenalty_mono"]:
+for lemma in ["ea_calibration_affine", "born_solvation_pos", "ea_bounds", "reduction_stability_mono", "eaCal_mono", "born_mono_eps", "scoring_mono", "tier1_sound", "novelty_gate_sound", "synergy_bounds", "delta_damp_factor_bounds", "delta_damp_applied_bound", "conformal_coverage", "gc_xterm_bounds", "weightvec_mono", "ood_penalty_bounds", "alPenalty_mono"]:
     check("lemma_" + lemma, lemma in lean)
 check("no_sorry", "sorry" not in lean.lower())
 check("lemmas_txt", os.path.exists("/tmp/aurelius_lemmas.txt"))

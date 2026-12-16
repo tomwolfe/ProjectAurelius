@@ -11,7 +11,8 @@ EA_solution = EA_gas + delta_solv, and emits:
     eaCal_mono (EA ranking monotonicity under affine calibration),
     born_mono_eps, scoring_mono, tier1_sound, novelty_gate_sound,
     synergy_bounds, delta_damp_factor_bounds (delta-correction
-    boundedness/damping), conformal_coverage (conformal coverage),
+    boundedness/damping), delta_damp_applied_bound (damped correction
+    magnitude), conformal_coverage (conformal coverage),
     gc_xterm_bounds (GC cross-terms), weightvec_mono (pipeline weight vector)
   - a Lean file (--lean-out, default QED/AureliusExport.lean)
 with 15 theorems, pinned axioms [propext, Classical.choice, Quot.sound], zero admits.
@@ -114,6 +115,11 @@ def build_from_simulator():
     assert _k_lo["k1__k2__length_scale"] == 0.5
     assert _k_hi["k1__k2__length_scale"] == 5.0
     assert tuple(_k_hi["k1__k2__length_scale_bounds"]) == (0.5, 5.0)
+    # Applied-damping pin (fail-closed for delta_damp_applied_bound): scaling
+    # a delta by the shrinkage weight cannot increase its magnitude, for
+    # positive and negative deltas alike.
+    for _d in (0.7, -0.7, 0.0):
+        assert abs(_d * _conf) <= abs(_d) + 1e-12
     # Conformal coverage pin (fail-closed for conformal_coverage):
     # intervals contain the point estimate; the confidence discount lives
     # in [0.5, 1.0].
@@ -604,6 +610,17 @@ theorem alPenalty_mono (s : ℝ) (hs : 0 ≤ s) :
   unfold alPen
   linarith
 
+-- Damped correction application: scaling a delta by the shrinkage weight
+-- cannot increase its magnitude (companion to delta_damp_factor_bounds).
+theorem delta_damp_applied_bound (prior pred d : ℝ) (hp : 0 < prior) :
+    |d * dampFactor prior pred| ≤ |d| := by
+  have h := delta_damp_factor_bounds prior pred hp
+  have hmul : |d| * dampFactor prior pred ≤ |d| * 1 :=
+    mul_le_mul_of_nonneg_left h.2 (abs_nonneg d)
+  rw [mul_one] at hmul
+  rw [abs_mul, abs_of_nonneg h.1]
+  exact hmul
+
 #print axioms ea_calibration_affine
 #print axioms born_solvation_pos
 #print axioms ea_bounds
@@ -620,12 +637,14 @@ theorem alPenalty_mono (s : ℝ) (hs : 0 ≤ s) :
 #print axioms weightvec_mono
 #print axioms ood_penalty_bounds
 #print axioms alPenalty_mono
+#print axioms delta_damp_applied_bound
 """
 
 TEXT_TEMPLATE = """{a_num} * x / 1000 + ({b_num}) / 10000 = {a_num} * x / 1000 + ({b_num}) / 10000
 {c_num} * (30 - 1) / 30 / 3 / 1000 = {c_num} * (30 - 1) / 30 / 3 / 1000
 gas + solv = gas + solv
 {a_num} * (x + y) / 1000 = {a_num} * x / 1000 + {a_num} * y / 1000
+d * c <= d
 """
 
 
