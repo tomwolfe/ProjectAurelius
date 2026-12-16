@@ -203,6 +203,11 @@ def _parse_ood_set(
     return entries, smiles
 
 
+def damp_factor(prior_std: Any, pred_std: Any) -> Any:
+    """Normal-normal shrinkage weight prior^2 / (prior^2 + pred^2)."""
+    return prior_std ** 2 / (prior_std ** 2 + pred_std ** 2)
+
+
 def _build_kernel(init_length: float = 1.0) -> Any:
     """Build bounded RBF kernel warm-started at ``init_length`` (clipped to bounds)."""
     init = float(np.clip(init_length, 0.5, 5.0))
@@ -528,10 +533,8 @@ class DeltaCorrection:
             homo_base = np.array([b[0] for b in base], dtype=np.float32)
             lumo_base = np.array([b[1] for b in base], dtype=np.float32)
 
-        var_prior_homo = self._prior_std_homo ** 2  # type: ignore[operator]
-        var_prior_lumo = self._prior_std_lumo ** 2  # type: ignore[operator]
-        conf_homo = var_prior_homo / (var_prior_homo + std_homo ** 2)  # type: ignore[operator]
-        conf_lumo = var_prior_lumo / (var_prior_lumo + std_lumo ** 2)  # type: ignore[operator]
+        conf_homo = damp_factor(self._prior_std_homo, std_homo)  # type: ignore[operator]
+        conf_lumo = damp_factor(self._prior_std_lumo, std_lumo)  # type: ignore[operator]
 
         # PHASE-2a HOMO family fix (production path): HOMO-only lift for
         # high hetero density. Scaled by (1 - conf) so calibration-covered
@@ -597,10 +600,8 @@ class DeltaCorrection:
         else:
             tom_homo, tom_lumo = _cached_base(mol)
         d_homo, d_lumo, std_homo, std_lumo = self.predict_deltas_with_uncertainty(mol)
-        var_prior_homo = self._prior_std_homo ** 2  # type: ignore[operator]
-        var_prior_lumo = self._prior_std_lumo ** 2  # type: ignore[operator]
-        conf_homo = var_prior_homo / (var_prior_homo + std_homo ** 2)
-        conf_lumo = var_prior_lumo / (var_prior_lumo + std_lumo ** 2)
+        conf_homo = damp_factor(self._prior_std_homo, std_homo)
+        conf_lumo = damp_factor(self._prior_std_lumo, std_lumo)
         homo_corr = tom_homo + d_homo * conf_homo
         lumo_corr = tom_lumo + d_lumo * conf_lumo
         # PHASE-2a HOMO family fix: HOMO-only OOD-scaled lift, LUMO untouched.

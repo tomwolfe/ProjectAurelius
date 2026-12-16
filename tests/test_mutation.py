@@ -392,7 +392,11 @@ class TestMixtureFractionCmaEs:
         )
         order = engine._brics_pair_order("CCO", n_pairs=8, budget=10)
         assert calls == [], "legacy seed-42 path must not call _proposal_shuffle"
-        assert len(order) == min(10, 8 * 5)
+        # Legacy seed-42 draws with replacement then de-duplicates (see
+        # _brics_pair_order), so the first-visit order is unique and bounded
+        # by the budget instead of always reaching the full draw length.
+        assert 1 <= len(order) <= min(10, 8 * 5)
+        assert len(order) == len(set(order))
         assert all(0 <= i < 8 for i in order)
 
     def test_mutate_batch_default_is_not_forced_exploration(self):

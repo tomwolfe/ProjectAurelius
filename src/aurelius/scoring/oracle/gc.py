@@ -154,6 +154,11 @@ def _ood_class_penalty(mol: Chem.Mol, n_f: int, mw: float) -> tuple[float, list[
     return mult, why
 
 
+def _ood_clamp(penalty: float) -> float:
+    """Clamp the GC domain penalty to the Lean ``oodClamp`` range [0.75, 1]."""
+    return min(1.0, max(0.75, penalty))
+
+
 def compute_gc_domain_penalty(ctx: MoleculeContext) -> tuple[float, str]:
     """Compute domain-of-applicability penalty for GC predictions.
 
@@ -198,8 +203,7 @@ def compute_gc_domain_penalty(ctx: MoleculeContext) -> tuple[float, str]:
     penalty *= _ood_mult
     reasons.extend(_ood_reasons)
 
-    penalty = min(1.0, penalty)
-    penalty = max(0.75, penalty)
+    penalty = _ood_clamp(penalty)
     return round(penalty, 4), "; ".join(reasons) if reasons else "within domain"
 
 

@@ -1,0 +1,62 @@
+{
+  "phase": 0,
+  "date": "2026-12-16",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "adapter": "opencode",
+  "repositories": {
+    "DRIFT": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3",
+    "Emergentia": "6f7aee45e72a452c049a37c885539e74d8c32fbb",
+    "QED": "486bcd9cc15b07ea1d3f62ee547ef6b8d20d26e5",
+    "tether": "a2bc6baaf3677d4e83bc10d5c9e4365fecf363be",
+    "VeriTrial": "cc5d4efe91fbc84894d19e9498775438637525d8",
+    "ProjectAurelius": "c714724a14acdb83fb0b3161aa3109d79060f724"
+  },
+  "dirty_trees": {
+    "ProjectAurelius": ["?? .DS_Store"],
+    "DRIFT": [],
+    "Emergentia": [],
+    "QED": [],
+    "tether": [],
+    "VeriTrial": []
+  },
+  "commands": [
+    {"command": "cd QED && lake build", "exit_code": 0, "summary": "Build completed successfully (3007 jobs)"},
+    {"command": "cd QED && python3 run_tests.py", "exit_code": 0, "summary": "22/22 tests passed"},
+    {"command": "cd ProjectAurelius && python3 -m pytest", "exit_code": 1, "summary": "341 passed, 1 skipped, 1 failed (stale BRICS dedupe assertion)"},
+    {"command": "cd QED && python3 scripts/check_aurelius_export.py", "exit_code": 0, "summary": "17 theorems axiom reports verified"},
+    {"command": "cd ProjectAurelius && python3 scripts/check_aurelius_runtime_equivalence.py", "exit_code": 0, "summary": "12 P0 contracts matched"},
+    {"command": "cd ProjectAurelius && python3 scripts/check_aurelius_runtime_equivalence.py --mutation-suite", "exit_code": 0, "summary": "12/12 mutants killed"}
+  ],
+  "claims": [
+    {"claim": "calibration", "runtime_function": "reduction.calibrate_ea", "lean_definition": "eaCal", "theorems": ["ea_calibration_affine", "ea_bounds", "eaCal_mono"], "evidence_level_before": "L3", "impact_weight": 5, "gap": "no runtime bridge/mutation/clean-room proof"},
+    {"claim": "Born solvation", "runtime_function": "reduction._born_solvation_correction", "lean_definition": "bornCorr", "theorems": ["born_solvation_pos", "born_mono_eps"], "evidence_level_before": "L3", "impact_weight": 5, "gap": "no exact-rational randomized runtime bridge"},
+    {"claim": "scoring components", "runtime_function": "pipeline._OBJECTIVES", "lean_definition": "scoreW", "theorems": ["scoring_mono"], "evidence_level_before": "L3", "impact_weight": 5, "gap": "Lean covers generic weighted product only; Gaussian/sigmoid shapes not formally specified"},
+    {"claim": "tier-1 gate", "runtime_function": "screening.tier1.Filter.screen", "lean_definition": "tier1Pass", "theorems": ["tier1_sound"], "evidence_level_before": "L3", "impact_weight": 5, "gap": "Lean theorem directly unfolds predicate; not independent evidence"},
+    {"claim": "novelty penalty", "runtime_function": "selection.KNOWN_SCAFFOLD_PENALTY", "lean_definition": "novelScore", "theorems": ["novelty_gate_sound"], "evidence_level_before": "L3", "impact_weight": 4, "gap": "no runtime bridge across selection path"},
+    {"claim": "mixture/synergy", "runtime_function": "gc.mixture_synergy_bonus", "lean_definition": "mixScore", "theorems": ["synergy_bounds"], "evidence_level_before": "L3", "impact_weight": 4, "gap": "no randomized bridge or mutation gate"},
+    {"claim": "damping", "runtime_function": "delta_correction.damp_factor", "lean_definition": "dampFactor", "theorems": ["delta_damp_factor_bounds", "delta_damp_applied_bound"], "evidence_level_before": "L3", "impact_weight": 4, "gap": "formula inline in runtime; no helper bridge"},
+    {"claim": "conformal discount", "runtime_function": "conformal.ConformalPredictor.confidence_discount", "lean_definition": "confDiscount", "theorems": ["conformal_coverage"], "evidence_level_before": "L3", "impact_weight": 4, "gap": "no exact/randomized bridge"},
+    {"claim": "OOD clamp", "runtime_function": "gc._ood_clamp / compute_gc_domain_penalty", "lean_definition": "oodClamp", "theorems": ["ood_penalty_bounds"], "evidence_level_before": "L3", "impact_weight": 5, "gap": "vertical slice target: no runtime bridge/mutation/clean-room"},
+    {"claim": "Al-corrosion penalty", "runtime_function": "pipeline._check_al_corrosion_risk / _apply_penalties", "lean_definition": "alPen", "theorems": ["alPenalty_mono"], "evidence_level_before": "L3", "impact_weight": 4, "gap": "no mutation gate for runtime path"},
+    {"claim": "ranking/weighting", "runtime_function": "pipeline._OBJECTIVES weights", "lean_definition": "wTotal", "theorems": ["weightvec_mono"], "evidence_level_before": "L3", "impact_weight": 5, "gap": "no bridging of normalised weight vector or mutation gate"}
+  ],
+  "objective_before": {
+    "U_unverified_weighted": 12.5,
+    "C_contract_violations": 0,
+    "R_reproducibility_failures": 1,
+    "D_generated_artifact_drift": 0,
+    "lambda": 10,
+    "mu": 5,
+    "nu": 2,
+    "score": 17.5,
+    "formula": "U + 10*C + 5*R + 2*D; all 11 claims at L3 -> impact_sum 50 * (1-3/4) = 12.5; R=1 from failing pytest gate"
+  },
+  "priority_order": [
+    "Make oodClamp L4 end to end",
+    "Add QED generic multi-theorem axiom audit and standalone export checker with tests",
+    "Add Tether missions on opencode adapter with opencode-go/deepseek-v4.1-flash and record resolved adapter/model",
+    "Extend runtime bridge and mutation suite across every P0 contract",
+    "Fix stale BRICS dedupe test while preserving seed-42 mutant pin",
+    "Emit GLOBAL_MINIMUM certificate with objective before/after and remaining gaps"
+  ]
+}
