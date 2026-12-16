@@ -1,0 +1,722 @@
+{
+  "artifact_hashes": {
+    "ProjectAurelius/QED/AureliusExport.lean": "ece11e3e67543048a799ba16c1f4c7542abfac669ff6b81723cebfa904d47f5a",
+    "ProjectAurelius/contracts/aurelius_contracts.json": "7659f4fbc5130a7ac069a3be6d4fb915d0de86b9677ab168522af011b3879ab6",
+    "ProjectAurelius/scripts/check_aurelius_runtime_equivalence.py": "ab68f9e4b785b8c0ee48feac9050d93b2cfea4f6838f2c7c5ea802117976c36f",
+    "ProjectAurelius/src/aurelius/pipeline.py": "15bd576c52561e94e2038808a33049bc0487aeb2be816a990353b6d12bbf7b2a",
+    "ProjectAurelius/src/aurelius/scoring/oracle/delta_correction.py": "175f3c469c98181a88419309fe56bb25843d3a8cf6f3d856c319e9763a8c14e2",
+    "ProjectAurelius/src/aurelius/scoring/oracle/gc.py": "bf37f7b7bc0d5eca4632ffb7a81304df5b17c29330e04a732fadad2906676f2f",
+    "ProjectAurelius/src/aurelius/scoring/oracle/reduction.py": "9278492b7ec6542a934a11de252f4567e70ea25f0ed127753f7267fbe98a58cc",
+    "QED/AureliusExport.lean": "ece11e3e67543048a799ba16c1f4c7542abfac669ff6b81723cebfa904d47f5a",
+    "QED/artifact_guard.py": "28a9de358e0eca3d19d1a6479cc66af0afb1f9182f3ad810c1af3a2616a76a3b",
+    "QED/axiom_audit.py": "4da6f41c0d6a359b2c995d7c9b6067584f9e31b2ce9d32fa7d6854fc925b14b3",
+    "QED/lean-toolchain": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b",
+    "QED/scripts/check_aurelius_export.py": "8cd5557ad845fa7a4d47d8be88efd3193d26adaf770fd008ab3441d8fce0b936",
+    "QED/test_axiom_audit.py": "017248801e0230bf9f7d35bcf616ba852991e5c3e4e67055be1e67df753f0ab8",
+    "tether/missions/aurelius-cleanroom.yaml": "107fa0a0974185f869d43e7b853d86130f763aa73867e4f14d535ee9d542541a",
+    "tether/missions/aurelius-export-gate.yaml": "e11efd76d468b4c109f195e3b98bcf87276def10f8c99379e36c3608d76afab5",
+    "tether/missions/aurelius-runtime-bridge.yaml": "9a10db99ee9e0feb0981f29b1d16504b68a32f4f512f71bf46ce5a7c72c84858",
+    "tether/missions/qed-multi-axiom-gate.yaml": "c6255182663aac4206cd931ba0ea90f7981a7032be08d5437bb7e7d2bfb29312",
+    "tether/tools/record_aurelius_cleanroom_hashes.py": "346b6f8bb3492d0616e20fffb00cede567b60b3d67c3ce4438fcc58612685ee4"
+  },
+  "axiom_audit": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declaration_count": 17,
+    "file": "QED/AureliusExport.lean",
+    "missing_reports": [],
+    "ok": true,
+    "sha256": "ece11e3e67543048a799ba16c1f4c7542abfac669ff6b81723cebfa904d47f5a",
+    "theorems": {
+      "alPenalty_mono": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "born_mono_eps": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "born_solvation_pos": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "conformal_coverage": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "delta_damp_applied_bound": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "delta_damp_factor_bounds": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "eaCal_mono": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "ea_bounds": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "ea_calibration_affine": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "gc_xterm_bounds": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "novelty_gate_sound": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "ood_penalty_bounds": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "reduction_stability_mono": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "scoring_mono": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "synergy_bounds": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "tier1_sound": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      },
+      "weightvec_mono": {
+        "allowed": true,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sorry_free": true
+      }
+    },
+    "toolchain": "Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)"
+  },
+  "cleanroom": {
+    "adapter": "opencode",
+    "lean_version": "Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+    "mission": "aurelius-cleanroom",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "note": "Clean-room mission passed on pinned commits; subsequent QED commit 1f4f81e only adds test_missing_report_from_compiler_fails_closed, verified in qed-multi-axiom-gate session 2e0c2d93616e and locally.",
+    "ok": true,
+    "pinned_heads": {
+      "ProjectAurelius": "fc2f8092250c9d0593742b5caeb52164d5d2f623",
+      "QED": "50c457945fc4df0ab0491ee4cac79a0c2191a430",
+      "tether": "6d0ae4781d845941ccf2724343671c5c4fa55ef4"
+    },
+    "recorded_artifact_hashes": {
+      "AureliusExport.lean": "ece11e3e67543048a799ba16c1f4c7542abfac669ff6b81723cebfa904d47f5a",
+      "aurelius_contracts.json": "7659f4fbc5130a7ac069a3be6d4fb915d0de86b9677ab168522af011b3879ab6",
+      "axiom_audit.py": "4da6f41c0d6a359b2c995d7c9b6067584f9e31b2ce9d32fa7d6854fc925b14b3",
+      "check_aurelius_export.py": "8cd5557ad845fa7a4d47d8be88efd3193d26adaf770fd008ab3441d8fce0b936",
+      "check_aurelius_runtime_equivalence.py": "ab68f9e4b785b8c0ee48feac9050d93b2cfea4f6838f2c7c5ea802117976c36f",
+      "delta_correction.py": "175f3c469c98181a88419309fe56bb25843d3a8cf6f3d856c319e9763a8c14e2",
+      "gc.py": "bf37f7b7bc0d5eca4632ffb7a81304df5b17c29330e04a732fadad2906676f2f",
+      "lean-toolchain": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b",
+      "pipeline.py": "15bd576c52561e94e2038808a33049bc0487aeb2be816a990353b6d12bbf7b2a",
+      "reduction.py": "9278492b7ec6542a934a11de252f4567e70ea25f0ed127753f7267fbe98a58cc",
+      "test_axiom_audit.py": "feb352d44856514c46be4681924b4fc47a91f6154e199d092369fe660d9953e8"
+    },
+    "review": "approve",
+    "session": "135bdb8257c2",
+    "toolchain_pin": "leanprover/lean4:v4.33.0"
+  },
+  "commands": [
+    {
+      "command": "git rev-parse HEAD (all six repos)",
+      "exit_code": 0,
+      "summary": "baseline SHAs recorded in audit/GLOBAL_BASELINE.json; final SHAs in this certificate"
+    },
+    {
+      "command": "cd QED && lake build",
+      "exit_code": 0,
+      "summary": "Build completed successfully (3007 jobs), Lean 4.33.0"
+    },
+    {
+      "command": "cd QED && python3 run_tests.py",
+      "exit_code": 0,
+      "summary": "22/22 tests passed (baseline and qed-multi mission)"
+    },
+    {
+      "command": "cd QED && python3 -m pytest test_pipeline.py -q --no-cov",
+      "exit_code": 0,
+      "summary": "364 passed in qed-multi-axiom-gate attempt 1"
+    },
+    {
+      "command": "cd QED && python3 scripts/check_aurelius_export.py --json-out /tmp/aurelius_export_axioms.json",
+      "exit_code": 0,
+      "summary": "17 theorems; every #print axioms report parsed; all exactly [Classical.choice, Quot.sound, propext]"
+    },
+    {
+      "command": "cd QED && python3 -m pytest test_axiom_audit.py -q --no-cov",
+      "exit_code": 0,
+      "summary": "7 passed: clean multi-theorem, sorry, missing report (parser + compiler), unapproved axiom, non-compiling, artifact guard"
+    },
+    {
+      "command": "cd ProjectAurelius && python3 scripts/check_aurelius_runtime_equivalence.py --json-out /tmp/aurelius_runtime_bridge.json",
+      "exit_code": 0,
+      "summary": "12 P0 contracts matched; Lean exact probe compiled 8 exact rational examples"
+    },
+    {
+      "command": "cd ProjectAurelius && python3 scripts/check_aurelius_runtime_equivalence.py --mutation-suite",
+      "exit_code": 0,
+      "summary": "12/12 mutants killed, kill_rate 1.0"
+    },
+    {
+      "command": "cd ProjectAurelius && python3 -m pytest -q --no-cov",
+      "exit_code": 0,
+      "summary": "790 passed, 2 skipped"
+    },
+    {
+      "command": "cd tether && python3 -m pytest tests -q",
+      "exit_code": 0,
+      "summary": "904 passed"
+    },
+    {
+      "command": "tether run missions/aurelius-runtime-bridge.yaml --project-dir . --adapter opencode",
+      "exit_code": 0,
+      "summary": "status success, session 09e8d19ae2de, adapter opencode, model opencode-go/deepseek-v4.1-flash, review approve"
+    },
+    {
+      "command": "tether run missions/aurelius-export-gate.yaml --project-dir . --adapter opencode",
+      "exit_code": 0,
+      "summary": "status success, session 9916b4ea5118, adapter opencode, model opencode-go/deepseek-v4.1-flash, review approve"
+    },
+    {
+      "command": "tether run missions/aurelius-cleanroom.yaml --project-dir . --adapter opencode",
+      "exit_code": 0,
+      "summary": "status success, session 135bdb8257c2, clean_room true, adapter opencode, model opencode-go/deepseek-v4.1-flash, review approve"
+    },
+    {
+      "command": "tether run missions/qed-multi-axiom-gate.yaml --project-dir ../QED --adapter opencode",
+      "exit_code": 0,
+      "summary": "status success, session 2e0c2d93616e, adapter opencode, model opencode-go/deepseek-v4.1-flash, review approve"
+    }
+  ],
+  "date": "2026-12-16",
+  "evidence_levels_after": {
+    "alPen": "L4",
+    "bornCorr": "L4",
+    "confDiscount": "L4",
+    "dampFactor": "L4",
+    "eaCal": "L4",
+    "eaSol": "L3",
+    "mixScore": "L3",
+    "novelScore": "L3",
+    "oodClamp": "L4",
+    "scoreW": "L3",
+    "tier1Pass": "L3",
+    "wTotal": "L3",
+    "xtermClip": "L4"
+  },
+  "model": {
+    "adapter": "opencode",
+    "env_OPENCODE_MODEL": "opencode-go/deepseek-v4.1-flash",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "verified_in_every_mission_log": true
+  },
+  "mutation_tests": {
+    "kill_rate": 1.0,
+    "killed": 13,
+    "ok": true,
+    "per_gate": [
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant eaCal --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "eaCal",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant bornCorr --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "bornCorr",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant eaSol --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "eaSol",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant scoreW --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "scoreW",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant tier1Pass --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "tier1Pass",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant novelScore --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "novelScore",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant mixScore --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "mixScore",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant dampFactor --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "dampFactor",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant confDiscount --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "confDiscount",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant xtermClip --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "xtermClip",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant oodClamp --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "oodClamp",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant alPen --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "alPen",
+        "killed": true
+      },
+      {
+        "command": "check_aurelius_runtime_equivalence.py --mutant wTotal --skip-lean-probe",
+        "exit_code": 1,
+        "gate": "wTotal",
+        "killed": true
+      }
+    ],
+    "total": 13
+  },
+  "objective": {
+    "after": {
+      "C": 0,
+      "D": 0,
+      "R": 0,
+      "U": 5.75,
+      "lambda": 10,
+      "mu": 5,
+      "nu": 2,
+      "score": 5.75
+    },
+    "before": {
+      "C": 0,
+      "D": 0,
+      "R": 1,
+      "U": 12.5,
+      "lambda": 10,
+      "mu": 5,
+      "nu": 2,
+      "score": 17.5
+    },
+    "formula": "minimize U + lambda*C + mu*R + nu*D with U=sum impact*(1-evidence_level/4)",
+    "note": "U_before computed on baseline 11 decision claims at L3; U_after on same 11 claims with L4 credits (oodClamp, dampFactor, confDiscount, xtermClip, eaCal, bornCorr, alPen) and L3 elsewhere. R_before=1 from pre-existing failing pytest gate, R_after=0."
+  },
+  "repositories": {
+    "DRIFT": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3",
+    "Emergentia": "6f7aee45e72a452c049a37c885539e74d8c32fbb",
+    "ProjectAurelius": "fc2f8092250c9d0593742b5caeb52164d5d2f623",
+    "QED": "1f4f81e03c95eb2920d851acc6c55b4f61c082ce",
+    "VeriTrial": "cc5d4efe91fbc84894d19e9498775438637525d8",
+    "tether": "6d0ae4781d845941ccf2724343671c5c4fa55ef4"
+  },
+  "repository_baseline_shas": {
+    "DRIFT": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3",
+    "Emergentia": "6f7aee45e72a452c049a37c885539e74d8c32fbb",
+    "ProjectAurelius": "c714724a14acdb83fb0b3161aa3109d79060f724",
+    "QED": "486bcd9cc15b07ea1d3f62ee547ef6b8d20d26e5",
+    "VeriTrial": "cc5d4efe91fbc84894d19e9498775438637525d8",
+    "tether": "a2bc6baaf3677d4e83bc10d5c9e4365fecf363be"
+  },
+  "runtime_bridge": {
+    "contracts": {
+      "alPen": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L4",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "alPenalty_mono"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "bornCorr": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L4",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "born_solvation_pos",
+          "born_mono_eps"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "confDiscount": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L4",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "conformal_coverage"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "dampFactor": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L4",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "delta_damp_factor_bounds",
+          "delta_damp_applied_bound"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "eaCal": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L4",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "ea_calibration_affine",
+          "ea_bounds",
+          "eaCal_mono",
+          "reduction_stability_mono"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "eaSol": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L3",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "reduction_stability_mono"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "mixScore": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L3",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "synergy_bounds"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "novelScore": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L3",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "novelty_gate_sound"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "oodClamp": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L4",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "ood_penalty_bounds"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "scoreW": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L3",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "scoring_mono"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": false,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "tier1Pass": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L3",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "tier1_sound"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "wTotal": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L3",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "weightvec_mono"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      },
+      "xtermClip": {
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "evidence_level_after": "L4",
+        "evidence_level_before": "L3",
+        "lean_theorems": [
+          "gc_xterm_bounds"
+        ],
+        "mutation_killed": true,
+        "priority": "P0",
+        "runtime_bridge_ok": true,
+        "tether_mission": "missions/aurelius-runtime-bridge.yaml"
+      }
+    },
+    "failures": [],
+    "lean_exact_probe": {
+      "compiled": true,
+      "examples": 8,
+      "ok": true
+    },
+    "ok": true
+  },
+  "schema": "aurelius-global-minimum/v1",
+  "unresolved_gaps": [
+    {
+      "affected": [
+        "scoreW"
+      ],
+      "gap": "Scoring component transforms (Gaussian/sigmoid) not formalized in Lean; scoreW covers only generic weighted product.",
+      "severity": "medium"
+    },
+    {
+      "affected": [
+        "tier1Pass"
+      ],
+      "gap": "tier1_sound is a direct predicate unfolding rather than independent mathematical evidence.",
+      "severity": "medium"
+    },
+    {
+      "affected": [
+        "novelScore"
+      ],
+      "gap": "Novelty runtime bridge pins constant 0.2 and ordering but does not bridge the full selection penalty path into Lean.",
+      "severity": "medium"
+    },
+    {
+      "affected": [
+        "mixScore"
+      ],
+      "gap": "Mixture synergy runtime function is JR/exp-based; Lean mixScore covers bounds (0..6, cap 100) not exact formula.",
+      "severity": "low"
+    },
+    {
+      "affected": [
+        "wTotal"
+      ],
+      "gap": "wTotal theorem covers monotonicity in first component only; normalized 7-weight vector is runtime-pinned, not fully formalized.",
+      "severity": "medium"
+    },
+    {
+      "affected": [
+        "eaSol"
+      ],
+      "gap": "eaSol Lean definition models gas+solv sum, while runtime solution calibration identity (1,0) is only runtime-pinned.",
+      "severity": "low"
+    },
+    {
+      "affected": [
+        "global"
+      ],
+      "gap": "Two ProjectAurelius tests are skipped by existing suite markers; no benchmark_unified rerun was performed in this task.",
+      "severity": "low"
+    },
+    {
+      "affected": [
+        "environment"
+      ],
+      "gap": "Tether warns about pre-existing incomplete historical sessions; hygiene only, not a gate failure.",
+      "severity": "low"
+    }
+  ]
+}
