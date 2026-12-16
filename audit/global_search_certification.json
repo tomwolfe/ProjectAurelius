@@ -1,0 +1,717 @@
+{
+  "bound": "Global minimum is certified only within the explicit finite S recorded here; no claim outside S.",
+  "conclusion": {
+    "bounded_global_minimum_certified": true,
+    "scope": "finite S as hashed above only",
+    "single_seed_result_proven": false
+  },
+  "exhaustive": {
+    "basin_occupancy": {
+      "C1COCCO1|CC1COC(=O)O1|0.5": 15,
+      "C1COCCO1|O=C1OCC(F)O1|0.5": 1,
+      "C1COCCO1|O=C1OCCO1|0.5": 1,
+      "CC#N|O=C1OCC(F)O1|0.5": 14,
+      "CC#N|O=C1OCCO1|0.5": 1,
+      "CCOC(C)=O": 6,
+      "COC(=O)C(F)(F)F": 4,
+      "COC(=O)OC|CC1COC(=O)O1|0.5": 40,
+      "COC(=O)OC|O=C1OCC(F)O1|0.5": 1,
+      "COC(=O)OC|O=C1OCCO1|0.25": 1,
+      "COC(=O)OC|O=C1OCCO1|0.5": 1,
+      "COC(=O)c1ccccc1": 3,
+      "COCCOC|CC1COC(=O)O1|0.5": 17,
+      "COCCOC|O=C1OCC(F)O1|0.5": 1,
+      "COCCOC|O=C1OCCO1|0.5": 1,
+      "CS(C)(=O)=O|CC#N|0.5": 19,
+      "CS(C)(=O)=O|O=C1OCC(F)O1|0.5": 1,
+      "CS(C)(=O)=O|O=C1OCCO1|0.5": 1,
+      "N#CCF": 6,
+      "O=C1OCC(F)O1|CCOC(=O)OCC|0.75": 10,
+      "O=C1OCCO1|CCOC(=O)OCC|0.75": 19,
+      "O=S1(=O)CCO1": 6
+    },
+    "global_optimum_is_feasible": true,
+    "global_optimum_score": 25.4983,
+    "global_optimum_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+    "local_optima_top10": [
+      {
+        "basin_size": 1,
+        "score": 25.4983,
+        "smiles": "COC(=O)OC|O=C1OCCO1|0.25"
+      },
+      {
+        "basin_size": 19,
+        "score": 25.4637,
+        "smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75"
+      },
+      {
+        "basin_size": 1,
+        "score": 24.6315,
+        "smiles": "CC#N|O=C1OCCO1|0.5"
+      },
+      {
+        "basin_size": 10,
+        "score": 24.4294,
+        "smiles": "O=C1OCC(F)O1|CCOC(=O)OCC|0.75"
+      },
+      {
+        "basin_size": 14,
+        "score": 23.9425,
+        "smiles": "CC#N|O=C1OCC(F)O1|0.5"
+      },
+      {
+        "basin_size": 1,
+        "score": 20.1527,
+        "smiles": "C1COCCO1|O=C1OCCO1|0.5"
+      },
+      {
+        "basin_size": 1,
+        "score": 20.0089,
+        "smiles": "COCCOC|O=C1OCCO1|0.5"
+      },
+      {
+        "basin_size": 1,
+        "score": 19.726,
+        "smiles": "COC(=O)OC|O=C1OCCO1|0.5"
+      },
+      {
+        "basin_size": 1,
+        "score": 19.4468,
+        "smiles": "C1COCCO1|O=C1OCC(F)O1|0.5"
+      },
+      {
+        "basin_size": 1,
+        "score": 19.3041,
+        "smiles": "COCCOC|O=C1OCC(F)O1|0.5"
+      }
+    ],
+    "n_evaluated": 169,
+    "n_local_basins": 22,
+    "single_seed_proven": false
+  },
+  "manifest": {
+    "budgets": [
+      25,
+      50,
+      100,
+      200
+    ],
+    "constraints": {
+      "C": [
+        "valid RDKit SMILES or valid a|b|fraction mixture with fraction in [0,1]",
+        "canonical SMILES unique within S",
+        "not in trivial set {'O','C#N'}",
+        ">= 2 heavy atoms",
+        "objective J finite and > 0"
+      ],
+      "S_definition": "deterministic hash-bounded subset (<=256) of known_electrolytes.json + benchmark_ea_vs_random.CANDIDATE_SMILES + tier0_seed_smiles.json"
+    },
+    "max_space_size": 256,
+    "n_rejected": 0,
+    "n_space": 169,
+    "objective": {
+      "definition": "benchmark_ea_vs_random._screen_molecule_score (raw-proxy composite, mixture-aware); frozen proxy objective, not a claim about global chemical space",
+      "direction": "maximize",
+      "name": "J"
+    },
+    "search_space_version": "aurelius-bounded-search-v1",
+    "seeds": [
+      42,
+      123,
+      7,
+      2024,
+      99,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sources": {
+      "benchmark_ea_vs_random.CANDIDATE_SMILES": 95,
+      "known_electrolytes.json": 51,
+      "tier0_seed_smiles.json": 63
+    },
+    "space_sha256": "c6562756a47e03ea348fd854a28e2c64b8e458cf5d13a4e926d8661d3ae09539"
+  },
+  "multi_start_basin_hopping": {
+    "budget_plateau": {
+      "from_budget": 100,
+      "material_improvement": false,
+      "plateau_ok": true,
+      "relative_improvement": 0.0008141719251872782,
+      "to_budget": 200
+    },
+    "budget_summary": {
+      "100": {
+        "best_scores": [
+          25.4983,
+          25.4637,
+          25.4983,
+          25.4983,
+          25.4983,
+          25.4637,
+          25.4637,
+          25.4637,
+          25.4637,
+          25.4637
+        ],
+        "global_optimum_reached_seeds": [
+          42,
+          7,
+          2024,
+          99
+        ],
+        "max_best": 25.4983,
+        "mean_best": 25.477539999999998,
+        "min_best": 25.4637,
+        "n_seeds": 10,
+        "runs": [
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 100,
+            "evaluations": 100,
+            "final_basin": "COC(C)OC",
+            "n_basins_visited": 24,
+            "n_visited": 98,
+            "seed": 42,
+            "visited_hash": "4b09d08f98b07f883f608f7d5d9e09cfb032b6d3ba01fafe4e2d5ff8133d5ceb"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 100,
+            "evaluations": 100,
+            "final_basin": "O=C1CCCO1",
+            "n_basins_visited": 20,
+            "n_visited": 97,
+            "seed": 123,
+            "visited_hash": "2c991c9536f6b1ee7d7c993ba4123f8e7e71cbc03b05cb4b3a3070dc7c239725"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 100,
+            "evaluations": 100,
+            "final_basin": "COP(=O)(OC)OC",
+            "n_basins_visited": 22,
+            "n_visited": 96,
+            "seed": 7,
+            "visited_hash": "8aca52e5081afbd8db01e56c254fd8a505f8804f2f9b7e25eab91ef6903d44b0"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 100,
+            "evaluations": 100,
+            "final_basin": "N#CC(F)(F)F",
+            "n_basins_visited": 21,
+            "n_visited": 96,
+            "seed": 2024,
+            "visited_hash": "c57eb7e2d9bbabcb184b88a5c1ca85077fd01b365631694fd44caee1e4dd4a24"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 100,
+            "evaluations": 100,
+            "final_basin": "COC(C)OC",
+            "n_basins_visited": 17,
+            "n_visited": 95,
+            "seed": 99,
+            "visited_hash": "75801761df2c0ff3591f4f8da9140e82f80a4cecd865837850cf7790a0790bb6"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 100,
+            "evaluations": 100,
+            "final_basin": "CS(C)(=O)=O|O=C1OCCCO1|0.5",
+            "n_basins_visited": 23,
+            "n_visited": 98,
+            "seed": 0,
+            "visited_hash": "385a28785979527b87c39ca5c903cb45252c63fa00154a955a823702e7349abf"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 100,
+            "evaluations": 100,
+            "final_basin": "CC#N|CC1COC(=O)O1|0.5",
+            "n_basins_visited": 23,
+            "n_visited": 99,
+            "seed": 1,
+            "visited_hash": "2c838a8511e80a41c5d778c56bab639337091e554c33a619869a65bbe7e7c2e7"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 100,
+            "evaluations": 100,
+            "final_basin": "O=c1occ(F)o1",
+            "n_basins_visited": 24,
+            "n_visited": 97,
+            "seed": 2,
+            "visited_hash": "2fb8682c8a2c3caae31d52983468bbbaa91f5e3335f08468b327c9bb22a63912"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 100,
+            "evaluations": 100,
+            "final_basin": "COC(C)OC",
+            "n_basins_visited": 23,
+            "n_visited": 98,
+            "seed": 3,
+            "visited_hash": "6cbf1f4f31b57ec2839952f916ce846d73d32f76ecd009066869c6229f5caf77"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 100,
+            "evaluations": 101,
+            "final_basin": "CC(=O)OC(C)(C)C",
+            "n_basins_visited": 22,
+            "n_visited": 100,
+            "seed": 4,
+            "visited_hash": "2b08bbe5e0300753a07dbaf91d039961887f474cba9f1070a97f596d32b455ea"
+          }
+        ]
+      },
+      "200": {
+        "best_scores": [
+          25.4983,
+          25.4983,
+          25.4983,
+          25.4983,
+          25.4983,
+          25.4983,
+          25.4983,
+          25.4983,
+          25.4983,
+          25.4983
+        ],
+        "global_optimum_reached_seeds": [
+          42,
+          123,
+          7,
+          2024,
+          99,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "max_best": 25.4983,
+        "mean_best": 25.4983,
+        "min_best": 25.4983,
+        "n_seeds": 10,
+        "runs": [
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 200,
+            "evaluations": 173,
+            "final_basin": "COC(=O)OC|CCOC(=O)OCC|0.75",
+            "n_basins_visited": 71,
+            "n_visited": 169,
+            "seed": 42,
+            "visited_hash": "65f6a7e1b79a9c0903771388d90f0b5981abb6920f5abc5336efd9daf99cfa7a"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 200,
+            "evaluations": 175,
+            "final_basin": "COC(=O)OC|O=C1OCCO1|0.75",
+            "n_basins_visited": 67,
+            "n_visited": 169,
+            "seed": 123,
+            "visited_hash": "65f6a7e1b79a9c0903771388d90f0b5981abb6920f5abc5336efd9daf99cfa7a"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 200,
+            "evaluations": 176,
+            "final_basin": "CS(C)(=O)=O|O=S1(=O)OCCO1|0.5",
+            "n_basins_visited": 69,
+            "n_visited": 169,
+            "seed": 7,
+            "visited_hash": "65f6a7e1b79a9c0903771388d90f0b5981abb6920f5abc5336efd9daf99cfa7a"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 200,
+            "evaluations": 175,
+            "final_basin": "CS(C)(=O)=O|O=C1OCCO1|0.5",
+            "n_basins_visited": 66,
+            "n_visited": 169,
+            "seed": 2024,
+            "visited_hash": "65f6a7e1b79a9c0903771388d90f0b5981abb6920f5abc5336efd9daf99cfa7a"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 200,
+            "evaluations": 176,
+            "final_basin": "COC(=O)OC|CS(C)(=O)=O|0.5",
+            "n_basins_visited": 71,
+            "n_visited": 169,
+            "seed": 99,
+            "visited_hash": "65f6a7e1b79a9c0903771388d90f0b5981abb6920f5abc5336efd9daf99cfa7a"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 200,
+            "evaluations": 172,
+            "final_basin": "O=c1occ(F)o1",
+            "n_basins_visited": 73,
+            "n_visited": 169,
+            "seed": 0,
+            "visited_hash": "65f6a7e1b79a9c0903771388d90f0b5981abb6920f5abc5336efd9daf99cfa7a"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 200,
+            "evaluations": 171,
+            "final_basin": "C1COCCO1|COCCOC|0.5",
+            "n_basins_visited": 74,
+            "n_visited": 169,
+            "seed": 1,
+            "visited_hash": "65f6a7e1b79a9c0903771388d90f0b5981abb6920f5abc5336efd9daf99cfa7a"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 200,
+            "evaluations": 174,
+            "final_basin": "CS(C)(=O)=O|O=S1(=O)CCO1|0.5",
+            "n_basins_visited": 70,
+            "n_visited": 169,
+            "seed": 2,
+            "visited_hash": "65f6a7e1b79a9c0903771388d90f0b5981abb6920f5abc5336efd9daf99cfa7a"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 200,
+            "evaluations": 173,
+            "final_basin": "CC#N|O=S1(=O)OCCO1|0.5",
+            "n_basins_visited": 68,
+            "n_visited": 169,
+            "seed": 3,
+            "visited_hash": "65f6a7e1b79a9c0903771388d90f0b5981abb6920f5abc5336efd9daf99cfa7a"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 200,
+            "evaluations": 170,
+            "final_basin": "CS(C)(=O)=O|O=S1(=O)OCCO1|0.5",
+            "n_basins_visited": 66,
+            "n_visited": 169,
+            "seed": 4,
+            "visited_hash": "65f6a7e1b79a9c0903771388d90f0b5981abb6920f5abc5336efd9daf99cfa7a"
+          }
+        ]
+      },
+      "25": {
+        "best_scores": [
+          25.3249,
+          19.4468,
+          25.4983,
+          18.2216,
+          19.3041,
+          25.4637,
+          17.292,
+          24.6315,
+          24.4294,
+          23.9425
+        ],
+        "global_optimum_reached_seeds": [
+          7
+        ],
+        "max_best": 25.4983,
+        "mean_best": 22.35548,
+        "min_best": 17.292,
+        "n_seeds": 10,
+        "runs": [
+          {
+            "best_score": 25.3249,
+            "best_smiles": "O=C1OCCO1",
+            "budget": 25,
+            "evaluations": 25,
+            "final_basin": "O=C1OCCO1",
+            "n_basins_visited": 4,
+            "n_visited": 25,
+            "seed": 42,
+            "visited_hash": "41c579fb3f34942dd63d4af2c24028f7d89f17a2a6ad519994350108e6165b6a"
+          },
+          {
+            "best_score": 19.4468,
+            "best_smiles": "C1COCCO1|O=C1OCC(F)O1|0.5",
+            "budget": 25,
+            "evaluations": 25,
+            "final_basin": "CC#N.CC(C)OC(=O)OC(C)C",
+            "n_basins_visited": 4,
+            "n_visited": 24,
+            "seed": 123,
+            "visited_hash": "e42019795a586667b2bad9618cc93afe341e2e626852f63ee2f8597e3e54a0c0"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 25,
+            "evaluations": 25,
+            "final_basin": "COCCOC|CC1COC(=O)O1|0.5",
+            "n_basins_visited": 5,
+            "n_visited": 24,
+            "seed": 7,
+            "visited_hash": "32d1e0300df106342de4fe6993c63028e8e227cd69edd0cd8504725c223cfe3a"
+          },
+          {
+            "best_score": 18.2216,
+            "best_smiles": "CS(C)(=O)=O|O=C1OCC(F)O1|0.5",
+            "budget": 25,
+            "evaluations": 25,
+            "final_basin": "COC(=O)OC|CC1COC(=O)O1|0.5",
+            "n_basins_visited": 4,
+            "n_visited": 24,
+            "seed": 2024,
+            "visited_hash": "f52499dd72ed4c6f5697e9cdbb270ee29bf60591d4f68d7578ff3c1553cc66d8"
+          },
+          {
+            "best_score": 19.3041,
+            "best_smiles": "COCCOC|O=C1OCC(F)O1|0.5",
+            "budget": 25,
+            "evaluations": 25,
+            "final_basin": "COC(=O)OC|CC#N|0.5",
+            "n_basins_visited": 4,
+            "n_visited": 23,
+            "seed": 99,
+            "visited_hash": "f71e71b065ef7d1bb8151a8b5ce4892b9b713712dbd798da67c7bef6940dc76a"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 25,
+            "evaluations": 25,
+            "final_basin": "CS(C)(=O)=O|CC#N|0.5",
+            "n_basins_visited": 4,
+            "n_visited": 25,
+            "seed": 0,
+            "visited_hash": "002374844b4dd23ec68e75e32b8f549ee20f7d36842b0eeafeb7d2813c0a6108"
+          },
+          {
+            "best_score": 17.292,
+            "best_smiles": "COC(=O)OC|CC1COC(=O)O1|0.5",
+            "budget": 25,
+            "evaluations": 25,
+            "final_basin": "N#CCF",
+            "n_basins_visited": 4,
+            "n_visited": 25,
+            "seed": 1,
+            "visited_hash": "a83bde689106bba4374d4bec085d4f95e36b9244e92acc3e89480e44c33d6586"
+          },
+          {
+            "best_score": 24.6315,
+            "best_smiles": "CC#N|O=C1OCCO1|0.5",
+            "budget": 25,
+            "evaluations": 25,
+            "final_basin": "COCCOC|O=C1C=CC2(CO2)O1|0.5",
+            "n_basins_visited": 4,
+            "n_visited": 25,
+            "seed": 2,
+            "visited_hash": "179d878bd5f129c776e7cd5df2eb313b78fc6f29306275d6e3f9b901d1afb25d"
+          },
+          {
+            "best_score": 24.4294,
+            "best_smiles": "O=C1OCC(F)O1|CCOC(=O)OCC|0.75",
+            "budget": 25,
+            "evaluations": 25,
+            "final_basin": "N#CCF",
+            "n_basins_visited": 4,
+            "n_visited": 25,
+            "seed": 3,
+            "visited_hash": "844df96bb81fb721942d8d7ce1d676c6b156e2ce881f35739ff26b38ecce0328"
+          },
+          {
+            "best_score": 23.9425,
+            "best_smiles": "CC#N|O=C1OCC(F)O1|0.5",
+            "budget": 25,
+            "evaluations": 25,
+            "final_basin": "CC#N.CC(C)OC(=O)OC(C)C",
+            "n_basins_visited": 4,
+            "n_visited": 25,
+            "seed": 4,
+            "visited_hash": "40caff8d7ff368866bb5316705d37af6073c4df50cc1361821aef59e56a4b4b0"
+          }
+        ]
+      },
+      "50": {
+        "best_scores": [
+          25.4983,
+          25.4637,
+          25.4983,
+          25.4637,
+          24.6315,
+          25.4637,
+          18.2126,
+          24.6315,
+          25.4637,
+          24.4294
+        ],
+        "global_optimum_reached_seeds": [
+          42,
+          7
+        ],
+        "max_best": 25.4983,
+        "mean_best": 24.47564,
+        "min_best": 18.2126,
+        "n_seeds": 10,
+        "runs": [
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 50,
+            "evaluations": 50,
+            "final_basin": "CCOC(C)=O",
+            "n_basins_visited": 9,
+            "n_visited": 50,
+            "seed": 42,
+            "visited_hash": "00d4efc51ec2079ce1906c55cee6f2d00a077b6fccfde5d2d249b28fcf0f5248"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 50,
+            "evaluations": 50,
+            "final_basin": "COCCOC|CC1COC(=O)O1|0.5",
+            "n_basins_visited": 6,
+            "n_visited": 48,
+            "seed": 123,
+            "visited_hash": "7e0d63aa7a36195e97fe018661c60f687b06932c5a234b8362ef633e580540f3"
+          },
+          {
+            "best_score": 25.4983,
+            "best_smiles": "COC(=O)OC|O=C1OCCO1|0.25",
+            "budget": 50,
+            "evaluations": 51,
+            "final_basin": "O=S1(=O)CCO1",
+            "n_basins_visited": 9,
+            "n_visited": 49,
+            "seed": 7,
+            "visited_hash": "cc564149602d23b96b3736128ed5fb845549092a45cb6bedbaf1ce13248b3abc"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 50,
+            "evaluations": 50,
+            "final_basin": "CCOC(C)=O",
+            "n_basins_visited": 12,
+            "n_visited": 48,
+            "seed": 2024,
+            "visited_hash": "2565843e5985139ca49af680c8c42a9a3e5c7e2445ffd78e59aab07d88503731"
+          },
+          {
+            "best_score": 24.6315,
+            "best_smiles": "CC#N|O=C1OCCO1|0.5",
+            "budget": 50,
+            "evaluations": 50,
+            "final_basin": "N#CCF",
+            "n_basins_visited": 9,
+            "n_visited": 46,
+            "seed": 99,
+            "visited_hash": "fc65bc1fb1a491f26a607a5b80c438b41717c0c3ba930e9cdd361be959b7674a"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 50,
+            "evaluations": 50,
+            "final_basin": "CCOC(=O)C(=O)OCC",
+            "n_basins_visited": 9,
+            "n_visited": 49,
+            "seed": 0,
+            "visited_hash": "6240ff921c45923f73424917e45b4bbfbfa135221f0f5c244167dc996b31a107"
+          },
+          {
+            "best_score": 18.2126,
+            "best_smiles": "CS(C)(=O)=O|CC#N|0.5",
+            "budget": 50,
+            "evaluations": 50,
+            "final_basin": "O=C1C=CC(=O)O1",
+            "n_basins_visited": 10,
+            "n_visited": 49,
+            "seed": 1,
+            "visited_hash": "c673eafe9cc31237aa7cabc20f15bf402fb37b65302294b53f9d5392f614b148"
+          },
+          {
+            "best_score": 24.6315,
+            "best_smiles": "CC#N|O=C1OCCO1|0.5",
+            "budget": 50,
+            "evaluations": 50,
+            "final_basin": "COC(=O)OC|CC1COC(=O)O1|0.5",
+            "n_basins_visited": 10,
+            "n_visited": 48,
+            "seed": 2,
+            "visited_hash": "1c337e6513831a77436b1ae3bfd247b3a6587fa90743865187753a99a406bb8c"
+          },
+          {
+            "best_score": 25.4637,
+            "best_smiles": "O=C1OCCO1|CCOC(=O)OCC|0.75",
+            "budget": 50,
+            "evaluations": 50,
+            "final_basin": "N#CC(F)(F)F",
+            "n_basins_visited": 9,
+            "n_visited": 50,
+            "seed": 3,
+            "visited_hash": "020019d0b53b322a9fb96a6010d11e0d39e393b49c471d4b58a32118e089310a"
+          },
+          {
+            "best_score": 24.4294,
+            "best_smiles": "O=C1OCC(F)O1|CCOC(=O)OCC|0.75",
+            "budget": 50,
+            "evaluations": 50,
+            "final_basin": "O=S1(=O)OCCO1|COC(=O)OC|0.75",
+            "n_basins_visited": 7,
+            "n_visited": 50,
+            "seed": 4,
+            "visited_hash": "c75b7ef8f9aa25c8ec1a9f14eaf9b868c5521e8cbe8147756e7ca02ab9cc1719"
+          }
+        ]
+      }
+    },
+    "budgets": [
+      25,
+      50,
+      100,
+      200
+    ],
+    "seed_divergence_jaccard": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0
+    },
+    "seeds": [
+      42,
+      123,
+      7,
+      2024,
+      99,
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "schema": "aurelius-bounded-global-search/v1"
+}

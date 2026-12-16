@@ -1,0 +1,84 @@
+{
+  "kill_rate": 1.0,
+  "killed": 15,
+  "mutants": [
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "eaCal"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "bornCorr"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "eaSol"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "scoreW"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "tier1Pass"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "novelScore"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "mixScore"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "dampFactor"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "confDiscount"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "xtermClip"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "oodClamp"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "alPen"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "wTotal"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "topKEnrich"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "mutant": "regretBound"
+    }
+  ],
+  "ok": true,
+  "survivors": [],
+  "total": 15
+}

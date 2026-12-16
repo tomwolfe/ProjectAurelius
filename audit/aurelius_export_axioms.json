@@ -1,0 +1,186 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compile_exit_code": 0,
+  "compile_output_tail": "]\n'reduction_stability_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaCal_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_mono_eps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_mw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hbd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_rot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hba' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_logp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelty_gate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'synergy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'conformal_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gc_xterm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'weightvec_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ood_penalty_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'alPenalty_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_applied_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'topk_enrichment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_mono_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ea_calibration_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_solvation_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ea_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'reduction_stability_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaCal_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_mono_eps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_mw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hbd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_rot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hba' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_logp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelty_gate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'synergy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'conformal_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gc_xterm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'weightvec_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ood_penalty_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'alPenalty_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_applied_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'topk_enrichment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_mono_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "declarations": [
+    "ea_calibration_affine",
+    "born_solvation_pos",
+    "ea_bounds",
+    "reduction_stability_mono",
+    "eaCal_mono",
+    "born_mono_eps",
+    "scoring_mono",
+    "scoring_mono_right",
+    "tier1_sound",
+    "tier1_complete",
+    "tier1_reject_mw",
+    "tier1_reject_hbd",
+    "tier1_reject_rot",
+    "tier1_reject_hba",
+    "tier1_reject_logp",
+    "novelty_gate_sound",
+    "synergy_bounds",
+    "delta_damp_factor_bounds",
+    "conformal_coverage",
+    "gc_xterm_bounds",
+    "weightvec_mono",
+    "ood_penalty_bounds",
+    "alPenalty_mono",
+    "delta_damp_applied_bound",
+    "topk_enrichment_bounds",
+    "regret_bounds",
+    "regret_mono_chosen"
+  ],
+  "file": "/Users/tom/Documents/apps/QED/AureliusExport.lean",
+  "lean_cmd": [
+    "lake",
+    "env",
+    "lean"
+  ],
+  "missing_reports": [],
+  "ok": true,
+  "reports": {
+    "alPenalty_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "born_mono_eps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "born_solvation_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "conformal_coverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "delta_damp_applied_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "delta_damp_factor_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "eaCal_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ea_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ea_calibration_affine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gc_xterm_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "novelty_gate_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ood_penalty_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reduction_stability_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "regret_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "regret_mono_chosen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scoring_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scoring_mono_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "synergy_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tier1_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tier1_reject_hba": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tier1_reject_hbd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tier1_reject_logp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tier1_reject_mw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tier1_reject_rot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tier1_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "topk_enrichment_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightvec_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": "4249cbb25c38f99cef7a4a01ff001d32fcd8f472433e532fc547c3f9672299a3",
+  "toolchain": "Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "violations": []
+}

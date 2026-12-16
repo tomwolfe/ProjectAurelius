@@ -15,8 +15,9 @@ def bornCorr (eps r : ℝ) : ℝ := 13.598 * (1 - 1 / eps) / r
 -- EA_solution = EA_gas + delta_solv.
 def eaSol (gas solv : ℝ) : ℝ := gas + solv
 
--- Weighted scoring component with non-negative pipeline weights.
-def scoreW (w x : ℝ) : ℝ := w * x
+-- Weighted three-component scoring score with non-negative pipeline weights.
+def scoreW (w1 w2 w3 x1 x2 x3 : ℝ) : ℝ :=
+  w1 * x1 + w2 * x2 + w3 * x3
 
 -- Tier-1 viability gate (MW < 300, HBD = 0, rotatable <= 6, HBA >= 1, LogP <= 2.5).
 def tier1Pass (mw hbd rot hba logp : ℝ) : Prop :=
@@ -89,16 +90,62 @@ theorem born_mono_eps (e1 e2 r : ℝ) (h1 : 1 < e1) (hle : e1 ≤ e2) (hr : 0 < 
     apply mul_le_mul_of_nonneg_left hsub (by norm_num)
   exact div_le_div_of_nonneg_right hmul (le_of_lt hr)
 
--- Scoring monotonicity: non-negative weights preserve component order.
-theorem scoring_mono (w x y : ℝ) (hw : 0 ≤ w) (h : x ≤ y) :
-    scoreW w x ≤ scoreW w y := by
+-- Scoring monotonicity: non-negative weights preserve component order in
+-- the first and third coordinates (limited multi-component monotonicity).
+theorem scoring_mono (w1 w2 w3 x1 x2 x3 y1 : ℝ)
+    (hw1 : 0 ≤ w1) (h : x1 ≤ y1) :
+    scoreW w1 w2 w3 x1 x2 x3 ≤ scoreW w1 w2 w3 y1 x2 x3 := by
   unfold scoreW
-  exact mul_le_mul_of_nonneg_left h hw
+  have hm := mul_le_mul_of_nonneg_left h hw1
+  linarith
+
+theorem scoring_mono_right (w1 w2 w3 x1 x2 x3 y3 : ℝ)
+    (hw3 : 0 ≤ w3) (h : x3 ≤ y3) :
+    scoreW w1 w2 w3 x1 x2 x3 ≤ scoreW w1 w2 w3 x1 x2 y3 := by
+  unfold scoreW
+  have hm := mul_le_mul_of_nonneg_left h hw3
+  linarith
 
 -- Tier-1 filter soundness: passing the gate implies each criterion holds.
 theorem tier1_sound (mw hbd rot hba logp : ℝ) (h : tier1Pass mw hbd rot hba logp) :
     mw < 300 ∧ hbd = 0 ∧ rot ≤ 6 ∧ 1 ≤ hba ∧ logp ≤ 2.5 := by
   exact h
+
+-- Tier-1 completeness: satisfying every criterion is sufficient for the gate.
+theorem tier1_complete (mw hbd rot hba logp : ℝ)
+    (h1 : mw < 300) (h2 : hbd = 0) (h3 : rot ≤ 6) (h4 : 1 ≤ hba) (h5 : logp ≤ 2.5) :
+    tier1Pass mw hbd rot hba logp := by
+  exact ⟨h1, h2, h3, h4, h5⟩
+
+-- Tier-1 boundary rejection lemmas pin each contrapositive criterion.
+theorem tier1_reject_mw (mw hbd rot hba logp : ℝ) (h : 300 ≤ mw) :
+    ¬ tier1Pass mw hbd rot hba logp := by
+  intro hp
+  have := hp.1
+  linarith
+
+theorem tier1_reject_hbd (mw hbd rot hba logp : ℝ) (h : hbd ≠ 0) :
+    ¬ tier1Pass mw hbd rot hba logp := by
+  intro hp
+  exact h hp.2.1
+
+theorem tier1_reject_rot (mw hbd rot hba logp : ℝ) (h : 6 < rot) :
+    ¬ tier1Pass mw hbd rot hba logp := by
+  intro hp
+  have := hp.2.2.1
+  linarith
+
+theorem tier1_reject_hba (mw hbd rot hba logp : ℝ) (h : hba < 1) :
+    ¬ tier1Pass mw hbd rot hba logp := by
+  intro hp
+  have := hp.2.2.2.1
+  linarith
+
+theorem tier1_reject_logp (mw hbd rot hba logp : ℝ) (h : 2.5 < logp) :
+    ¬ tier1Pass mw hbd rot hba logp := by
+  intro hp
+  have := hp.2.2.2.2
+  linarith
 
 -- Novelty-gate soundness: known scaffolds score no more than novel ones.
 theorem novelty_gate_sound (base : ℝ) (h : 0 ≤ base) :
@@ -190,6 +237,35 @@ theorem delta_damp_applied_bound (prior pred d : ℝ) (hp : 0 < prior) :
   rw [abs_mul, abs_of_nonneg h.1]
   exact hmul
 
+-- Decision-metric contract: top-k enrichment lies in [0, 1].
+def topKEnrich (overlap k : ℝ) : ℝ := min 1 (max 0 (overlap / k))
+
+theorem topk_enrichment_bounds (overlap k : ℝ) (_hk : 0 < k) :
+    0 ≤ topKEnrich overlap k ∧ topKEnrich overlap k ≤ 1 := by
+  unfold topKEnrich
+  constructor
+  · exact le_min (by norm_num) (le_max_left _ _)
+  · exact min_le_left _ _
+
+-- Decision-metric contract: normalised regret is non-negative and
+-- non-increasing in the chosen candidate's true value.
+def regretNorm (best chosen span : ℝ) : ℝ := max 0 ((best - chosen) / span)
+
+theorem regret_bounds (best chosen span : ℝ) (_hs : 0 < span) :
+    0 ≤ regretNorm best chosen span := by
+  unfold regretNorm
+  exact le_max_left _ _
+
+theorem regret_mono_chosen (best c1 c2 span : ℝ) (hs : 0 < span) (h : c1 ≤ c2) :
+    regretNorm best c2 span ≤ regretNorm best c1 span := by
+  unfold regretNorm
+  have hdiv : (best - c2) / span ≤ (best - c1) / span :=
+    div_le_div_of_nonneg_right (by linarith) (le_of_lt hs)
+  rw [max_le_iff]
+  constructor
+  · exact le_max_left _ _
+  · exact le_trans hdiv (le_max_right _ _)
+
 #print axioms ea_calibration_affine
 #print axioms born_solvation_pos
 #print axioms ea_bounds
@@ -197,7 +273,14 @@ theorem delta_damp_applied_bound (prior pred d : ℝ) (hp : 0 < prior) :
 #print axioms eaCal_mono
 #print axioms born_mono_eps
 #print axioms scoring_mono
+#print axioms scoring_mono_right
 #print axioms tier1_sound
+#print axioms tier1_complete
+#print axioms tier1_reject_mw
+#print axioms tier1_reject_hbd
+#print axioms tier1_reject_rot
+#print axioms tier1_reject_hba
+#print axioms tier1_reject_logp
 #print axioms novelty_gate_sound
 #print axioms synergy_bounds
 #print axioms delta_damp_factor_bounds
@@ -207,3 +290,6 @@ theorem delta_damp_applied_bound (prior pred d : ℝ) (hp : 0 < prior) :
 #print axioms ood_penalty_bounds
 #print axioms alPenalty_mono
 #print axioms delta_damp_applied_bound
+#print axioms topk_enrichment_bounds
+#print axioms regret_bounds
+#print axioms regret_mono_chosen

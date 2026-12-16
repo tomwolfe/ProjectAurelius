@@ -2,7 +2,11 @@
   "schema": "aurelius-contracts/v1",
   "generated_at": "2026-12-16",
   "lean_export": "../QED/AureliusExport.lean",
-  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "enforced_by_missions": [
     "tether/missions/aurelius-export-gate.yaml",
     "tether/missions/aurelius-runtime-bridge.yaml",
@@ -17,8 +21,17 @@
       "runtime_function": "aurelius.scoring.oracle.reduction.calibrate_ea",
       "runtime_file": "src/aurelius/scoring/oracle/reduction.py",
       "lean_definition": "eaCal",
-      "lean_theorems": ["ea_calibration_affine", "ea_bounds", "eaCal_mono", "reduction_stability_mono"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "ea_calibration_affine",
+        "ea_bounds",
+        "eaCal_mono",
+        "reduction_stability_mono"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_ea_cal",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[eaCal]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
@@ -32,8 +45,15 @@
       "runtime_function": "aurelius.scoring.oracle.reduction._born_solvation_correction",
       "runtime_file": "src/aurelius/scoring/oracle/reduction.py",
       "lean_definition": "bornCorr",
-      "lean_theorems": ["born_solvation_pos", "born_mono_eps"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "born_solvation_pos",
+        "born_mono_eps"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_born",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[bornCorr]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
@@ -47,8 +67,14 @@
       "runtime_function": "aurelius.scoring.oracle.reduction.calibrate_ea_solution",
       "runtime_file": "src/aurelius/scoring/oracle/reduction.py",
       "lean_definition": "eaSol",
-      "lean_theorems": ["reduction_stability_mono"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "reduction_stability_mono"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_ea_solution",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[eaSol]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
@@ -62,13 +88,20 @@
       "runtime_function": "aurelius.pipeline._OBJECTIVES / Objective.__call__",
       "runtime_file": "src/aurelius/pipeline.py",
       "lean_definition": "scoreW",
-      "lean_theorems": ["scoring_mono"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
-      "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_weights (weights) and bounds in check_synergy/tier1",
-      "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[wTotal]",
+      "lean_theorems": [
+        "scoring_mono",
+        "scoring_mono_right"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_score",
+      "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[scoreW]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
       "export_mission": "missions/aurelius-export-gate.yaml",
-      "notes": "Lean theorem covers non-negative weighted component monotonicity; per-objective Gaussian/sigmoid shapes remain L2 evidence."
+      "notes": "Lean defines a three-component non-negative weighted score and proves coordinate monotonicity in two coordinates; runtime bridge checks pipeline._compute_score weighted linear aggregation against the Lean formula and mutation kills a corrupted aggregation."
     },
     {
       "id": "tier1Pass",
@@ -77,13 +110,25 @@
       "runtime_function": "aurelius.screening.tier1.filter.Filter.screen",
       "runtime_file": "src/aurelius/screening/tier1/filter.py",
       "lean_definition": "tier1Pass",
-      "lean_theorems": ["tier1_sound"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "tier1_sound",
+        "tier1_complete",
+        "tier1_reject_mw",
+        "tier1_reject_hbd",
+        "tier1_reject_rot",
+        "tier1_reject_hba",
+        "tier1_reject_logp"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_tier1",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[tier1Pass]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
       "export_mission": "missions/aurelius-export-gate.yaml",
-      "notes": "Gate: MW<300, HBD=0, rot<=6, HBA>=1, LogP<=2.5. Existing Lean theorem is a direct unfolding of the predicate; runtime bridge and mutation gate compensate but theorem is not independent evidence."
+      "notes": "Gate: MW<300, HBD=0, rot<=6, HBA>=1, LogP<=2.5. Strengthened from a one-way unfolding to soundness + completeness + five boundary rejection lemmas; runtime bridge checks the predicate on molecules at/near every boundary and mutation kills a constant-true filter."
     },
     {
       "id": "novelScore",
@@ -92,8 +137,14 @@
       "runtime_function": "aurelius.agent.selection.KNOWN_SCAFFOLD_PENALTY / _scaffold_novelty_penalties",
       "runtime_file": "src/aurelius/agent/selection.py",
       "lean_definition": "novelScore",
-      "lean_theorems": ["novelty_gate_sound"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "novelty_gate_sound"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_novelty",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[novelScore]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
@@ -107,8 +158,14 @@
       "runtime_function": "aurelius.scoring.oracle.gc.mixture_synergy_bonus / mixture_synergy_bonus_n / pipeline._score_mixture",
       "runtime_file": "src/aurelius/scoring/oracle/gc.py",
       "lean_definition": "mixScore",
-      "lean_theorems": ["synergy_bounds"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "synergy_bounds"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_synergy",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[mixScore]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
@@ -122,8 +179,15 @@
       "runtime_function": "aurelius.scoring.oracle.delta_correction.damp_factor",
       "runtime_file": "src/aurelius/scoring/oracle/delta_correction.py",
       "lean_definition": "dampFactor",
-      "lean_theorems": ["delta_damp_factor_bounds", "delta_damp_applied_bound"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "delta_damp_factor_bounds",
+        "delta_damp_applied_bound"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_damp",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[dampFactor]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
@@ -137,8 +201,14 @@
       "runtime_function": "aurelius.scoring.oracle.conformal.ConformalPredictor.confidence_discount",
       "runtime_file": "src/aurelius/scoring/oracle/conformal.py",
       "lean_definition": "confDiscount",
-      "lean_theorems": ["conformal_coverage"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "conformal_coverage"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_conformal",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[confDiscount]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
@@ -152,8 +222,14 @@
       "runtime_function": "aurelius.scoring.oracle.gc._compute_dielectric_cross_terms",
       "runtime_file": "src/aurelius/scoring/oracle/gc.py",
       "lean_definition": "xtermClip",
-      "lean_theorems": ["gc_xterm_bounds"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "gc_xterm_bounds"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_xterm",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[xtermClip]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
@@ -167,8 +243,14 @@
       "runtime_function": "aurelius.scoring.oracle.gc._ood_clamp / compute_gc_domain_penalty",
       "runtime_file": "src/aurelius/scoring/oracle/gc.py",
       "lean_definition": "oodClamp",
-      "lean_theorems": ["ood_penalty_bounds"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "ood_penalty_bounds"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_ood + lean_exact_probe",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[oodClamp]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
@@ -182,8 +264,14 @@
       "runtime_function": "aurelius.pipeline.AureliusPipeline._check_al_corrosion_risk / _apply_penalties",
       "runtime_file": "src/aurelius/pipeline.py",
       "lean_definition": "alPen",
-      "lean_theorems": ["alPenalty_mono"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "alPenalty_mono"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_al",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[alPen]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
@@ -197,13 +285,62 @@
       "runtime_function": "aurelius.pipeline._OBJECTIVES weights / _compute_score",
       "runtime_file": "src/aurelius/pipeline.py",
       "lean_definition": "wTotal",
-      "lean_theorems": ["weightvec_mono"],
-      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "lean_theorems": [
+        "weightvec_mono"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_weights",
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[wTotal]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
       "export_mission": "missions/aurelius-export-gate.yaml",
       "notes": "Seven non-negative weights normalised to sum 1.0; donor weight exactly 0."
+    },
+    {
+      "id": "topKEnrich",
+      "claim": "top-k enrichment decision metric",
+      "priority": "P0",
+      "runtime_function": "benchmarks.frozen_protocol.top_k_enrichment_fraction",
+      "runtime_file": "benchmarks/frozen_protocol.py",
+      "lean_definition": "topKEnrich",
+      "lean_theorems": [
+        "topk_enrichment_bounds"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_topk_enrichment",
+      "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[topKEnrich]",
+      "tether_mission": "missions/aurelius-runtime-bridge.yaml",
+      "export_mission": "missions/aurelius-export-gate.yaml",
+      "notes": "New Phase-3 decision-metric claim: top-k enrichment is a fraction in [0,1], clipped identically in Lean and Python; bridge checks boundary/random rational cases and mutation kills an out-of-range override."
+    },
+    {
+      "id": "regretBound",
+      "claim": "normalised regret decision metric",
+      "priority": "P0",
+      "runtime_function": "benchmarks.frozen_protocol.normalized_regret",
+      "runtime_file": "benchmarks/frozen_protocol.py",
+      "lean_definition": "regretNorm",
+      "lean_theorems": [
+        "regret_bounds",
+        "regret_mono_chosen"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "runtime_bridge_test": "scripts/check_aurelius_runtime_equivalence.py::check_regret",
+      "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[regretBound]",
+      "tether_mission": "missions/aurelius-runtime-bridge.yaml",
+      "export_mission": "missions/aurelius-export-gate.yaml",
+      "notes": "New Phase-3 decision-metric claim: normalised regret is non-negative and non-increasing in chosen true value; bridge checks exact rational cases plus monotonicity and mutation kills a negative override."
     }
   ]
 }

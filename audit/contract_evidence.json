@@ -1,0 +1,441 @@
+{
+  "export_gate": {
+    "report": {
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compile_exit_code": 0,
+      "compile_output_tail": "]\n'reduction_stability_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaCal_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_mono_eps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_mw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hbd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_rot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hba' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_logp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelty_gate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'synergy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'conformal_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gc_xterm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'weightvec_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ood_penalty_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'alPenalty_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_applied_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'topk_enrichment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_mono_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ea_calibration_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_solvation_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ea_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'reduction_stability_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaCal_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_mono_eps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_mw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hbd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_rot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hba' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_logp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelty_gate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'synergy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'conformal_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gc_xterm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'weightvec_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ood_penalty_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'alPenalty_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_applied_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'topk_enrichment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_mono_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "declarations": [
+        "ea_calibration_affine",
+        "born_solvation_pos",
+        "ea_bounds",
+        "reduction_stability_mono",
+        "eaCal_mono",
+        "born_mono_eps",
+        "scoring_mono",
+        "scoring_mono_right",
+        "tier1_sound",
+        "tier1_complete",
+        "tier1_reject_mw",
+        "tier1_reject_hbd",
+        "tier1_reject_rot",
+        "tier1_reject_hba",
+        "tier1_reject_logp",
+        "novelty_gate_sound",
+        "synergy_bounds",
+        "delta_damp_factor_bounds",
+        "conformal_coverage",
+        "gc_xterm_bounds",
+        "weightvec_mono",
+        "ood_penalty_bounds",
+        "alPenalty_mono",
+        "delta_damp_applied_bound",
+        "topk_enrichment_bounds",
+        "regret_bounds",
+        "regret_mono_chosen"
+      ],
+      "file": "/Users/tom/Documents/apps/QED/AureliusExport.lean",
+      "lean_cmd": [
+        "lake",
+        "env",
+        "lean"
+      ],
+      "missing_reports": [],
+      "ok": true,
+      "reports": {
+        "alPenalty_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "born_mono_eps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "born_solvation_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "conformal_coverage": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "delta_damp_applied_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "delta_damp_factor_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "eaCal_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ea_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ea_calibration_affine": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "gc_xterm_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "novelty_gate_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ood_penalty_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reduction_stability_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "regret_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "regret_mono_chosen": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "scoring_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "scoring_mono_right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "synergy_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tier1_complete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tier1_reject_hba": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tier1_reject_hbd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tier1_reject_logp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tier1_reject_mw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tier1_reject_rot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tier1_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "topk_enrichment_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "weightvec_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "sha256": "4249cbb25c38f99cef7a4a01ff001d32fcd8f472433e532fc547c3f9672299a3",
+      "toolchain": "Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+      "violations": []
+    },
+    "run": {
+      "command": "/Users/tom/Documents/apps/ProjectAurelius/venv/bin/python /Users/tom/Documents/apps/QED/scripts/check_aurelius_export.py --json-out /Users/tom/Documents/apps/ProjectAurelius/audit/aurelius_export_axioms.json",
+      "cwd": "/Users/tom/Documents/apps/QED",
+      "exit_code": 0,
+      "stderr_tail": "",
+      "stdout_tail": "' depends on axioms: [propext, Classical.choice, Quot.sound]\\n'regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\\n'regret_mono_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"declarations\": [\n    \"ea_calibration_affine\",\n    \"born_solvation_pos\",\n    \"ea_bounds\",\n    \"reduction_stability_mono\",\n    \"eaCal_mono\",\n    \"born_mono_eps\",\n    \"scoring_mono\",\n    \"scoring_mono_right\",\n    \"tier1_sound\",\n    \"tier1_complete\",\n    \"tier1_reject_mw\",\n    \"tier1_reject_hbd\",\n    \"tier1_reject_rot\",\n    \"tier1_reject_hba\",\n    \"tier1_reject_logp\",\n    \"novelty_gate_sound\",\n    \"synergy_bounds\",\n    \"delta_damp_factor_bounds\",\n    \"conformal_coverage\",\n    \"gc_xterm_bounds\",\n    \"weightvec_mono\",\n    \"ood_penalty_bounds\",\n    \"alPenalty_mono\",\n    \"delta_damp_applied_bound\",\n    \"topk_enrichment_bounds\",\n    \"regret_bounds\",\n    \"regret_mono_chosen\"\n  ],\n  \"file\": \"/Users/tom/Documents/apps/QED/AureliusExport.lean\",\n  \"lean_cmd\": [\n    \"lake\",\n    \"env\",\n    \"lean\"\n  ],\n  \"missing_reports\": [],\n  \"ok\": true,\n  \"reports\": {\n    \"alPenalty_mono\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"born_mono_eps\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"born_solvation_pos\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"conformal_coverage\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"delta_damp_applied_bound\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"delta_damp_factor_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"eaCal_mono\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"ea_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"ea_calibration_affine\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"gc_xterm_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"novelty_gate_sound\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"ood_penalty_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"reduction_stability_mono\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"regret_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"regret_mono_chosen\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"scoring_mono\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"scoring_mono_right\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"synergy_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_complete\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_reject_hba\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_reject_hbd\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_reject_logp\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_reject_mw\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_reject_rot\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_sound\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"topk_enrichment_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"weightvec_mono\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ]\n  },\n  \"sha256\": \"4249cbb25c38f99cef7a4a01ff001d32fcd8f472433e532fc547c3f9672299a3\",\n  \"toolchain\": \"Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)\",\n  \"violations\": []\n}\nAURELIUS EXPORT GATE OK: 27 theorems, all axiom reports parsed and within ['Classical.choice', 'Quot.sound', 'propext']\n"
+    }
+  },
+  "generated_at": "2026-12-16T23:36:25.184585+00:00",
+  "model_id_required": "opencode-go/deepseek-v4.1-flash",
+  "mutation_suite": {
+    "report": {
+      "kill_rate": 1.0,
+      "killed": 15,
+      "mutants": [
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "eaCal"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "bornCorr"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "eaSol"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "scoreW"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "tier1Pass"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "novelScore"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "mixScore"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "dampFactor"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "confDiscount"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "xtermClip"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "oodClamp"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "alPen"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "wTotal"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "topKEnrich"
+        },
+        {
+          "exit_code": 1,
+          "killed": true,
+          "mutant": "regretBound"
+        }
+      ],
+      "ok": true,
+      "survivors": [],
+      "total": 15
+    },
+    "run": {
+      "command": "/Users/tom/Documents/apps/ProjectAurelius/venv/bin/python /Users/tom/Documents/apps/ProjectAurelius/scripts/check_aurelius_runtime_equivalence.py --mutation-suite",
+      "cwd": "/Users/tom/Documents/apps/ProjectAurelius",
+      "exit_code": 0,
+      "stderr_tail": ""
+    }
+  },
+  "qed_suite": {
+    "command": "/Users/tom/Documents/apps/ProjectAurelius/venv/bin/python run_tests.py",
+    "cwd": "/Users/tom/Documents/apps/QED",
+    "exit_code": 0,
+    "stderr_tail": "",
+    "stdout_tail": "========================\nLean 4 Agentic Pipeline - Test Suite\n============================================================\n\n============================================================\nTest: Simple Theorem\n============================================================\nInput: Nat.succ 0 = 1\nExpected: SUCCESS\n------------------------------------------------------------\nExit Code: 0\nOutput:\n\u2713 Verification Successful! (no sorry)\n\nGenerated Lean:\nimport Mathlib.Tactic\n\ntheorem qed_goal : Nat.succ 0 = 1 := by\n  rfl\n\n\nWinning tactic: rfl\n\n\u2713 PASSED\n\n============================================================\nTest: Simple Equality\n============================================================\nInput: 0 = 0\nExpected: SUCCESS\n------------------------------------------------------------\nExit Code: 0\nOutput:\n\u2713 Verification Successful! (no sorry)\n\nGenerated Lean:\nimport Mathlib.Tactic\n\ntheorem qed_goal : 0 = 0 := by\n  simp\n\n\nWinning tactic: simp\n\n\u2713 PASSED\n\n============================================================\nTest: Trivial Identity\n============================================================\nInput: x + 0 = x\nExpected: SUCCESS\n------------------------------------------------------------\nExit Code: 0\nOutput:\n\u2713 Verification Successful! (no sorry)\n\nGenerated Lean:\nimport Mathlib.Tactic\n\ntheorem qed_goal (x : Nat) : x + 0 = x := by\n  rfl\n\n\nWinning tactic: rfl\n\n\u2713 PASSED\n\n============================================================\nTest: Non-Math Input\n============================================================\nInput: hello world\nExpected: FAILURE\n------------------------------------------------------------\nExit Code: 1\nOutput:\n\u2717 Verification Failed\nError: Non-mathematical input\n\nAttempts (0):\n\n\u2713 PASSED\n\n============================================================\nTest: Empty Input\n============================================================\nInput: \nExpected: FAILURE\n------------------------------------------------------------\nExit Code: 1\nOutput:\nUsage: python3 agentic_pipeline.py <mathematical_expression> [--adapter NAME ...]\n\n\u2713 PASSED\n\n============================================================\nNo-Sorry Gate Tests\n============================================================\n\u2713 PASSED: source contains sorry\n\u2713 PASSED: source contains sorryAx\n\u2713 PASSED: source contains Tactic.sorry\n\u2713 PASSED: source contains Lean.Elab.Tactic.sorry\n\u2713 PASSED: compiler: declaration uses sorry\n\u2713 PASSED: compiler: uses sorryAx\n\u2713 PASSED: compiler: warning pattern\n\u2713 PASSED: compiler: broad sorry match\n\u2713 PASSED: word boundary: sorrier no false positive\n\u2713 PASSED: no false positive on filename\n\u2713 PASSED: clean output: no sorry detected\n\u2713 PASSED: axioms check: fail-closed on bad path\n\u2713 PASSED: axioms check: clean file\n\u2713 PASSED: axioms check: fail-closed on non-compiling file\n\u2713 PASSED: axioms check: fail-closed without an axioms report\n\u2713 PASSED: compiler: real Lean sorry warning\n\u2713 PASSED: loop: a sorry proof is rejected\n\n============================================================\nTest Summary\n============================================================\n\u2713 PASSED: Simple Theorem\n\u2713 PASSED: Simple Equality\n\u2713 PASSED: Trivial Identity\n\u2713 PASSED: Non-Math Input\n\u2713 PASSED: Empty Input\n\u2713 PASSED: source contains sorry\n\u2713 PASSED: source contains sorryAx\n\u2713 PASSED: source contains Tactic.sorry\n\u2713 PASSED: source contains Lean.Elab.Tactic.sorry\n\u2713 PASSED: compiler: declaration uses sorry\n\u2713 PASSED: compiler: uses sorryAx\n\u2713 PASSED: compiler: warning pattern\n\u2713 PASSED: compiler: broad sorry match\n\u2713 PASSED: word boundary: sorrier no false positive\n\u2713 PASSED: no false positive on filename\n\u2713 PASSED: clean output: no sorry detected\n\u2713 PASSED: axioms check: fail-closed on bad path\n\u2713 PASSED: axioms check: clean file\n\u2713 PASSED: axioms check: fail-closed on non-compiling file\n\u2713 PASSED: axioms check: fail-closed without an axioms report\n\u2713 PASSED: compiler: real Lean sorry warning\n\u2713 PASSED: loop: a sorry proof is rejected\n============================================================\nResults: 22/22 tests passed\n"
+  },
+  "qed_tests": {
+    "command": "/Users/tom/Documents/apps/ProjectAurelius/venv/bin/python -m pytest test_axiom_audit.py -q --no-cov",
+    "cwd": "/Users/tom/Documents/apps/QED",
+    "exit_code": 0,
+    "stderr_tail": "",
+    "stdout_tail": ".......                                                                  [100%]\n7 passed in 8.04s\n"
+  },
+  "repo_shas": {
+    "DRIFT": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3",
+    "Emergentia": "6f7aee45e72a452c049a37c885539e74d8c32fbb",
+    "ProjectAurelius": "d8dd33cbbf65c8fc82fd6ed5daa8310038d30921",
+    "QED": "1f4f81e03c95eb2920d851acc6c55b4f61c082ce",
+    "VeriTrial": "cc5d4efe91fbc84894d19e9498775438637525d8",
+    "tether": "6d0ae4781d845941ccf2724343671c5c4fa55ef4"
+  },
+  "runtime_bridge": {
+    "report": {
+      "contracts": {
+        "alPen": {
+          "boundary": 4,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 20,
+          "tol": 1e-09
+        },
+        "bornCorr": {
+          "boundary": 4,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 30,
+          "tol": 1e-12
+        },
+        "confDiscount": {
+          "boundary": 4,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 40,
+          "tol": 0.0002
+        },
+        "dampFactor": {
+          "boundary": 4,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 40,
+          "tol": 1e-12
+        },
+        "eaCal": {
+          "boundary": 4,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 40,
+          "tol": 1e-12
+        },
+        "eaSol": {
+          "boundary": 3,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 25,
+          "tol": 1e-12
+        },
+        "lean_exact_probe": {
+          "compiled": true,
+          "examples": 12,
+          "ok": true
+        },
+        "mixScore": {
+          "boundary": 2,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 40,
+          "tol": "bounds"
+        },
+        "novelScore": {
+          "boundary": 2,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 30,
+          "tol": "exact"
+        },
+        "oodClamp": {
+          "boundary": 8,
+          "molecules": 5,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 40,
+          "tol": 1e-12
+        },
+        "regretBound": {
+          "boundary": 4,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 60,
+          "tol": 1e-12
+        },
+        "scoreW": {
+          "ok": true,
+          "priority": "P0",
+          "randomized": 45,
+          "tol": 1e-09,
+          "weights": 7
+        },
+        "tier1Pass": {
+          "exact": true,
+          "molecules": 44,
+          "ok": true,
+          "priority": "P0",
+          "viable": 38
+        },
+        "topKEnrich": {
+          "boundary": 6,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 30,
+          "tol": 1e-12
+        },
+        "wTotal": {
+          "ok": true,
+          "priority": "P0",
+          "randomized": 20,
+          "sum": 1.0,
+          "weights": 7
+        },
+        "xtermClip": {
+          "boundary": 5,
+          "ok": true,
+          "priority": "P0",
+          "randomized": 30,
+          "tol": 1e-12
+        }
+      },
+      "failures": [],
+      "mutant": null,
+      "ok": true
+    },
+    "run": {
+      "command": "/Users/tom/Documents/apps/ProjectAurelius/venv/bin/python /Users/tom/Documents/apps/ProjectAurelius/scripts/check_aurelius_runtime_equivalence.py --json-out /Users/tom/Documents/apps/ProjectAurelius/audit/runtime_bridge.json",
+      "cwd": "/Users/tom/Documents/apps/ProjectAurelius",
+      "exit_code": 0,
+      "stderr_tail": "[16:35:24] SMILES Parse Error: syntax error while parsing: not_a_smiles\n[16:35:24] SMILES Parse Error: check for mistakes around position 3:\n[16:35:24] not_a_smiles\n[16:35:24] ~~^\n[16:35:24] SMILES Parse Error: Failed parsing SMILES 'not_a_smiles' for input: 'not_a_smiles'\n",
+      "stdout_tail": "Loaded 394 valid commercial precursors from 394 entries\n{\n  \"contracts\": {\n    \"alPen\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 20,\n      \"tol\": 1e-09\n    },\n    \"bornCorr\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": 1e-12\n    },\n    \"confDiscount\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 0.0002\n    },\n    \"dampFactor\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 1e-12\n    },\n    \"eaCal\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 1e-12\n    },\n    \"eaSol\": {\n      \"boundary\": 3,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 25,\n      \"tol\": 1e-12\n    },\n    \"lean_exact_probe\": {\n      \"compiled\": true,\n      \"examples\": 12,\n      \"ok\": true\n    },\n    \"mixScore\": {\n      \"boundary\": 2,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": \"bounds\"\n    },\n    \"novelScore\": {\n      \"boundary\": 2,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": \"exact\"\n    },\n    \"oodClamp\": {\n      \"boundary\": 8,\n      \"molecules\": 5,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 1e-12\n    },\n    \"regretBound\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 60,\n      \"tol\": 1e-12\n    },\n    \"scoreW\": {\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 45,\n      \"tol\": 1e-09,\n      \"weights\": 7\n    },\n    \"tier1Pass\": {\n      \"exact\": true,\n      \"molecules\": 44,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"viable\": 38\n    },\n    \"topKEnrich\": {\n      \"boundary\": 6,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": 1e-12\n    },\n    \"wTotal\": {\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 20,\n      \"sum\": 1.0,\n      \"weights\": 7\n    },\n    \"xtermClip\": {\n      \"boundary\": 5,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": 1e-12\n    }\n  },\n  \"failures\": [],\n  \"mutant\": null,\n  \"ok\": true\n}\nRUNTIME BRIDGE OK: 15 contracts matched Lean definitions\n"
+    }
+  },
+  "schema": "aurelius-contract-evidence/v1"
+}

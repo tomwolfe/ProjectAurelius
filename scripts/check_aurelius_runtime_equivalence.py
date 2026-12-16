@@ -39,6 +39,8 @@ QED_ROOT = WORKSPACE / "QED"
 SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 TOL_RATIONAL = 1e-12
 TOL_ROUND = 2e-4
@@ -133,8 +135,18 @@ def check_tier1() -> dict[str, Any]:
         "C1COC(=O)O1", "CCO", "COC(=O)OC", "OCCS(=O)(=O)C(F)(F)F",
         "COP(=O)(OC)OC", "O=CO", "OCCO", "c1ccccc1", "FC(F)(F)F",
         "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        "CC#N", "CS(=O)(=O)C", "COCCOC", "CC(C)OC(=O)C",
     ]
+    # Add a deterministic slice of known electrolytes so every gate clause
+    # (MW, HBD, rotatable, HBA, LogP) is exercised across real structures.
+    try:
+        import json
+        known = json.loads((ROOT / "src" / "aurelius" / "data" / "known_electrolytes.json").read_text())
+        smiles_list += [s for s in known[:30] if isinstance(s, str)]
+    except Exception:
+        pass
     checked = 0
+    viable_count = 0
     for smi in smiles_list:
         ctx = MoleculeContext.from_smiles(smi)
         if ctx is None:
@@ -144,13 +156,19 @@ def check_tier1() -> dict[str, Any]:
             ctx.mw < 300 and ctx.hbd == 0 and ctx.rotatable_bonds <= 6
             and hba >= 1 and ctx.logp <= 2.5
         )
-        got = filt.screen(ctx)["is_viable"]
+        result = filt.screen(ctx)
+        got = result["is_viable"]
         _require(got is expected,
                  f"tier1Pass mismatch {smi}: got={got} expected={expected}")
+        # tier1_sound/tier1_complete: viability is equivalent to all five
+        # criteria, and a rejection always carries at least one reason.
+        _require(bool(result["electrolyte_violations"]) is (not expected),
+                 f"tier1 reason mismatch {smi}: {result}")
         checked += 1
+        viable_count += int(bool(got))
     _require(filt.screen_smiles("not_a_smiles")["is_viable"] is False,
              "tier1 invalid SMILES must be non-viable")
-    return {"molecules": checked, "exact": True}
+    return {"molecules": checked, "viable": viable_count, "exact": True}
 
 
 def check_novelty() -> dict[str, Any]:
@@ -344,10 +362,117 @@ def check_weights() -> dict[str, Any]:
     return {"weights": len(weights), "sum": total, "randomized": 20}
 
 
+def check_score() -> dict[str, Any]:
+    """scoreW: weighted three-component aggregation is exact and monotone."""
+    from aurelius import pipeline as P
+
+    weights = [o.weight for o in P._OBJECTIVES]
+    _require(all(w >= 0.0 for w in weights),
+             f"scoreW non-negative weight violated: {weights}")
+    # Exact weighted linear aggregation of _compute_score on ctx=None
+    # (no penalties; raw_values defaults mirror pipeline._compute_score).
+    pipe = P.AureliusPipeline(use_real_models=False, use_xtb=False)
+    rng = random.Random(20261227)
+    for _ in range(15):
+        raw = {
+            "homo_eV": rng.uniform(-10.0, -4.0),
+            "lumo_eV": rng.uniform(-3.0, 2.0),
+            "dielectric_proxy": rng.uniform(1.0, 80.0),
+            "viscosity_proxy": rng.uniform(0.2, 10.0),
+            "li_solvation_proxy": 0.0,
+            "ea_eV": rng.uniform(-2.0, 3.0),
+            "sa_score": 5.0,
+            "synth_complexity": 1.0,
+            "grounding": 0.0,
+        }
+        expected_sub = {o.name: o(raw[o.property_key]) for o in P._OBJECTIVES}
+        expected = min(100.0, max(0.0, 100.0 * sum(
+            o.weight * expected_sub[o.name] for o in P._OBJECTIVES
+        )))
+        got = pipe._compute_score(
+            homo_eV=raw["homo_eV"], lumo_eV=raw["lumo_eV"],
+            dielectric_proxy=raw["dielectric_proxy"],
+            viscosity_proxy=raw["viscosity_proxy"], ea_eV=raw["ea_eV"],
+            ctx=None, quantum_confidence="unknown",
+        )["total_score"]
+        _require(abs(got - expected) <= 1e-9,
+                 f"scoreW aggregation mismatch: {got} vs {expected}")
+    # Exact three-component formula (w1*x1 + w2*x2 + w3*x3) in rationals.
+    for _ in range(30):
+        w = [Fraction(rng.randint(0, 100), 100) for _ in range(3)]
+        x = [Fraction(rng.randint(-50, 50), 10) for _ in range(3)]
+        y = [x[0], x[1], x[2] + Fraction(rng.randint(0, 20), 10)]
+        left = w[0] * x[0] + w[1] * x[1] + w[2] * x[2]
+        right = w[0] * y[0] + w[1] * y[1] + w[2] * y[2]
+        _require(left <= right, "scoreW coordinate monotonicity violated")
+    return {"randomized": 45, "tol": 1e-9, "weights": len(weights)}
+
+
+def check_topk_enrichment() -> dict[str, Any]:
+    from benchmarks import frozen_protocol as fp
+
+    cases = [
+        (Fraction(0), Fraction(5)),
+        (Fraction(1), Fraction(2)),
+        (Fraction(5), Fraction(5)),
+        (Fraction(10), Fraction(5)),
+        (Fraction(-1), Fraction(5)),
+        (Fraction(3), Fraction(7)),
+    ]
+    cases += [(Fraction(random.Random(20261228).randint(0, 20)),
+               Fraction(random.Random(20261229).randint(1, 20))) for _ in range(0)]
+    rng = random.Random(20261228)
+    cases += [(Fraction(rng.randint(0, 20), 1), Fraction(rng.randint(1, 20), 1))
+              for _ in range(30)]
+    for overlap, k in cases:
+        expected = min(Fraction(1), max(Fraction(0), overlap / k))
+        actual = fp.top_k_enrichment_fraction(float(overlap), float(k))
+        _require(_close(actual, expected, TOL_RATIONAL),
+                 f"topKEnrich mismatch overlap={overlap} k={k}: {actual} vs {float(expected)}")
+        _require(0.0 <= actual <= 1.0,
+                 f"topk_enrichment_bounds violated: {actual}")
+    # Integration with the real benchmark decision metric.
+    from benchmarks.benchmark_closed_loop import _top_k_enrichment
+    pool = [{"smiles": f"C{i}", "homo_eV": float(i)} for i in range(10)]
+    picked = [pool[9], pool[8], pool[7]]
+    val = _top_k_enrichment(picked, pool, 3, "homo_eV")
+    _require(val == 1.0, f"top-k enrichment integration mismatch: {val}")
+    return {"boundary": 6, "randomized": 30, "tol": TOL_RATIONAL}
+
+
+def check_regret() -> dict[str, Any]:
+    from benchmarks import frozen_protocol as fp
+
+    rng = random.Random(20261229)
+    cases = [(Fraction(10), Fraction(4), Fraction(5)),
+             (Fraction(10), Fraction(10), Fraction(5)),
+             (Fraction(1), Fraction(2), Fraction(5)),
+             (Fraction(-1), Fraction(-3), Fraction(4))]
+    cases += [(Fraction(rng.randint(-50, 50), 10),
+               Fraction(rng.randint(-50, 50), 10),
+               Fraction(rng.randint(1, 100), 10)) for _ in range(30)]
+    for best, chosen, span in cases:
+        expected = max(Fraction(0), (best - chosen) / span)
+        actual = fp.normalized_regret(float(best), float(chosen), float(span))
+        _require(_close(actual, expected, TOL_RATIONAL),
+                 f"regretNorm mismatch {best},{chosen},{span}: {actual} vs {float(expected)}")
+        _require(actual >= 0.0, f"regret_bounds violated: {actual}")
+    for _ in range(30):
+        best = Fraction(rng.randint(-20, 20), 10)
+        span = Fraction(rng.randint(1, 50), 10)
+        c1, c2 = sorted([Fraction(rng.randint(-20, 20), 10),
+                         Fraction(rng.randint(-20, 20), 10)])
+        _require(fp.normalized_regret(float(best), float(c2), float(span)) <=
+                 fp.normalized_regret(float(best), float(c1), float(span)) + TOL_RATIONAL,
+                 "regret_mono_chosen violated")
+    return {"boundary": 4, "randomized": 60, "tol": TOL_RATIONAL}
+
+
 CONTRACTS: list[tuple[str, str, Callable[[], dict[str, Any]]]] = [
     ("eaCal", "P0", check_ea_cal),
     ("bornCorr", "P0", check_born),
     ("eaSol", "P0", check_ea_solution),
+    ("scoreW", "P0", check_score),
     ("tier1Pass", "P0", check_tier1),
     ("novelScore", "P0", check_novelty),
     ("mixScore", "P0", check_synergy),
@@ -357,6 +482,8 @@ CONTRACTS: list[tuple[str, str, Callable[[], dict[str, Any]]]] = [
     ("oodClamp", "P0", check_ood),
     ("alPen", "P0", check_al),
     ("wTotal", "P0", check_weights),
+    ("topKEnrich", "P0", check_topk_enrichment),
+    ("regretBound", "P0", check_regret),
 ]
 
 
@@ -373,6 +500,10 @@ def lean_exact_probe() -> dict[str, Any]:
         "example : confDiscount 1 = 1 / 2 := by unfold confDiscount; norm_num\n"
         "example : xtermClip 3 = 2 := by unfold xtermClip; norm_num\n"
         "example : xtermClip (-3) = (-2) := by unfold xtermClip; norm_num\n"
+        "example : scoreW 1 2 3 4 5 6 = 32 := by unfold scoreW; norm_num\n"
+        "example : tier1Pass 100 0 3 2 1 := by unfold tier1Pass; norm_num\n"
+        "example : topKEnrich 1 2 = 1 / 2 := by unfold topKEnrich; norm_num\n"
+        "example : regretNorm 10 4 5 = 6 / 5 := by unfold regretNorm; norm_num\n"
     )
     fd, tmp_name = tempfile.mkstemp(prefix=".aurelius_lean_probe_",
                                     suffix=".lean", dir=str(QED_ROOT))
@@ -394,7 +525,7 @@ def lean_exact_probe() -> dict[str, Any]:
             tmp_path.unlink()
         except OSError:
             pass
-    return {"compiled": True, "examples": 8}
+    return {"compiled": True, "examples": 12}
 
 
 def apply_mutant(name: str) -> None:
@@ -410,6 +541,16 @@ def apply_mutant(name: str) -> None:
     elif name == "eaSol":
         from aurelius.scoring.oracle import reduction as R
         R.calibrate_ea_solution = lambda x: x + 0.1
+    elif name == "scoreW":
+        from aurelius import pipeline as P
+        _orig_compute = P.AureliusPipeline._compute_score
+
+        def _broken_compute(self, *args, **kwargs):
+            result = _orig_compute(self, *args, **kwargs)
+            result["total_score"] = float(result.get("total_score", 0.0)) * 0.5
+            return result
+
+        P.AureliusPipeline._compute_score = _broken_compute
     elif name == "tier1Pass":
         from aurelius.screening.tier1 import Filter
         Filter.screen = lambda self, ctx: {
@@ -444,6 +585,12 @@ def apply_mutant(name: str) -> None:
     elif name == "wTotal":
         from aurelius import pipeline as P
         P._OBJECTIVES[0].weight = 0.0
+    elif name == "topKEnrich":
+        from benchmarks import frozen_protocol as fp
+        fp.top_k_enrichment_fraction = lambda overlap, k: 1.5
+    elif name == "regretBound":
+        from benchmarks import frozen_protocol as fp
+        fp.normalized_regret = lambda best, chosen, span: -0.1
     else:
         raise SystemExit(f"unknown mutant: {name}")
 

@@ -1,0 +1,118 @@
+{
+  "contracts": {
+    "alPen": {
+      "boundary": 4,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 20,
+      "tol": 1e-09
+    },
+    "bornCorr": {
+      "boundary": 4,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 30,
+      "tol": 1e-12
+    },
+    "confDiscount": {
+      "boundary": 4,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 40,
+      "tol": 0.0002
+    },
+    "dampFactor": {
+      "boundary": 4,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 40,
+      "tol": 1e-12
+    },
+    "eaCal": {
+      "boundary": 4,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 40,
+      "tol": 1e-12
+    },
+    "eaSol": {
+      "boundary": 3,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 25,
+      "tol": 1e-12
+    },
+    "lean_exact_probe": {
+      "compiled": true,
+      "examples": 12,
+      "ok": true
+    },
+    "mixScore": {
+      "boundary": 2,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 40,
+      "tol": "bounds"
+    },
+    "novelScore": {
+      "boundary": 2,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 30,
+      "tol": "exact"
+    },
+    "oodClamp": {
+      "boundary": 8,
+      "molecules": 5,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 40,
+      "tol": 1e-12
+    },
+    "regretBound": {
+      "boundary": 4,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 60,
+      "tol": 1e-12
+    },
+    "scoreW": {
+      "ok": true,
+      "priority": "P0",
+      "randomized": 45,
+      "tol": 1e-09,
+      "weights": 7
+    },
+    "tier1Pass": {
+      "exact": true,
+      "molecules": 44,
+      "ok": true,
+      "priority": "P0",
+      "viable": 38
+    },
+    "topKEnrich": {
+      "boundary": 6,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 30,
+      "tol": 1e-12
+    },
+    "wTotal": {
+      "ok": true,
+      "priority": "P0",
+      "randomized": 20,
+      "sum": 1.0,
+      "weights": 7
+    },
+    "xtermClip": {
+      "boundary": 5,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 30,
+      "tol": 1e-12
+    }
+  },
+  "failures": [],
+  "mutant": null,
+  "ok": true
+}
