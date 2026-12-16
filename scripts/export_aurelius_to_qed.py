@@ -644,7 +644,7 @@ TEXT_TEMPLATE = """{a_num} * x / 1000 + ({b_num}) / 10000 = {a_num} * x / 1000 +
 {c_num} * (30 - 1) / 30 / 3 / 1000 = {c_num} * (30 - 1) / 30 / 3 / 1000
 gas + solv = gas + solv
 {a_num} * (x + y) / 1000 = {a_num} * x / 1000 + {a_num} * y / 1000
-d * c <= d
+d * 1 / 5 = d / 5
 """
 
 
