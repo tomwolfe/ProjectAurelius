@@ -22,6 +22,7 @@ from __future__ import annotations
 import contextlib
 import json
 import logging
+import math
 import os
 import re
 import subprocess
@@ -80,7 +81,7 @@ def _parse_orbital_row(line: str) -> tuple[float, float] | None:
     """Parse a single ORCA orbital row into (occ, E_eV) or None."""
     line = line.strip()
     if not line or set(line) <= {"-"}:
-        return None
+        return
     tokens = line.replace(":", " ").split()
     if len(tokens) < 4 or not tokens[0].strip().isdigit():
         return None
@@ -88,7 +89,7 @@ def _parse_orbital_row(line: str) -> tuple[float, float] | None:
         occ = float(tokens[1])
         e_ev = float(tokens[3])
     except ValueError:
-        return None
+        return
     return occ, e_ev
 
 
@@ -162,11 +163,12 @@ class DFTValidator:
         try:
             with open(self._cache_path) as f:
                 data = json.load(f)
-            if isinstance(data, dict):
-                return data
         except (FileNotFoundError, json.JSONDecodeError, OSError):
-            pass
-        return {}
+            return {}
+        if not isinstance(data, dict):
+            return {}
+        _assert_finite_values(data)
+        return data
 
     def _save_cache(self) -> None:
         try:
@@ -285,6 +287,19 @@ class DFTValidator:
         }
 
 
+def _assert_finite_values(value: Any) -> None:
+    """Recursively reject NaN and +/-infinity in parsed cache data."""
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError("cache contains a non-finite float value")
+    elif isinstance(value, dict):
+        for item in value.values():
+            _assert_finite_values(item)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            _assert_finite_values(item)
+
+
 _DFT_GEOM_CACHE: dict[str, dict[str, float]] = {}
 
 
@@ -379,7 +394,10 @@ def _read_geom_cache(cache_path: str) -> dict[str, Any]:
             loaded = json.load(f)
     except (FileNotFoundError, json.JSONDecodeError, OSError):
         return {}
-    return loaded if isinstance(loaded, dict) else {}
+    if not isinstance(loaded, dict):
+        return {}
+    _assert_finite_values(loaded)
+    return loaded
 
 
 def _write_geom_cache(cache_path: str, file_cache: dict[str, Any]) -> None:
