@@ -42,6 +42,7 @@ import os
 import re
 import subprocess
 import tempfile
+import threading
 from typing import Any
 
 import numpy as np
@@ -104,7 +105,29 @@ def _get_xtb_binary_path() -> str | None:
     return _XTB_BINARY_PATH
 
 
+_XYZ_CACHE: dict[str, str] = {}
+_XYZ_CACHE_LOCK = threading.Lock()
+
+
 def _generate_xyz(mol: Chem.Mol) -> str:
+    """Thread-safe canonical-SMILES cache wrapper around _generate_xyz_uncached."""
+    try:
+        canon = Chem.MolToSmiles(mol, canonical=True)
+    except Exception:
+        canon = ""
+    if not canon:
+        return _generate_xyz_uncached(mol)
+    with _XYZ_CACHE_LOCK:
+        cached = _XYZ_CACHE.get(canon)
+    if cached is not None:
+        return cached
+    xyz = _generate_xyz_uncached(mol)
+    with _XYZ_CACHE_LOCK:
+        _XYZ_CACHE[canon] = xyz
+    return xyz
+
+
+def _generate_xyz_uncached(mol: Chem.Mol) -> str:
     """Generate an XYZ string from a molecule with a 3D conformer.
 
     Canonical SMILES round-trip first: ETKDG consumes its random stream
@@ -1525,7 +1548,7 @@ def predict_tom_orbitals_batch(mols: list[Chem.Mol]) -> tuple[np.ndarray, np.nda
         return np.array([], dtype=np.float32), np.array([], dtype=np.float32)
 
     device = get_device()
-    if device == "mlx":
+    if device == "mlx" and n > 200:
         return _predict_tom_orbitals_batch_mlx(mols)
     return _predict_tom_orbitals_batch_numpy(mols)
 

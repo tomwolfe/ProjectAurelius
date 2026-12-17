@@ -223,6 +223,21 @@ class AureliusPipeline:
             logger.info("Oracle (PropertyOracle): loaded from cache (%s).", oracle_cache)
         logger.info("Oracle (PropertyOracle): ENABLED")
 
+        # Prewarm process-wide singletons so their one-time calibration fits
+        # are not charged to the first screening batch.
+        try:
+            from aurelius.scoring.oracle.lumo_proxy import get_lumo_proxy
+
+            get_lumo_proxy()
+        except Exception as exc:  # pragma: no cover - defensive
+            logger.warning("LUMO proxy prewarm failed: %s", exc)
+        try:
+            from aurelius.scoring.oracle.conformal import get_conformal_predictor
+
+            get_conformal_predictor()
+        except Exception as exc:  # pragma: no cover - defensive
+            logger.warning("Conformal predictor prewarm failed: %s", exc)
+
     def _generate_failed_run(self, smiles: str, reason: str) -> dict[str, Any]:
         t1_result = {
             "molecule_smiles": smiles,

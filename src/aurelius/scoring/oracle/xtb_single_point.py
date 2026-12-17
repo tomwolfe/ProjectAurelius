@@ -77,7 +77,7 @@ class XTBResult:
     dipole_D: float
     xtb_method: str
     convergence: str
-    cpu_seconds: float
+    cpu_seconds: float = 0.0
     source: str = "computed"  # "computed" | "xtb_unavailable" | "parse_failure" | "timeout"
 
     def to_dict(self) -> dict[str, Any]:
@@ -195,7 +195,6 @@ class XTBSinglePointOracle:
             result = XTBResult(
                 homo_eV=None, lumo_eV=None, dipole_D=0.0,
                 xtb_method="GFN2-xTB", convergence="failure",
-                cpu_seconds=round(time.perf_counter() - start, 4),
                 source="parse_failure",
             )
         result.cpu_seconds = round(time.perf_counter() - start, 4)
@@ -210,6 +209,20 @@ class XTBSinglePointOracle:
     def _run_sp(xtb_bin: str, xyz: str, mol: Chem.Mol) -> XTBResult:
         import subprocess
         import tempfile
+
+        from aurelius.scoring.oracle.reduction import get_cached_xtb_sp_orbitals
+
+        cached = get_cached_xtb_sp_orbitals(xyz)
+        if cached is not None:
+            return XTBResult(
+                homo_eV=cached["homo_eV"],
+                lumo_eV=cached["lumo_eV"],
+                dipole_D=cached.get("dipole_D", 0.0),
+                xtb_method="GFN2-xTB",
+                convergence="converged",
+                cpu_seconds=0.0,
+                source="computed",
+            )
 
         workdir = tempfile.mkdtemp(prefix="aurelius_xtbsp_")
         xyz_path = os.path.join(workdir, "input.xyz")

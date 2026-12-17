@@ -6,6 +6,7 @@ for Gap 2: Synthesizable outputs.
 """
 
 import json
+import threading
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,13 @@ def _data_path(filename: str) -> Path:
 
 COMMERCIAL_PRECURSORS_PATH = _data_path("commercial_precursors.json")
 SYNTHESIS_TEMPLATES_PATH = _data_path("synthesis_templates.json")
+
+_PRECURSOR_MATCH_CACHE: dict[str, float] = {}
+_PRECURSOR_MATCH_LOCK = threading.Lock()
+_PRECURSOR_COVERAGE_CACHE: dict[tuple[str, ...], float] = {}
+_PRECURSOR_COVERAGE_LOCK = threading.Lock()
+_BRICS_DECOMPOSE_CACHE: dict[str, set[str] | None] = {}
+_BRICS_DECOMPOSE_LOCK = threading.Lock()
 
 
 def _load_synthesis_templates() -> list[dict[str, str]]:
@@ -309,6 +317,29 @@ def _strip_brics_dummies(frag_smi: str) -> str | None:
     return Chem.MolToSmiles(rw)
 
 
+def _brics_decompose(mol: Chem.Mol) -> set[str] | None:
+    """Memoized BRICS decomposition keyed by canonical SMILES.
+
+    Returns a fresh copy of the cached set so callers cannot mutate the cache.
+    """
+    key: str | None = None
+    try:
+        key = Chem.MolToSmiles(mol, canonical=True)
+    except Exception:
+        key = None
+    if key:
+        with _BRICS_DECOMPOSE_LOCK:
+            if key in _BRICS_DECOMPOSE_CACHE:
+                cached = _BRICS_DECOMPOSE_CACHE[key]
+                return None if cached is None else set(cached)
+    decomposed = BRICS.BRICSDecompose(mol)
+    result = None if decomposed is None else set(decomposed)
+    if key:
+        with _BRICS_DECOMPOSE_LOCK:
+            _BRICS_DECOMPOSE_CACHE[key] = None if result is None else set(result)
+    return None if result is None else set(result)
+
+
 def _decompose_fragments(frag_smiles: list[str]) -> list[str]:
     """Decompose each BRICS fragment SMILES into sub-fragment SMILES.
 
@@ -321,7 +352,7 @@ def _decompose_fragments(frag_smiles: list[str]) -> list[str]:
             if frag_mol is None:
                 next_fragments.append(frag_smi)
                 continue
-            decomposed = BRICS.BRICSDecompose(frag_mol)
+            decomposed = _brics_decompose(frag_mol)
             if decomposed is not None:
                 for subfrag in sorted(decomposed):
                     subfrag_smi = Chem.MolToSmiles(subfrag) if subfrag else None
@@ -336,7 +367,7 @@ def _decompose_fragments(frag_smiles: list[str]) -> list[str]:
     return next_fragments
 
 
-def _precursor_match_score(mol: Chem.Mol) -> float:
+def _precursor_match_score_uncached(mol: Chem.Mol) -> float:
     """Compute the best precursor coverage score for a fragment.
 
     Returns a float in [0, 1] representing the maximum fraction of the
@@ -383,6 +414,25 @@ def _precursor_match_score(mol: Chem.Mol) -> float:
     return min(best_coverage, 1.0)
 
 
+def _precursor_match_score(mol: Chem.Mol) -> float:
+    """Memoized canonical-SMILES wrapper around _precursor_match_score_uncached."""
+    if mol is None or not _BB_MOLS:
+        return 0.0
+    try:
+        key = Chem.MolToSmiles(mol, canonical=True)
+    except Exception:
+        key = None
+    if key:
+        with _PRECURSOR_MATCH_LOCK:
+            if key in _PRECURSOR_MATCH_CACHE:
+                return _PRECURSOR_MATCH_CACHE[key]
+    value = _precursor_match_score_uncached(mol)
+    if key:
+        with _PRECURSOR_MATCH_LOCK:
+            _PRECURSOR_MATCH_CACHE[key] = value
+    return value
+
+
 def _is_known_precursor(mol: Chem.Mol) -> bool:
     """Check whether *mol* matches any commercial building-block precursor.
 
@@ -421,7 +471,7 @@ def _fragment_rarity_penalty(mol: Chem.Mol) -> float:
     return 1.0
 
 
-def _precursor_coverage(frag_smiles: list[str]) -> float:
+def _precursor_coverage_uncached(frag_smiles: list[str]) -> float:
     """Compute weighted precursor coverage for a list of BRICS fragments.
 
     For each fragment, computes precursor_match_score × rarity_penalty,
@@ -465,6 +515,18 @@ def _precursor_coverage(frag_smiles: list[str]) -> float:
     if total_weight == 0:
         return 0.0
     return weighted_coverage / total_weight
+
+
+def _precursor_coverage(frag_smiles: list[str]) -> float:
+    """Memoized coverage keyed by the sorted fragment tuple."""
+    key = tuple(sorted(frag_smiles))
+    with _PRECURSOR_COVERAGE_LOCK:
+        if key in _PRECURSOR_COVERAGE_CACHE:
+            return _PRECURSOR_COVERAGE_CACHE[key]
+    value = _precursor_coverage_uncached(list(key))
+    with _PRECURSOR_COVERAGE_LOCK:
+        _PRECURSOR_COVERAGE_CACHE[key] = value
+    return value
 
 
 @lru_cache(maxsize=2048)
@@ -511,7 +573,7 @@ def _cached_retrosynthetic_depth(smiles: str) -> int:
     # Sorted: BRICSDecompose returns a set whose iteration order varies
     # per process (PYTHONHASHSEED); canonical order keeps depth deterministic.
     try:
-        fragments = BRICS.BRICSDecompose(mol)
+        fragments = _brics_decompose(mol)
         if fragments is None:
             return 5
         fragments = sorted(fragments)
@@ -588,7 +650,7 @@ def continuous_synthesizability_score(mol: Chem.Mol) -> float:
     # Component 2: Fragment coverage after one BRICS decomposition (weight 0.35)
     # Sorted: BRICSDecompose returns a set; canonical order for determinism.
     try:
-        fragments = sorted(BRICS.BRICSDecompose(mol))
+        fragments = sorted(_brics_decompose(mol))
     except Exception:
         fragments = []
     frag_coverage = _precursor_coverage(fragments) if fragments else 0.0

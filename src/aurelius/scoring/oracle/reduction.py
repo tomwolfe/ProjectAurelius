@@ -64,6 +64,7 @@ from __future__ import annotations
 import contextlib
 import json
 import logging
+import math
 import os
 import re
 import subprocess
@@ -75,7 +76,12 @@ from typing import Any
 import numpy as np
 from rdkit import Chem
 
-from aurelius.scoring.oracle.quantum import _get_xtb_binary_path, _generate_xyz, has_xtb
+from aurelius.scoring.oracle.quantum import (
+    _generate_xyz,
+    _get_xtb_binary_path,
+    _parse_xtb_output,
+    has_xtb,
+)
 from aurelius.types import MoleculeContext
 
 logger = logging.getLogger(__name__)
@@ -453,10 +459,37 @@ class _StructuralEAModel:
 # xTB ΔSCF path
 # ---------------------------------------------------------------------------
 
+# Shared raw xTB single-point cache keyed by (xyz, charge, uhf, solvent).
+# Values are (total_energy_Ha, parsed_orbitals_or_None); orbitals are only
+# parsed for the neutral gas-phase SP (charge=0, uhf=0, solvent=None) so the
+# single-point oracle can reuse them without spawning xTB again.
+_XTB_SP_CACHE: dict[
+    tuple[str, int, int, str | None],
+    tuple[float, dict[str, float] | None],
+] = {}
+_XTB_SP_LOCK = threading.Lock()
+
+
+def get_cached_xtb_sp_orbitals(xyz: str) -> dict[str, float] | None:
+    """Return cached parsed neutral gas-phase xTB orbitals for *xyz*, if any."""
+    with _XTB_SP_LOCK:
+        entry = _XTB_SP_CACHE.get((xyz, 0, 0, None))
+    if entry is None:
+        return None
+    orbitals = entry[1]
+    return dict(orbitals) if orbitals is not None else None
+
+
 def _run_xtb_energy(
     xyz: str, charge: int, uhf: int, solvent: str | None = None, threads: int = 1
 ) -> float | None:
     """Single-point total energy in Hartree, or None on any failure."""
+    sp_key = (xyz, charge, uhf, solvent)
+    with _XTB_SP_LOCK:
+        cached = _XTB_SP_CACHE.get(sp_key)
+    if cached is not None:
+        return cached[0]
+
     xtb_bin = _get_xtb_binary_path()
     if xtb_bin is None:
         return None
@@ -478,7 +511,20 @@ def _run_xtb_energy(
             timeout=_XTB_TIMEOUT, env=env,
         )
         matches = _TOTAL_ENERGY_RE.findall(proc.stdout)
-        return float(matches[-1]) if matches else None
+        if not matches:
+            return None
+        energy = float(matches[-1])
+        orbitals: dict[str, float] | None = None
+        if charge == 0 and uhf == 0 and solvent is None:
+            try:
+                parsed = _parse_xtb_output(proc.stdout + proc.stderr)
+            except Exception:
+                parsed = None
+            if parsed is not None:
+                orbitals = dict(parsed)
+        with _XTB_SP_LOCK:
+            _XTB_SP_CACHE[sp_key] = (energy, orbitals)
+        return energy
     except (subprocess.TimeoutExpired, OSError, ValueError) as exc:
         logger.debug("xTB EA single point failed: %s", exc)
         return None
@@ -493,6 +539,7 @@ def _run_xtb_energy(
 # threaded batch path. Cleared only by process exit (bounded by run size).
 _DSCF_EA_MEMO: dict[tuple[str, str | None], float | None] = {}
 _DSCF_EA_LOCK = threading.Lock()
+_DSCF_EA_DISK_LOCK = threading.Lock()
 
 
 def _dscf_memo_key(mol: Chem.Mol, solvent: str | None) -> tuple[str, str | None] | None:
@@ -555,6 +602,75 @@ def compute_dscf_ea(mol: Chem.Mol, solvent: str | None = None, threads: int = 1)
     return _out
 
 
+def _batch_ea_cache_path() -> str:
+    return os.environ.get("AURELIUS_REDUCTION_CACHE") or DEFAULT_CACHE_PATH
+
+
+_BATCH_EA_KEY_PREFIX = "dscf_ea:"
+
+
+def _batch_ea_disk_key(key: tuple[str, str | None]) -> str:
+    canon, solvent = key
+    suffix = f"{canon}|{solvent}" if solvent is not None else canon
+    return f"{_BATCH_EA_KEY_PREFIX}{suffix}"
+
+
+def _load_batch_ea_cache() -> dict[str, float]:
+    """Load finite raw batch EA entries from the persisted JSON cache."""
+    path = _batch_ea_cache_path()
+    with _DSCF_EA_DISK_LOCK:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                loaded = json.load(fh)
+        except (OSError, ValueError):
+            return {}
+    if not isinstance(loaded, dict):
+        return {}
+    cache: dict[str, float] = {}
+    for k, v in loaded.items():
+        if not isinstance(k, str) or not k.startswith(_BATCH_EA_KEY_PREFIX):
+            continue
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            continue
+        val = float(v)
+        if math.isfinite(val):
+            cache[k] = val
+    return cache
+
+
+def _store_batch_ea_results(results: dict[str, float]) -> None:
+    """Merge finite raw EA results into the JSON cache atomically.
+
+    The cache file can be shared with ``ReductionOracle`` record dicts, so
+    preserve every existing entry and namespace our numeric entries to avoid
+    key collisions with those records.
+    """
+    if not results:
+        return
+    path = _batch_ea_cache_path()
+    with _DSCF_EA_DISK_LOCK:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                existing = json.load(fh)
+        except (OSError, ValueError):
+            existing = {}
+        merged = dict(existing) if isinstance(existing, dict) else {}
+        for k, v in results.items():
+            if math.isfinite(v):
+                merged[k] = v
+        directory = os.path.dirname(path) or "."
+        tmp_path = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+        try:
+            os.makedirs(directory, exist_ok=True)
+            with open(tmp_path, "w", encoding="utf-8") as fh:
+                json.dump(merged, fh, indent=2, sort_keys=True)
+            os.replace(tmp_path, path)
+        except OSError:
+            with contextlib.suppress(OSError):
+                if os.path.exists(tmp_path):
+                    os.unlink(tmp_path)
+
+
 def compute_dscf_ea_batch(
     mols: list[Chem.Mol],
     solvent: str | None = None,
@@ -570,16 +686,16 @@ def compute_dscf_ea_batch(
     running them across a process pool scales nearly linearly until the core
     count is saturated.
 
-    Falls back to serial evaluation when the pool cannot be created, and
-    preserves input order.
+    XYZ generation runs in parallel (capped at 8 workers), then neutral and
+    anion single points from every pending molecule are flattened into one
+    ThreadPoolExecutor (capped at 10 workers). Results are memoized, persisted
+    in an optional JSON cache, fall back to serial evaluation if a pool cannot
+    be created, and preserve input order.
     """
     if not mols:
         return []
 
     from concurrent.futures import ThreadPoolExecutor
-
-    if max_workers is None:
-        max_workers = min(len(mols), max(1, (os.cpu_count() or 4) - 1))
 
     def _one(mol: Chem.Mol) -> float | None:
         try:
@@ -587,13 +703,86 @@ def compute_dscf_ea_batch(
         except Exception:  # pragma: no cover - defensive
             return None
 
+    def _serial_fallback() -> list[float | None]:
+        return [_one(m) for m in mols]
+
+    disk_cache = _load_batch_ea_cache()
+    results: list[float | None] = [None] * len(mols)
+    keys: list[tuple[str, str | None] | None] = [None] * len(mols)
+    pending: list[int] = []
+
+    for i, mol in enumerate(mols):
+        key = _dscf_memo_key(mol, solvent)
+        keys[i] = key
+        hit, found = _dscf_memo_get(key)
+        if found:
+            results[i] = hit
+            continue
+        if key is not None:
+            cached = disk_cache.get(_batch_ea_disk_key(key))
+            if cached is not None and math.isfinite(cached):
+                results[i] = cached
+                _dscf_memo_put(key, cached)
+                continue
+        pending.append(i)
+
+    if not pending:
+        return results
+
     try:
         # Threads, not processes: every worker blocks in subprocess.run, so the
         # GIL is released and there is no pickling cost for RDKit molecules.
-        with ThreadPoolExecutor(max_workers=max_workers) as pool:
-            return list(pool.map(_one, mols))
+        with ThreadPoolExecutor(max_workers=min(8, len(pending))) as pool:
+            xyz_list = list(pool.map(lambda i: _generate_xyz(mols[i]), pending))
     except Exception:  # pragma: no cover - defensive
-        return [_one(m) for m in mols]
+        return _serial_fallback()
+
+    job_specs: list[tuple[int, str, int, int]] = []
+    for idx, xyz in zip(pending, xyz_list, strict=True):
+        job_specs.append((idx, xyz, 0, 0))
+        job_specs.append((idx, xyz, -1, 1))
+
+    def _run_job(spec: tuple[int, str, int, int]) -> tuple[int, int, float | None]:
+        idx, xyz, charge, uhf = spec
+        try:
+            return idx, charge, _run_xtb_energy(
+                xyz, charge, uhf, solvent=solvent, threads=1
+            )
+        except Exception:  # pragma: no cover - defensive
+            return idx, charge, None
+
+    if max_workers is None:
+        job_workers = min(10, len(job_specs))
+    else:
+        job_workers = min(10, max(1, int(max_workers)), len(job_specs))
+
+    try:
+        with ThreadPoolExecutor(max_workers=job_workers) as pool:
+            job_results = list(pool.map(_run_job, job_specs))
+    except Exception:  # pragma: no cover - defensive
+        return _serial_fallback()
+
+    energies: dict[int, dict[int, float | None]] = {}
+    for idx, charge, energy in job_results:
+        energies.setdefault(idx, {})[charge] = energy
+
+    new_disk: dict[str, float] = {}
+    for idx in pending:
+        e_neutral = energies.get(idx, {}).get(0)
+        e_anion = energies.get(idx, {}).get(-1)
+        out: float | None = (
+            None
+            if e_neutral is None or e_anion is None
+            else (e_neutral - e_anion) * HARTREE_EV
+        )
+        results[idx] = out
+        key = keys[idx]
+        _dscf_memo_put(key, out)
+        if key is not None and out is not None and math.isfinite(out):
+            new_disk[_batch_ea_disk_key(key)] = out
+
+    _store_batch_ea_results(new_disk)
+    return results
 
 
 def calibrate_ea(raw_ea: float) -> float:
