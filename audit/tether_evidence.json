@@ -1,0 +1,62 @@
+{
+  "all_sessions_pinned_and_successful": true,
+  "min_prefix": "20261216-160000",
+  "missing_required_missions": [],
+  "model_id_required": "opencode-go/deepseek-v4.1-flash",
+  "schema": "aurelius-tether-evidence/v1",
+  "sessions": [
+    {
+      "adapter": "opencode",
+      "mission_name": "aurelius-export-gate",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261216-163955-aurelius-export-gate-d207eb34",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": "approve",
+      "session_dir": "20261216-163955-aurelius-export-gate-d207eb34",
+      "session_id": "d207eb347b65",
+      "status": "success",
+      "verification_count": 5,
+      "verification_passed": true
+    },
+    {
+      "adapter": "opencode",
+      "mission_name": "aurelius-runtime-bridge",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261216-164134-aurelius-runtime-bridge-19064aec",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": "approve",
+      "session_dir": "20261216-164134-aurelius-runtime-bridge-19064aec",
+      "session_id": "19064aec70d7",
+      "status": "success",
+      "verification_count": 4,
+      "verification_passed": true
+    },
+    {
+      "adapter": "opencode",
+      "mission_name": "aurelius-cleanroom",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261216-164517-aurelius-cleanroom-4b494344",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": "approve",
+      "session_dir": "20261216-164517-aurelius-cleanroom-4b494344",
+      "session_id": "4b494344c342",
+      "status": "success",
+      "verification_count": 9,
+      "verification_passed": true
+    },
+    {
+      "adapter": "opencode",
+      "mission_name": "qed-multi-axiom-gate",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "path": "/Users/tom/Documents/apps/tether/.tether/sessions/20261216-172206-qed-multi-axiom-gate-0fd2bcea",
+      "required_model": "opencode-go/deepseek-v4.1-flash",
+      "review_verdict": "approve",
+      "session_dir": "20261216-172206-qed-multi-axiom-gate-0fd2bcea",
+      "session_id": "0fd2bceac7b2",
+      "status": "success",
+      "verification_count": 5,
+      "verification_passed": true
+    }
+  ],
+  "skipped_failed_sessions": []
+}
