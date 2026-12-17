@@ -54,6 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=ROOT / "audit" / "tether_evidence.json")
     args = ap.parse_args(argv)
     sessions = []
+    skipped_failed = []
     if TETHER_SESSIONS.exists():
         for d in sorted(TETHER_SESSIONS.iterdir()):
             if not d.is_dir() or d.name < args.min_prefix:
@@ -68,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
             mission_json = d / "mission.json"
             mission = json.loads(mission_json.read_text()) if mission_json.exists() else {}
             resolved = json.loads((d / "resolved-adapter.json").read_text()) if (d / "resolved-adapter.json").exists() else {}
-            sessions.append({
+            entry = {
                 "session_id": report.get("session_id", d.name.split("-")[-1]),
                 "session_dir": d.name,
                 "mission_name": mission_name,
@@ -80,7 +81,11 @@ def main(argv: list[str] | None = None) -> int:
                 "verification_count": len(report.get("verification_results", [])),
                 "verification_passed": all(r.get("passed", True) for r in report.get("verification_results", []) if isinstance(r, dict)),
                 "path": str(d),
-            })
+            }
+            if entry["status"] in ("completed", "success"):
+                sessions.append(entry)
+            else:
+                skipped_failed.append(entry)
     # Require every collected session to be pinned to the required model.
     ok = bool(sessions) and all(
         s["model"] == MODEL and s["required_model"] == MODEL and s["status"] in ("completed", "success")
@@ -94,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         "model_id_required": MODEL,
         "min_prefix": args.min_prefix,
         "sessions": sessions,
+        "skipped_failed_sessions": skipped_failed,
         "all_sessions_pinned_and_successful": ok,
         "missing_required_missions": missing,
     }

@@ -30,9 +30,18 @@ def _repo_shas() -> dict[str, Any]:
         p = WORKSPACE / name
         proc = subprocess.run(["git", "-C", str(p), "rev-parse", "HEAD"], capture_output=True, text=True)
         dirty = subprocess.run(["git", "-C", str(p), "status", "--porcelain"], capture_output=True, text=True)
+        # Audit evidence artifacts are the outputs of this packaging step;
+        # ignore them so the repo SHA records source-tree cleanliness.
+        lines = []
+        if dirty.returncode == 0:
+            for line in dirty.stdout.splitlines():
+                path = line[3:].strip() if len(line) > 3 else line
+                if path.startswith("audit/"):
+                    continue
+                lines.append(line)
         out[name] = {
             "head": proc.stdout.strip() if proc.returncode == 0 else None,
-            "dirty": bool(dirty.stdout.strip()) if dirty.returncode == 0 else None,
+            "dirty": bool(lines),
         }
     return out
 

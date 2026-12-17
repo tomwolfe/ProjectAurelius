@@ -54,6 +54,11 @@ def main() -> int:
             dest = base / name
             subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(src), str(dest)], check=True)
             subprocess.run(["git", "-C", str(dest), "checkout", "-q", head], check=True)
+            # QED's pinned Lean toolchain/Mathlib build cache is a large
+            # ignored environment artifact (same handling as Tether's clean
+            # room). Code and .lean sources are still cloned fresh at HEAD.
+            if name == "QED" and (src / ".lake").is_dir():
+                shutil.copytree(src / ".lake", dest / ".lake", symlinks=True)
         # 2. Fresh venv; install the three projects without network dependency resolution.
         venv = base / "venv"
         r = _run([sys.executable, "-m", "venv", "--system-site-packages", str(venv)], base)
@@ -70,6 +75,7 @@ def main() -> int:
             "system_site_packages": True,
             "python": subprocess.run([py, "--version"], capture_output=True, text=True).stdout.strip(),
             "install": "pip install --no-build-isolation --no-deps -q -e <project> (offline; deps from system site-packages)",
+            "qed_lake_env": "copied from parent QED/.lake into fresh clone (pinned Lean 4.33.0 Mathlib build cache; .lean sources from fresh git clone)",
             "base_dir": str(base),
         }
         pa = base / "ProjectAurelius"
