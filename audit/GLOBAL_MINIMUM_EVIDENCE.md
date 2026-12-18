@@ -1,6 +1,6 @@
 # ProjectAurelius Bounded Global-Minimum Evidence Package
 
-Generated: 2026-12-18T18:13:15.940986+00:00
+Generated: 2026-12-18T20:22:48.081938+00:00
 Required model: `opencode-go/deepseek-v4.1-flash`
 
 ## Scope statement
@@ -11,12 +11,12 @@ This package separates **formally proven invariants** from **statistically suppo
 
 | Repo | HEAD | Dirty |
 |---|---|---|
-| DRIFT | `f91eee80930cfe7314f4244ce95dc8386f6fdeb3` | True |
-| Emergentia | `6f7aee45e72a452c049a37c885539e74d8c32fbb` | True |
-| QED | `8d21a48702243d40f94fdd88303f734716a1986a` | True |
-| tether | `dd30d1c32b9f0df2de2782a43d652201da09623d` | True |
-| VeriTrial | `53890dbf8e9bda4a51f62f609b5fcaa656e02bb1` | True |
-| ProjectAurelius | `cfe4602b29f682b646586c6c58d328579dcd81c6` | True |
+| DRIFT | `5e93bb56bb7f2ac16e944fb3650122ba03bba6e9` | False |
+| Emergentia | `d89e8022798511ebaf64b082dd38e94d340417fd` | False |
+| QED | `96c7cccae7fa884f25ebd5cb5d7fac3093820c71` | False |
+| tether | `364a0ba93a6bd6928855ef7f1bfa6187f1c41ffa` | False |
+| VeriTrial | `3cf68e62715ebe849eac462a3d2b87fef9ce17a7` | False |
+| ProjectAurelius | `797163ddba6a59974ca9972ff4d31c631ba5bb7f` | False |
 
 ## Frozen protocol and split hashes
 
@@ -122,6 +122,12 @@ Sabotage / noise / poison controls (all recorded, including adverse results):
 | aurelius-runtime-bridge | `19064aec70d7` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | `/Users/tom/Documents/apps/tether/.tether/sessions/20261216-164134-aurelius-runtime-bridge-19064aec` |
 | aurelius-cleanroom | `4b494344c342` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | `/Users/tom/Documents/apps/tether/.tether/sessions/20261216-164517-aurelius-cleanroom-4b494344` |
 | qed-multi-axiom-gate | `0fd2bceac7b2` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | `/Users/tom/Documents/apps/tether/.tether/sessions/20261216-172206-qed-multi-axiom-gate-0fd2bcea` |
+| aurelius-global-minimum-final-gate | `ec4030834848` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | `/Users/tom/Documents/apps/tether/.tether/sessions/20261217-172834-aurelius-global-minimum-final-gate-ec403083` |
+| phase1-six-repo-ledger | `c5bfe4e5c5e9` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | `/Users/tom/Documents/apps/tether/.tether/sessions/20261218-115232-phase1-six-repo-ledger-c5bfe4e5` |
+| phase2-aurelius-empirical | `1118070952c0` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | `/Users/tom/Documents/apps/tether/.tether/sessions/20261218-121142-phase2-aurelius-empirical-11180709` |
+| phase3-qed-exact-semantics | `b9c686763d65` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | `/Users/tom/Documents/apps/tether/.tether/sessions/20261218-121404-phase3-qed-exact-semantics-b9c68676` |
+| antigaming-fault-injection | `495c520f15f1` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | `/Users/tom/Documents/apps/tether/.tether/sessions/20261218-123124-antigaming-fault-injection-495c520f` |
+| aurelius-global-minimum-final-gate | `8ef1930d1a9d` | success | opencode-go/deepseek-v4.1-flash | opencode-go/deepseek-v4.1-flash | approve | `/Users/tom/Documents/apps/tether/.tether/sessions/20261218-125444-aurelius-global-minimum-final-gate-8ef1930d` |
 
 ### Clean-room release gate
 
