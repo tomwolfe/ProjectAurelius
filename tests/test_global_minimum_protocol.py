@@ -71,7 +71,10 @@ def test_contracts_cover_runtime_bridge_and_lean_export():
     lean = (PROJECT_ROOT.parent / "QED" / "AureliusExport.lean").read_text()
     assert "sorry" not in lean.lower()
     for theorem in ("scoring_mono_right", "tier1_complete", "tier1_reject_mw",
-                    "topk_enrichment_bounds", "regret_bounds", "regret_mono_chosen"):
+                    "topk_enrichment_bounds", "regret_bounds", "regret_mono_chosen",
+                    "gaussian_peak", "sigmoid_complement", "scoring_grounding_mono",
+                    "novelScore_untouched", "mixScore_noncomplementary_zero",
+                    "wTotal_weights_sum_one", "eaSol_identity", "eaSolCal_identity"):
         assert theorem in lean
 
 
@@ -113,3 +116,10 @@ def test_evidence_artifacts_report_all_pre_registered_seeds_and_gates():
     assert "sabotage" in cl and "poison_guard" in cl
     assert "ood_detection_auroc_similarity_distance" in ev["ood_evidence"]
     assert "damping" in ev["ood_evidence"]
+    assert ev["ood_evidence"]["ood_detection_method"]["not_1_minus_max_tanimoto_alone"] is True
+    assert "ood_detection_auroc_ci95" in ev["ood_evidence"]
+    assert "ood_detection_permutation_p" in ev["ood_evidence"]
+    if (PROJECT_ROOT / "audit" / "oracle_gap_options.json").exists():
+        go = json.loads((PROJECT_ROOT / "audit" / "oracle_gap_options.json").read_text())
+        assert go["decision"]["claim_narrowed"] is True
+        assert set(go["tasks"]) == {"homo_xtb_lpm", "lumo_xtb_tom"}

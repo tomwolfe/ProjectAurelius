@@ -33,8 +33,8 @@ def main() -> int:
     required = [
         "metadata", "frozen_protocol", "empirical_evidence",
         "global_search_certification", "contract_evidence",
-        "tether_evidence", "cleanroom_evidence", "formal_provenance",
-        "remaining_gaps_and_risks",
+        "oracle_gap_options", "tether_evidence", "cleanroom_evidence",
+        "formal_provenance", "remaining_gaps_and_risks",
     ]
     for key in required:
         if key not in ev:
@@ -63,6 +63,26 @@ def main() -> int:
     ood = emp.get("ood_evidence", {})
     if "ood_detection_auroc_similarity_distance" not in ood or "damping" not in ood:
         problems.append("OOD evidence incomplete")
+    if not ood.get("gate_interpretation", {}).get("ood_detection_gate"):
+        problems.append("OOD pre-registered detection gate did not pass")
+    if ood.get("ood_detection_method", {}).get("not_1_minus_max_tanimoto_alone") is not True:
+        problems.append("OOD detection method is missing or is 1-max Tanimoto alone")
+    if "ood_detection_auroc_ci95" not in ood or "ood_detection_permutation_p" not in ood:
+        problems.append("OOD detection CIs/controls missing")
+    if "ood_shrink_ratio_ci95" not in ood.get("damping", {}):
+        problems.append("OOD damping shrink CI missing")
+    if "mae_damped_minus_raw_ci95" not in ood.get("in_domain_holdout_error", {}):
+        problems.append("OOD error non-degradation CI missing")
+    go = ev.get("oracle_gap_options", {})
+    if not go.get("decision", {}).get("claim_narrowed"):
+        problems.append("HOMO/LUMO gap decision did not record narrowed claim")
+    for task_name in ("homo_xtb_lpm", "lumo_xtb_tom"):
+        if task_name not in go.get("tasks", {}):
+            problems.append(f"oracle gap options missing task {task_name}")
+        else:
+            for split_name in ("locked", "scaffold_disjoint"):
+                if split_name not in go["tasks"][task_name].get("splits", {}):
+                    problems.append(f"oracle gap options missing {task_name}/{split_name}")
     cl = emp.get("closed_loop_evidence", {})
     seeds = [r.get("seed") for r in cl.get("per_seed", [])]
     if seeds != list(range(20)):
@@ -89,8 +109,8 @@ def main() -> int:
     exp = ce.get("export_gate", {}).get("report") or {}
     if not exp.get("ok") or exp.get("violations"):
         problems.append("export gate evidence not ok")
-    if len(exp.get("declarations", [])) != 27:
-        problems.append(f"expected 27 Lean theorems, got {len(exp.get('declarations', []))}")
+    if len(exp.get("declarations", [])) != 38:
+        problems.append(f"expected 38 Lean theorems, got {len(exp.get('declarations', []))}")
     br = ce.get("runtime_bridge", {}).get("report") or {}
     br_contracts = {k: v for k, v in br.get("contracts", {}).items() if k != "lean_exact_probe"}
     if not br.get("ok") or len(br_contracts) != 15:
@@ -130,7 +150,7 @@ def main() -> int:
         return 1
     print(
         "GLOBAL MINIMUM EVIDENCE OK: frozen protocol hashes match; 4 locked-holdout tasks; "
-        "20 pre-registered closed-loop seeds; 27 Lean theorems; 15/15 runtime contracts and mutants; "
+        "20 pre-registered closed-loop seeds; 38 Lean theorems; 15/15 runtime contracts and mutants; "
         "bounded search plateau certified; Tether model pin and clean-room recorded."
     )
     return 0

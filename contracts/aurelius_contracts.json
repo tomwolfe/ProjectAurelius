@@ -68,7 +68,9 @@
       "runtime_file": "src/aurelius/scoring/oracle/reduction.py",
       "lean_definition": "eaSol",
       "lean_theorems": [
-        "reduction_stability_mono"
+        "reduction_stability_mono",
+        "eaSol_identity",
+        "eaSolCal_identity"
       ],
       "allowed_axioms": [
         "propext",
@@ -79,7 +81,7 @@
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[eaSol]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
       "export_mission": "missions/aurelius-export-gate.yaml",
-      "notes": "Solution EA calibration is pinned to identity (1.0, 0.0); un-gating requires >10 trusted CV onsets."
+      "notes": "Solution EA calibration is pinned to identity (1.0, 0.0); exact additive eaSol identity and identity calibration theorems are bridged in exact rationals."
     },
     {
       "id": "scoreW",
@@ -89,6 +91,11 @@
       "runtime_file": "src/aurelius/pipeline.py",
       "lean_definition": "scoreW",
       "lean_theorems": [
+        "gaussian_peak",
+        "gaussian_symm",
+        "sigmoid_complement",
+        "sigmoid_target_half",
+        "scoring_grounding_mono",
         "scoring_mono",
         "scoring_mono_right"
       ],
@@ -101,7 +108,7 @@
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[scoreW]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
       "export_mission": "missions/aurelius-export-gate.yaml",
-      "notes": "Lean defines a three-component non-negative weighted score and proves coordinate monotonicity in two coordinates; runtime bridge checks pipeline._compute_score weighted linear aggregation against the Lean formula and mutation kills a corrupted aggregation."
+      "notes": "Lean defines exact per-objective Gaussian/sigmoid transforms (gaussian, sigmoidUp, sigmoidDown), seven-weight scoreW (raw weights 33/17/27/14/1/20/15 over 1.27, scaled 100x), and coordinate monotonicity; runtime bridge checks exact rational special points, randomized transforms at 1e-12, and pipeline aggregation."
     },
     {
       "id": "tier1Pass",
@@ -138,7 +145,9 @@
       "runtime_file": "src/aurelius/agent/selection.py",
       "lean_definition": "novelScore",
       "lean_theorems": [
-        "novelty_gate_sound"
+        "novelty_gate_sound",
+        "novelty_known_demotes",
+        "novelScore_untouched"
       ],
       "allowed_axioms": [
         "propext",
@@ -149,7 +158,7 @@
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[novelScore]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
       "export_mission": "missions/aurelius-export-gate.yaml",
-      "notes": "KNOWN_SCAFFOLD_PENALTY=0.2 pinned exactly; Lean theorem establishes known<=novel for non-negative base."
+      "notes": "KNOWN_SCAFFOLD_PENALTY=0.2 pinned exactly; Lean formalizes the full selection path (grounding weight 0.5 lambda, synergy boost cap 3, known-scaffold penalty 0.2, scaffold crowding cap 0.05 with factor 15) and runtime bridge checks exact rational helpers plus _best_in_tournament composition."
     },
     {
       "id": "mixScore",
@@ -159,7 +168,8 @@
       "runtime_file": "src/aurelius/scoring/oracle/gc.py",
       "lean_definition": "mixScore",
       "lean_theorems": [
-        "synergy_bounds"
+        "synergy_bounds",
+        "mixScore_noncomplementary_zero"
       ],
       "allowed_axioms": [
         "propext",
@@ -170,7 +180,7 @@
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[mixScore]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
       "export_mission": "missions/aurelius-export-gate.yaml",
-      "notes": "Synergy bonus in [0,6]; mixture total capped at 100."
+      "notes": "Lean formalizes the exact mixture exp/Margules formula (linear dielectric mix, Grunberg-Nissan log-linear viscosity with 0.001/0.01 floors, Margules interaction capped at 3, final clamp [0,6], non-complementary guard); runtime bridge checks formula at 1e-9 and exact zero guards."
     },
     {
       "id": "dampFactor",
@@ -286,6 +296,7 @@
       "runtime_file": "src/aurelius/pipeline.py",
       "lean_definition": "wTotal",
       "lean_theorems": [
+        "wTotal_weights_sum_one",
         "weightvec_mono"
       ],
       "allowed_axioms": [
@@ -297,7 +308,7 @@
       "mutation_test": "scripts/check_aurelius_runtime_equivalence.py::--mutation-suite[wTotal]",
       "tether_mission": "missions/aurelius-runtime-bridge.yaml",
       "export_mission": "missions/aurelius-export-gate.yaml",
-      "notes": "Seven non-negative weights normalised to sum 1.0; donor weight exactly 0."
+      "notes": "Seven-weight raw vector (0.33,0.17,0.27,0.14,0.01,0.20,0.15) sums to 1.27 and normalised weights sum exactly to 1; wTotal divides weighted sum by 1.27; runtime bridge checks exact rational weights, sum-to-one, and monotonicity."
     },
     {
       "id": "topKEnrich",

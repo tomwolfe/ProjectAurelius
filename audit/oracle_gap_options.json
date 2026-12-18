@@ -1,0 +1,2016 @@
+{
+  "decision": {
+    "claim_narrowed": true,
+    "narrowed_claim_statement": "HOMO/LUMO oracle absolute-accuracy superiority over ECFP4+RF is NOT claimed. The frozen-protocol residual baseline-edge gaps remain reported with severity.",
+    "option_chosen": "narrowed_claim",
+    "rationale": "RF-primary with physics-augmented features beats the shipped physics oracle and ECFP4+RF baseline on both locked and scaffold-disjoint splits across all seeds, but adopting it as a runtime scoring claim would require a new QED contract, runtime bridge and mutation kill before gating. We therefore narrow the claim: the shipped physics oracle is not claimed to beat ECFP4+RF on HOMO/LUMO absolute MAE; RF-primary is recorded as a superior diagnostic baseline in this evidence.",
+    "runtime_scoring_changed": false,
+    "winner_evaluation": "rf_primary_physics_augmented"
+  },
+  "generated_at": "2026-12-18T18:00:07.279365+00:00",
+  "methods": [
+    "current_oracle",
+    "rf_primary_ecfp4",
+    "rf_primary_physics_augmented",
+    "physics_prior_plus_residual",
+    "narrowed_claim"
+  ],
+  "model_id_required": "opencode-go/deepseek-v4.1-flash",
+  "protocol_sha256": "4b9bafdff7da6eb96109866e29badf95ca5b8f895ffe95964cf55b01fa1a9217",
+  "schema": "aurelius-oracle-gap-options/v1",
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    99
+  ],
+  "selection": {
+    "criterion": "lowest mean train-only 5-fold CV MAE across homo_xtb_lpm + lumo_xtb_tom; locked/scaffold holdout labels never inspected for selection",
+    "selected_winner": "rf_primary_physics_augmented",
+    "train_cv_mean_mae": {
+      "current_oracle": 0.5081805432347493,
+      "physics_prior_plus_residual": 0.15404430883193415,
+      "rf_primary_ecfp4": 0.15985927222972957,
+      "rf_primary_physics_augmented": 0.12119606486486498
+    }
+  },
+  "tasks": {
+    "homo_xtb_lpm": {
+      "splits": {
+        "locked": {
+          "by_seed": {
+            "physics_prior_plus_residual": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12688128391786402,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                  "observed_method_mae": 0.12688128391786402,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 42,
+                "spearman": 0.887881591119334
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12688128391786402,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                  "observed_method_mae": 0.12688128391786402,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 7,
+                "spearman": 0.887881591119334
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12688128391786402,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                  "observed_method_mae": 0.12688128391786402,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 123,
+                "spearman": 0.887881591119334
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12688128391786402,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                  "observed_method_mae": 0.12688128391786402,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 2024,
+                "spearman": 0.887881591119334
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12688128391786402,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                  "observed_method_mae": 0.12688128391786402,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 99,
+                "spearman": 0.887881591119334
+              }
+            ],
+            "rf_primary_ecfp4": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.16947937826086967,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.0,
+                  "observed_method_mae": 0.16947937826086967,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 42,
+                "spearman": 0.7547949429540548
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.1653120749999999,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.004167303260869781,
+                  "observed_method_mae": 0.1653120749999999,
+                  "p_improvement_significant": 0.004987531172069825
+                },
+                "seed": 7,
+                "spearman": 0.7575084798026519
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.16446510543478346,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.0050142728260862135,
+                  "observed_method_mae": 0.16446510543478346,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 123,
+                "spearman": 0.7602220166512488
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.1646703978260873,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.004808980434782367,
+                  "observed_method_mae": 0.1646703978260873,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 2024,
+                "spearman": 0.7589885908109774
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.1682772945652168,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.0012020836956528613,
+                  "observed_method_mae": 0.1682772945652168,
+                  "p_improvement_significant": 0.014962593516209476
+                },
+                "seed": 99,
+                "spearman": 0.751218008017268
+              }
+            ],
+            "rf_primary_physics_augmented": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.1183009673913048,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.05117841086956487,
+                  "observed_method_mae": 0.1183009673913048,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 42,
+                "spearman": 0.9019426456984272
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11945156521739184,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.05002781304347784,
+                  "observed_method_mae": 0.11945156521739184,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 7,
+                "spearman": 0.9042861547949428
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11811556521739232,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.051363813043477355,
+                  "observed_method_mae": 0.11811556521739232,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 123,
+                "spearman": 0.9060129509713228
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11953050000000054,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.049948878260869134,
+                  "observed_method_mae": 0.11953050000000054,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 2024,
+                "spearman": 0.9031760715386986
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12254383695652306,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.046935541304346615,
+                  "observed_method_mae": 0.12254383695652306,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 99,
+                "spearman": 0.897995683009559
+              }
+            ]
+          },
+          "current_oracle": {
+            "mae": 0.2110190912743937,
+            "spearman": 0.7440641381436942
+          },
+          "holdout_sha256": "c679f585717aff4234a789dd2e2216a267d97275b476d4bb925bd4d6289d5a37",
+          "n_holdout": 46,
+          "n_train": 185,
+          "physics_prior_plus_residual": {
+            "all_seeds_beat_baseline": true,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12688128391786402,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                  "observed_method_mae": 0.12688128391786402,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 42,
+                "spearman": 0.887881591119334
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12688128391786402,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                  "observed_method_mae": 0.12688128391786402,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 7,
+                "spearman": 0.887881591119334
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12688128391786402,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                  "observed_method_mae": 0.12688128391786402,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 123,
+                "spearman": 0.887881591119334
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12688128391786402,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                  "observed_method_mae": 0.12688128391786402,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 2024,
+                "spearman": 0.887881591119334
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12688128391786402,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                  "observed_method_mae": 0.12688128391786402,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 99,
+                "spearman": 0.887881591119334
+              }
+            ],
+            "mae_max": 0.12688128391786402,
+            "mae_mean": 0.12688128391786402,
+            "mae_min": 0.12688128391786402,
+            "mae_std": 0.0,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          },
+          "rf_primary_ecfp4": {
+            "all_seeds_beat_baseline": false,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.16947937826086967,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.0,
+                  "observed_method_mae": 0.16947937826086967,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 42,
+                "spearman": 0.7547949429540548
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.1653120749999999,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.004167303260869781,
+                  "observed_method_mae": 0.1653120749999999,
+                  "p_improvement_significant": 0.004987531172069825
+                },
+                "seed": 7,
+                "spearman": 0.7575084798026519
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.16446510543478346,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.0050142728260862135,
+                  "observed_method_mae": 0.16446510543478346,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 123,
+                "spearman": 0.7602220166512488
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.1646703978260873,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.004808980434782367,
+                  "observed_method_mae": 0.1646703978260873,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 2024,
+                "spearman": 0.7589885908109774
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.1682772945652168,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.0012020836956528613,
+                  "observed_method_mae": 0.1682772945652168,
+                  "p_improvement_significant": 0.014962593516209476
+                },
+                "seed": 99,
+                "spearman": 0.751218008017268
+              }
+            ],
+            "mae_max": 0.16947937826086967,
+            "mae_mean": 0.1664408502173914,
+            "mae_min": 0.16446510543478346,
+            "mae_std": 0.002045354889545476,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          },
+          "rf_primary_ecfp4_seed42": {
+            "mae": 0.16947937826086967,
+            "spearman": 0.7547949429540548
+          },
+          "rf_primary_physics_augmented": {
+            "all_seeds_beat_baseline": true,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.1183009673913048,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.05117841086956487,
+                  "observed_method_mae": 0.1183009673913048,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 42,
+                "spearman": 0.9019426456984272
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11945156521739184,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.05002781304347784,
+                  "observed_method_mae": 0.11945156521739184,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 7,
+                "spearman": 0.9042861547949428
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11811556521739232,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.051363813043477355,
+                  "observed_method_mae": 0.11811556521739232,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 123,
+                "spearman": 0.9060129509713228
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11953050000000054,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.049948878260869134,
+                  "observed_method_mae": 0.11953050000000054,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 2024,
+                "spearman": 0.9031760715386986
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.12254383695652306,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.16947937826086967,
+                  "observed_improvement_baseline_minus_method": 0.046935541304346615,
+                  "observed_method_mae": 0.12254383695652306,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 99,
+                "spearman": 0.897995683009559
+              }
+            ],
+            "mae_max": 0.12254383695652306,
+            "mae_mean": 0.11958848695652251,
+            "mae_min": 0.11811556521739232,
+            "mae_std": 0.0015864052920169674,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          },
+          "train_cv": {
+            "current_oracle": 0.17170941477121365,
+            "physics_prior_plus_residual": 0.10089308737078785,
+            "rf_primary_ecfp4": 0.15289720945945912,
+            "rf_primary_physics_augmented": 0.10513193513513541
+          }
+        },
+        "scaffold_disjoint": {
+          "by_seed": {
+            "physics_prior_plus_residual": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11002876312866376,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                  "observed_method_mae": 0.11002876312866376,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 42,
+                "spearman": 0.9145517904992702
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11002876312866376,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                  "observed_method_mae": 0.11002876312866376,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 7,
+                "spearman": 0.9145517904992702
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11002876312866376,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                  "observed_method_mae": 0.11002876312866376,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 123,
+                "spearman": 0.9145517904992702
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11002876312866376,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                  "observed_method_mae": 0.11002876312866376,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 2024,
+                "spearman": 0.9145517904992702
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11002876312866376,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                  "observed_method_mae": 0.11002876312866376,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 99,
+                "spearman": 0.9145517904992702
+              }
+            ],
+            "rf_primary_ecfp4": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.1621583804347833,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.0,
+                  "observed_method_mae": 0.1621583804347833,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 42,
+                "spearman": 0.869900398205692
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.16082042391304416,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.0013379565217391531,
+                  "observed_method_mae": 0.16082042391304416,
+                  "p_improvement_significant": 0.1396508728179551
+                },
+                "seed": 7,
+                "spearman": 0.8761910639708094
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.15904247826087045,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.00311590217391286,
+                  "observed_method_mae": 0.15904247826087045,
+                  "p_improvement_significant": 0.012468827930174564
+                },
+                "seed": 123,
+                "spearman": 0.8817416514106188
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.16166156521739172,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.0004968152173915885,
+                  "observed_method_mae": 0.16166156521739172,
+                  "p_improvement_significant": 0.22194513715710723
+                },
+                "seed": 2024,
+                "spearman": 0.8775478742338737
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.1585328695652164,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.003625510869566917,
+                  "observed_method_mae": 0.1585328695652164,
+                  "p_improvement_significant": 0.014962593516209476
+                },
+                "seed": 99,
+                "spearman": 0.8810632462790866
+              }
+            ],
+            "rf_primary_physics_augmented": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09526169565217417,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.06689668478260914,
+                  "observed_method_mae": 0.09526169565217417,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 42,
+                "spearman": 0.943661537961382
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09491632608695663,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.06724205434782668,
+                  "observed_method_mae": 0.09491632608695663,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 7,
+                "spearman": 0.9387276824593291
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09515505434782624,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.06700332608695707,
+                  "observed_method_mae": 0.09515505434782624,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 123,
+                "spearman": 0.9413796297916824
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09477052173913109,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.06738785869565223,
+                  "observed_method_mae": 0.09477052173913109,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 2024,
+                "spearman": 0.9389127020406561
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.0968309347826094,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.06532744565217391,
+                  "observed_method_mae": 0.0968309347826094,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 99,
+                "spearman": 0.934903944445238
+              }
+            ]
+          },
+          "current_oracle": {
+            "mae": 0.17602597798708738,
+            "spearman": 0.8268163315653139
+          },
+          "holdout_sha256": "ae9d3dde63e27ad287a5a5bd4db8238b2ddab5c6c47a0acd2449944760c2d7a8",
+          "n_holdout": 46,
+          "n_train": 185,
+          "physics_prior_plus_residual": {
+            "all_seeds_beat_baseline": true,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11002876312866376,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                  "observed_method_mae": 0.11002876312866376,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 42,
+                "spearman": 0.9145517904992702
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11002876312866376,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                  "observed_method_mae": 0.11002876312866376,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 7,
+                "spearman": 0.9145517904992702
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11002876312866376,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                  "observed_method_mae": 0.11002876312866376,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 123,
+                "spearman": 0.9145517904992702
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11002876312866376,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                  "observed_method_mae": 0.11002876312866376,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 2024,
+                "spearman": 0.9145517904992702
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.11002876312866376,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                  "observed_method_mae": 0.11002876312866376,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 99,
+                "spearman": 0.9145517904992702
+              }
+            ],
+            "mae_max": 0.11002876312866376,
+            "mae_mean": 0.11002876312866376,
+            "mae_min": 0.11002876312866376,
+            "mae_std": 0.0,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          },
+          "rf_primary_ecfp4": {
+            "all_seeds_beat_baseline": false,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.1621583804347833,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.0,
+                  "observed_method_mae": 0.1621583804347833,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 42,
+                "spearman": 0.869900398205692
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.16082042391304416,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.0013379565217391531,
+                  "observed_method_mae": 0.16082042391304416,
+                  "p_improvement_significant": 0.1396508728179551
+                },
+                "seed": 7,
+                "spearman": 0.8761910639708094
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.15904247826087045,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.00311590217391286,
+                  "observed_method_mae": 0.15904247826087045,
+                  "p_improvement_significant": 0.012468827930174564
+                },
+                "seed": 123,
+                "spearman": 0.8817416514106188
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.16166156521739172,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.0004968152173915885,
+                  "observed_method_mae": 0.16166156521739172,
+                  "p_improvement_significant": 0.22194513715710723
+                },
+                "seed": 2024,
+                "spearman": 0.8775478742338737
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.1585328695652164,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.003625510869566917,
+                  "observed_method_mae": 0.1585328695652164,
+                  "p_improvement_significant": 0.014962593516209476
+                },
+                "seed": 99,
+                "spearman": 0.8810632462790866
+              }
+            ],
+            "mae_max": 0.1621583804347833,
+            "mae_mean": 0.16044314347826122,
+            "mae_min": 0.1585328695652164,
+            "mae_std": 0.0014268804681502154,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          },
+          "rf_primary_ecfp4_seed42": {
+            "mae": 0.1621583804347833,
+            "spearman": 0.869900398205692
+          },
+          "rf_primary_physics_augmented": {
+            "all_seeds_beat_baseline": true,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09526169565217417,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.06689668478260914,
+                  "observed_method_mae": 0.09526169565217417,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 42,
+                "spearman": 0.943661537961382
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09491632608695663,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.06724205434782668,
+                  "observed_method_mae": 0.09491632608695663,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 7,
+                "spearman": 0.9387276824593291
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09515505434782624,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.06700332608695707,
+                  "observed_method_mae": 0.09515505434782624,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 123,
+                "spearman": 0.9413796297916824
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09477052173913109,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.06738785869565223,
+                  "observed_method_mae": 0.09477052173913109,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 2024,
+                "spearman": 0.9389127020406561
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.0968309347826094,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.1621583804347833,
+                  "observed_improvement_baseline_minus_method": 0.06532744565217391,
+                  "observed_method_mae": 0.0968309347826094,
+                  "p_improvement_significant": 0.0024937655860349127
+                },
+                "seed": 99,
+                "spearman": 0.934903944445238
+              }
+            ],
+            "mae_max": 0.0968309347826094,
+            "mae_mean": 0.0953869065217395,
+            "mae_min": 0.09477052173913109,
+            "mae_std": 0.0007424320785672203,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          }
+        }
+      }
+    },
+    "lumo_xtb_tom": {
+      "splits": {
+        "locked": {
+          "by_seed": {
+            "physics_prior_plus_residual": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.15018239376305073,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                  "observed_method_mae": 0.15018239376305073,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 42,
+                "spearman": 0.8637064446500153
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.15018239376305073,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                  "observed_method_mae": 0.15018239376305073,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 7,
+                "spearman": 0.8637064446500153
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.15018239376305073,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                  "observed_method_mae": 0.15018239376305073,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 123,
+                "spearman": 0.8637064446500153
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.15018239376305073,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                  "observed_method_mae": 0.15018239376305073,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 2024,
+                "spearman": 0.8637064446500153
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.15018239376305073,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                  "observed_method_mae": 0.15018239376305073,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 99,
+                "spearman": 0.8637064446500153
+              }
+            ],
+            "rf_primary_ecfp4": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.10192345978260878,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.0,
+                  "observed_method_mae": 0.10192345978260878,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 42,
+                "spearman": 0.8693802035152635
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10033052989130445,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.0015929298913043288,
+                  "observed_method_mae": 0.10033052989130445,
+                  "p_improvement_significant": 0.20448877805486285
+                },
+                "seed": 7,
+                "spearman": 0.8808510638297873
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09964930108695663,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.0022741586956521453,
+                  "observed_method_mae": 0.09964930108695663,
+                  "p_improvement_significant": 0.004987531172069825
+                },
+                "seed": 123,
+                "spearman": 0.8733271662041321
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10165763586956528,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.0002658239130435003,
+                  "observed_method_mae": 0.10165763586956528,
+                  "p_improvement_significant": 0.6633416458852868
+                },
+                "seed": 2024,
+                "spearman": 0.8857847671908726
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.10347516440217398,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.0015517046195652057,
+                  "observed_method_mae": 0.10347516440217398,
+                  "p_improvement_significant": 0.9775561097256857
+                },
+                "seed": 99,
+                "spearman": 0.8841813135985198
+              }
+            ],
+            "rf_primary_physics_augmented": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.08981650000000005,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.012106959782608728,
+                  "observed_method_mae": 0.08981650000000005,
+                  "p_improvement_significant": 0.24688279301745636
+                },
+                "seed": 42,
+                "spearman": 0.945359235275979
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09045230434782611,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.011471155434782665,
+                  "observed_method_mae": 0.09045230434782611,
+                  "p_improvement_significant": 0.24438902743142144
+                },
+                "seed": 7,
+                "spearman": 0.9406722170829479
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09285080434782615,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.009072655434782625,
+                  "observed_method_mae": 0.09285080434782615,
+                  "p_improvement_significant": 0.286783042394015
+                },
+                "seed": 123,
+                "spearman": 0.9320382362010483
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09055871739130442,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.011364742391304361,
+                  "observed_method_mae": 0.09055871739130442,
+                  "p_improvement_significant": 0.2718204488778055
+                },
+                "seed": 2024,
+                "spearman": 0.9386987357385137
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09324091304347831,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.008682546739130464,
+                  "observed_method_mae": 0.09324091304347831,
+                  "p_improvement_significant": 0.32917705735660846
+                },
+                "seed": 99,
+                "spearman": 0.9398088189947579
+              }
+            ]
+          },
+          "current_oracle": {
+            "mae": 0.7317864686369946,
+            "spearman": 0.434082351803225
+          },
+          "holdout_sha256": "2a9156466c5db538067141604995ff39edeed6f925cfbf700df9472654667f6b",
+          "n_holdout": 46,
+          "n_train": 185,
+          "physics_prior_plus_residual": {
+            "all_seeds_beat_baseline": false,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.15018239376305073,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                  "observed_method_mae": 0.15018239376305073,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 42,
+                "spearman": 0.8637064446500153
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.15018239376305073,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                  "observed_method_mae": 0.15018239376305073,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 7,
+                "spearman": 0.8637064446500153
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.15018239376305073,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                  "observed_method_mae": 0.15018239376305073,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 123,
+                "spearman": 0.8637064446500153
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.15018239376305073,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                  "observed_method_mae": 0.15018239376305073,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 2024,
+                "spearman": 0.8637064446500153
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.15018239376305073,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                  "observed_method_mae": 0.15018239376305073,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 99,
+                "spearman": 0.8637064446500153
+              }
+            ],
+            "mae_max": 0.15018239376305073,
+            "mae_mean": 0.15018239376305073,
+            "mae_min": 0.15018239376305073,
+            "mae_std": 0.0,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          },
+          "rf_primary_ecfp4": {
+            "all_seeds_beat_baseline": false,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.10192345978260878,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.0,
+                  "observed_method_mae": 0.10192345978260878,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 42,
+                "spearman": 0.8693802035152635
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10033052989130445,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.0015929298913043288,
+                  "observed_method_mae": 0.10033052989130445,
+                  "p_improvement_significant": 0.20448877805486285
+                },
+                "seed": 7,
+                "spearman": 0.8808510638297873
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09964930108695663,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.0022741586956521453,
+                  "observed_method_mae": 0.09964930108695663,
+                  "p_improvement_significant": 0.004987531172069825
+                },
+                "seed": 123,
+                "spearman": 0.8733271662041321
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10165763586956528,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.0002658239130435003,
+                  "observed_method_mae": 0.10165763586956528,
+                  "p_improvement_significant": 0.6633416458852868
+                },
+                "seed": 2024,
+                "spearman": 0.8857847671908726
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.10347516440217398,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": -0.0015517046195652057,
+                  "observed_method_mae": 0.10347516440217398,
+                  "p_improvement_significant": 0.9775561097256857
+                },
+                "seed": 99,
+                "spearman": 0.8841813135985198
+              }
+            ],
+            "mae_max": 0.10347516440217398,
+            "mae_mean": 0.10140721820652183,
+            "mae_min": 0.09964930108695663,
+            "mae_std": 0.0013308002228992252,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          },
+          "rf_primary_ecfp4_seed42": {
+            "mae": 0.10192345978260878,
+            "spearman": 0.8693802035152635
+          },
+          "rf_primary_physics_augmented": {
+            "all_seeds_beat_baseline": true,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.08981650000000005,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.012106959782608728,
+                  "observed_method_mae": 0.08981650000000005,
+                  "p_improvement_significant": 0.24688279301745636
+                },
+                "seed": 42,
+                "spearman": 0.945359235275979
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09045230434782611,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.011471155434782665,
+                  "observed_method_mae": 0.09045230434782611,
+                  "p_improvement_significant": 0.24438902743142144
+                },
+                "seed": 7,
+                "spearman": 0.9406722170829479
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09285080434782615,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.009072655434782625,
+                  "observed_method_mae": 0.09285080434782615,
+                  "p_improvement_significant": 0.286783042394015
+                },
+                "seed": 123,
+                "spearman": 0.9320382362010483
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09055871739130442,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.011364742391304361,
+                  "observed_method_mae": 0.09055871739130442,
+                  "p_improvement_significant": 0.2718204488778055
+                },
+                "seed": 2024,
+                "spearman": 0.9386987357385137
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09324091304347831,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.10192345978260878,
+                  "observed_improvement_baseline_minus_method": 0.008682546739130464,
+                  "observed_method_mae": 0.09324091304347831,
+                  "p_improvement_significant": 0.32917705735660846
+                },
+                "seed": 99,
+                "spearman": 0.9398088189947579
+              }
+            ],
+            "mae_max": 0.09324091304347831,
+            "mae_mean": 0.09138384782608701,
+            "mae_min": 0.08981650000000005,
+            "mae_std": 0.0013860624338428666,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          },
+          "train_cv": {
+            "current_oracle": 0.8446516716982848,
+            "physics_prior_plus_residual": 0.20719553029308047,
+            "rf_primary_ecfp4": 0.16682133500000004,
+            "rf_primary_physics_augmented": 0.13726019459459454
+          }
+        },
+        "scaffold_disjoint": {
+          "by_seed": {
+            "physics_prior_plus_residual": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.187264390659103,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                  "observed_method_mae": 0.187264390659103,
+                  "p_improvement_significant": 0.9975062344139651
+                },
+                "seed": 42,
+                "spearman": 0.8632130743139068
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.187264390659103,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                  "observed_method_mae": 0.187264390659103,
+                  "p_improvement_significant": 0.9975062344139651
+                },
+                "seed": 7,
+                "spearman": 0.8632130743139068
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.187264390659103,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                  "observed_method_mae": 0.187264390659103,
+                  "p_improvement_significant": 0.9975062344139651
+                },
+                "seed": 123,
+                "spearman": 0.8632130743139068
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.187264390659103,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                  "observed_method_mae": 0.187264390659103,
+                  "p_improvement_significant": 0.9975062344139651
+                },
+                "seed": 2024,
+                "spearman": 0.8632130743139068
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.187264390659103,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                  "observed_method_mae": 0.187264390659103,
+                  "p_improvement_significant": 0.9975062344139651
+                },
+                "seed": 99,
+                "spearman": 0.8632130743139068
+              }
+            ],
+            "rf_primary_ecfp4": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.13990710815217386,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.0,
+                  "observed_method_mae": 0.13990710815217386,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 42,
+                "spearman": 0.8283071230342275
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.14661350000000004,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.006706391847826176,
+                  "observed_method_mae": 0.14661350000000004,
+                  "p_improvement_significant": 0.9625935162094763
+                },
+                "seed": 7,
+                "spearman": 0.8116558741905643
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.14508157880434783,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.005174470652173968,
+                  "observed_method_mae": 0.14508157880434783,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 123,
+                "spearman": 0.8217699660807893
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.1436360076086956,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.003728899456521745,
+                  "observed_method_mae": 0.1436360076086956,
+                  "p_improvement_significant": 0.3940149625935162
+                },
+                "seed": 2024,
+                "spearman": 0.8184397163120567
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.1415950994565216,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.0016879913043477413,
+                  "observed_method_mae": 0.1415950994565216,
+                  "p_improvement_significant": 0.9226932668329177
+                },
+                "seed": 99,
+                "spearman": 0.8253469010175764
+              }
+            ],
+            "rf_primary_physics_augmented": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10074571739130421,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.03916139076086965,
+                  "observed_method_mae": 0.10074571739130421,
+                  "p_improvement_significant": 0.12967581047381546
+                },
+                "seed": 42,
+                "spearman": 0.8925686093123651
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09993844565217387,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.03996866249999999,
+                  "observed_method_mae": 0.09993844565217387,
+                  "p_improvement_significant": 0.09975062344139651
+                },
+                "seed": 7,
+                "spearman": 0.8966389145852605
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10905980434782596,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.0308473038043479,
+                  "observed_method_mae": 0.10905980434782596,
+                  "p_improvement_significant": 0.26184538653366585
+                },
+                "seed": 123,
+                "spearman": 0.8872648781991982
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10422460869565202,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.03568249945652184,
+                  "observed_method_mae": 0.10422460869565202,
+                  "p_improvement_significant": 0.1970074812967581
+                },
+                "seed": 2024,
+                "spearman": 0.8912118408880665
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10545742391304334,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.034449684239130515,
+                  "observed_method_mae": 0.10545742391304334,
+                  "p_improvement_significant": 0.17955112219451372
+                },
+                "seed": 99,
+                "spearman": 0.8860314523589269
+              }
+            ]
+          },
+          "current_oracle": {
+            "mae": 0.7167739041844131,
+            "spearman": 0.27216045971163044
+          },
+          "holdout_sha256": "f19a963facd98a28eef4e9b89fb22b4d3880205701a725ad7cf85284a58f3bdc",
+          "n_holdout": 46,
+          "n_train": 185,
+          "physics_prior_plus_residual": {
+            "all_seeds_beat_baseline": false,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.187264390659103,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                  "observed_method_mae": 0.187264390659103,
+                  "p_improvement_significant": 0.9975062344139651
+                },
+                "seed": 42,
+                "spearman": 0.8632130743139068
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.187264390659103,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                  "observed_method_mae": 0.187264390659103,
+                  "p_improvement_significant": 0.9975062344139651
+                },
+                "seed": 7,
+                "spearman": 0.8632130743139068
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.187264390659103,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                  "observed_method_mae": 0.187264390659103,
+                  "p_improvement_significant": 0.9975062344139651
+                },
+                "seed": 123,
+                "spearman": 0.8632130743139068
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.187264390659103,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                  "observed_method_mae": 0.187264390659103,
+                  "p_improvement_significant": 0.9975062344139651
+                },
+                "seed": 2024,
+                "spearman": 0.8632130743139068
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.187264390659103,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                  "observed_method_mae": 0.187264390659103,
+                  "p_improvement_significant": 0.9975062344139651
+                },
+                "seed": 99,
+                "spearman": 0.8632130743139068
+              }
+            ],
+            "mae_max": 0.187264390659103,
+            "mae_mean": 0.187264390659103,
+            "mae_min": 0.187264390659103,
+            "mae_std": 0.0,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          },
+          "rf_primary_ecfp4": {
+            "all_seeds_beat_baseline": false,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.13990710815217386,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.0,
+                  "observed_method_mae": 0.13990710815217386,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 42,
+                "spearman": 0.8283071230342275
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.14661350000000004,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.006706391847826176,
+                  "observed_method_mae": 0.14661350000000004,
+                  "p_improvement_significant": 0.9625935162094763
+                },
+                "seed": 7,
+                "spearman": 0.8116558741905643
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.14508157880434783,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.005174470652173968,
+                  "observed_method_mae": 0.14508157880434783,
+                  "p_improvement_significant": 1.0
+                },
+                "seed": 123,
+                "spearman": 0.8217699660807893
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.1436360076086956,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.003728899456521745,
+                  "observed_method_mae": 0.1436360076086956,
+                  "p_improvement_significant": 0.3940149625935162
+                },
+                "seed": 2024,
+                "spearman": 0.8184397163120567
+              },
+              {
+                "adverse_or_nonimproving": true,
+                "beats_baseline_mae": false,
+                "mae": 0.1415950994565216,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": -0.0016879913043477413,
+                  "observed_method_mae": 0.1415950994565216,
+                  "p_improvement_significant": 0.9226932668329177
+                },
+                "seed": 99,
+                "spearman": 0.8253469010175764
+              }
+            ],
+            "mae_max": 0.14661350000000004,
+            "mae_mean": 0.1433666588043478,
+            "mae_min": 0.13990710815217386,
+            "mae_std": 0.002394259399998908,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          },
+          "rf_primary_ecfp4_seed42": {
+            "mae": 0.13990710815217386,
+            "spearman": 0.8283071230342275
+          },
+          "rf_primary_physics_augmented": {
+            "all_seeds_beat_baseline": true,
+            "all_seeds_json": [
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10074571739130421,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.03916139076086965,
+                  "observed_method_mae": 0.10074571739130421,
+                  "p_improvement_significant": 0.12967581047381546
+                },
+                "seed": 42,
+                "spearman": 0.8925686093123651
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.09993844565217387,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.03996866249999999,
+                  "observed_method_mae": 0.09993844565217387,
+                  "p_improvement_significant": 0.09975062344139651
+                },
+                "seed": 7,
+                "spearman": 0.8966389145852605
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10905980434782596,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.0308473038043479,
+                  "observed_method_mae": 0.10905980434782596,
+                  "p_improvement_significant": 0.26184538653366585
+                },
+                "seed": 123,
+                "spearman": 0.8872648781991982
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10422460869565202,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.03568249945652184,
+                  "observed_method_mae": 0.10422460869565202,
+                  "p_improvement_significant": 0.1970074812967581
+                },
+                "seed": 2024,
+                "spearman": 0.8912118408880665
+              },
+              {
+                "adverse_or_nonimproving": false,
+                "beats_baseline_mae": true,
+                "mae": 0.10545742391304334,
+                "permutation_vs_baseline": {
+                  "n_permutations": 400,
+                  "observed_baseline_mae": 0.13990710815217386,
+                  "observed_improvement_baseline_minus_method": 0.034449684239130515,
+                  "observed_method_mae": 0.10545742391304334,
+                  "p_improvement_significant": 0.17955112219451372
+                },
+                "seed": 99,
+                "spearman": 0.8860314523589269
+              }
+            ],
+            "mae_max": 0.10905980434782596,
+            "mae_mean": 0.10388519999999987,
+            "mae_min": 0.09993844565217387,
+            "mae_std": 0.0033104935397718755,
+            "seeds": [
+              42,
+              7,
+              123,
+              2024,
+              99
+            ]
+          }
+        }
+      }
+    }
+  }
+}

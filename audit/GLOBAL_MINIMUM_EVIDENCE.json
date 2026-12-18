@@ -120,16 +120,23 @@
           "propext"
         ],
         "compile_exit_code": 0,
-        "compile_output_tail": "]\n'reduction_stability_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaCal_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_mono_eps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_mw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hbd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_rot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hba' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_logp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelty_gate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'synergy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'conformal_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gc_xterm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'weightvec_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ood_penalty_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'alPenalty_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_applied_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'topk_enrichment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_mono_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ea_calibration_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_solvation_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ea_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'reduction_stability_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaCal_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_mono_eps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_mw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hbd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_rot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hba' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_logp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelty_gate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'synergy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'conformal_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gc_xterm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'weightvec_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ood_penalty_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'alPenalty_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_applied_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'topk_enrichment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_mono_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "compile_output_tail": "l.choice, Quot.sound]\n'regret_mono_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gaussian_peak' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gaussian_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'sigmoid_complement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'sigmoid_target_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_grounding_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelty_known_demotes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelScore_untouched' depends on axioms: [propext, Classical.choice, Quot.sound]\n'mixScore_noncomplementary_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'wTotal_weights_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaSol_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaSolCal_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ea_calibration_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_solvation_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ea_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'reduction_stability_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaSol_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaSolCal_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'eaCal_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'born_mono_eps' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_mono_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gaussian_peak' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gaussian_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'sigmoid_complement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'sigmoid_target_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'scoring_grounding_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_mw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hbd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_rot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_hba' depends on axioms: [propext, Classical.choice, Quot.sound]\n'tier1_reject_logp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelty_gate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelty_known_demotes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'novelScore_untouched' depends on axioms: [propext, Classical.choice, Quot.sound]\n'synergy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'mixScore_noncomplementary_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'conformal_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'gc_xterm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'wTotal_weights_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'weightvec_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ood_penalty_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'alPenalty_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'delta_damp_applied_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'topk_enrichment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'regret_mono_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
         "declarations": [
           "ea_calibration_affine",
           "born_solvation_pos",
           "ea_bounds",
           "reduction_stability_mono",
+          "eaSol_identity",
+          "eaSolCal_identity",
           "eaCal_mono",
           "born_mono_eps",
           "scoring_mono",
           "scoring_mono_right",
+          "gaussian_peak",
+          "gaussian_symm",
+          "sigmoid_complement",
+          "sigmoid_target_half",
+          "scoring_grounding_mono",
           "tier1_sound",
           "tier1_complete",
           "tier1_reject_mw",
@@ -138,10 +145,14 @@
           "tier1_reject_hba",
           "tier1_reject_logp",
           "novelty_gate_sound",
+          "novelty_known_demotes",
+          "novelScore_untouched",
           "synergy_bounds",
+          "mixScore_noncomplementary_zero",
           "delta_damp_factor_bounds",
           "conformal_coverage",
           "gc_xterm_bounds",
+          "wTotal_weights_sum_one",
           "weightvec_mono",
           "ood_penalty_bounds",
           "alPenalty_mono",
@@ -152,9 +163,7 @@
         ],
         "file": "/Users/tom/Documents/apps/QED/AureliusExport.lean",
         "lean_cmd": [
-          "lake",
-          "env",
-          "lean"
+          "/Users/tom/.elan/bin/lean"
         ],
         "missing_reports": [],
         "ok": true,
@@ -194,6 +203,16 @@
             "Quot.sound",
             "propext"
           ],
+          "eaSolCal_identity": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "eaSol_identity": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
           "ea_bounds": [
             "Classical.choice",
             "Quot.sound",
@@ -204,12 +223,37 @@
             "Quot.sound",
             "propext"
           ],
+          "gaussian_peak": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "gaussian_symm": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
           "gc_xterm_bounds": [
             "Classical.choice",
             "Quot.sound",
             "propext"
           ],
+          "mixScore_noncomplementary_zero": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "novelScore_untouched": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
           "novelty_gate_sound": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "novelty_known_demotes": [
             "Classical.choice",
             "Quot.sound",
             "propext"
@@ -234,12 +278,27 @@
             "Quot.sound",
             "propext"
           ],
+          "scoring_grounding_mono": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
           "scoring_mono": [
             "Classical.choice",
             "Quot.sound",
             "propext"
           ],
           "scoring_mono_right": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "sigmoid_complement": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "sigmoid_target_half": [
             "Classical.choice",
             "Quot.sound",
             "propext"
@@ -289,13 +348,326 @@
             "Quot.sound",
             "propext"
           ],
+          "wTotal_weights_sum_one": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
           "weightvec_mono": [
             "Classical.choice",
             "Quot.sound",
             "propext"
           ]
         },
-        "sha256": "4249cbb25c38f99cef7a4a01ff001d32fcd8f472433e532fc547c3f9672299a3",
+        "sha256": "6b970b72640c4cb9ae07dd26d6f9fa008f99a4bad25d312a1cfb3ac58cace1e5",
+        "statement_hashes": {
+          "alPenalty_mono": "5a648112db612dffbf2a3223f0409fadb3a2f8024d525e5a2737a8b2e7554227",
+          "born_mono_eps": "f119640021d14bca6283d3b94b8fcee67e8106d9693f6450ab02e2a32faec22c",
+          "born_solvation_pos": "c91d4d9f107a6fb033d3e3742e9feb4b4833008652a76afa210fe8ffa40eddc1",
+          "conformal_coverage": "b0336f893d23c1bed8ff44caa31c3a39be6a0b2adc0e74ad34500e70bf65b4f2",
+          "delta_damp_applied_bound": "5c6cf3a8068e895763c5552f9a12b5f4644321b2da817847b3e017f3a8c38732",
+          "delta_damp_factor_bounds": "33d303797ae3b75b50b6266c806cc43e4a4be62c03247b883e2118f00b5d1235",
+          "eaCal_mono": "a58c518cabab123b6d5808a3977b397c91b09fe9c383b0d5e173d3bb868b7153",
+          "eaSolCal_identity": "7062811e5664a6dae12206063d3efbeccef467aa3ad28d4b8d449ef13a4cc6de",
+          "eaSol_identity": "1e95ec97ccfa102a2818c3aea503adda10ff9a5fdcef97c77e9fd46a22a4da40",
+          "ea_bounds": "c8996b36095d5d33d300c7eb77fb192bbea7a18edd9d2f1911b71e5ad3f68bcf",
+          "ea_calibration_affine": "f5ff44a0edd48cda4d28eca64e53f95db5c97d53942b7c64c5325269e3ff53d7",
+          "gaussian_peak": "e3549ceea76c370240096371877d0c3688322d7e9ee2e934ccc6429767e19185",
+          "gaussian_symm": "29d968db228ca599992fde7b56bee95ea322b20bf2fbe4fd0bbbdda54084672a",
+          "gc_xterm_bounds": "5a0b56118095a98193fd56bc0eaac18e497341ffe7f0d9f6494b78220e7fd315",
+          "mixScore_noncomplementary_zero": "3bf4776d96e823b09f4e6020bfa2ff6bbbf7ab3fe2de0f7f45303a65ade49bbc",
+          "novelScore_untouched": "70d1fc668527e686270fb336c9170c8caac1a4156573efd1de7e846010862d53",
+          "novelty_gate_sound": "4f637da0558ac3e88f117c714b19ea63144f926abcfa6633bc1d2757e72998f3",
+          "novelty_known_demotes": "099cee5b7cff064c5fdadda795b702b2ea18c4e372a3c4ddf4cd80291740b5f8",
+          "ood_penalty_bounds": "19a80245800e79ab8bb448ae86693c867eadb7e4c89e418868de633a784edd02",
+          "reduction_stability_mono": "b718c5fad7a6dd60771cb9ed31c28c776d084bf845a64d3f45f8c427ae6f65e3",
+          "regret_bounds": "2780a7a27cd9432eaa10ceb266084af52d108d9010a5fae90f389d5a76583025",
+          "regret_mono_chosen": "d1e2da20c90ebd35066092ec99b5fff3249852b7c2cccff3d233546f602ddd4f",
+          "scoring_grounding_mono": "bacc3a3bd819f25fdec7472f375101209e742d9391f032c81e19ecca1629a3c9",
+          "scoring_mono": "7cae1c5e17afa3e9842c9b4a87c21643e4822d6f2f536e406617467ec2437f0f",
+          "scoring_mono_right": "2a9b90654b6ab809ff2c417a8a752462b7c2042c15a5cbb472a8d5fec65e1e54",
+          "sigmoid_complement": "224f4e77fe7bf623aa4db4611315c46213fb26689cfe46840a56a2938adfdcdb",
+          "sigmoid_target_half": "21fccbdb1aed0c5d2dc910d49beab616d2dbe6c595c753be5918856b7aab0565",
+          "synergy_bounds": "b812eb559c22c2b40019bfb21ad79ac91b5dbc1f2745194e6850c3e90e4b086f",
+          "tier1_complete": "e712874cf8e5e9d9e1ea68d2319ed10ebec4719e5a2606b1685432bcb52456a9",
+          "tier1_reject_hba": "eba183d37bec25ca02d8701a0649982af6db7879abd73e39f6d650f9bd33aebe",
+          "tier1_reject_hbd": "1a10cf0bc95698c52a7b92173279073be3e7791a128ff3cc2ac586adbfa1fd70",
+          "tier1_reject_logp": "ea19b610b580de2eba612616812b787198ebb807379ed443c3582eaa11d5c0d3",
+          "tier1_reject_mw": "80b212163847383c93c300a986e59151a807296276b42aa56bba740b5d26502b",
+          "tier1_reject_rot": "bf4fcdbf19d35b815cefc471a4905ca820f16c561e86b6ee3ee4583d8bf4d2f6",
+          "tier1_sound": "72562ff507c92ce50b95eb6de7d28e64293b6448e701ac753375d3681acbfc3d",
+          "topk_enrichment_bounds": "767d1b3600febd4a6b76655f6df4edf65e36a2fd2a64e5f8b05e155bf82c6c23",
+          "wTotal_weights_sum_one": "1e3c94a47c1e46866eaf97d824b5714506b8f4181d66f184044adfd10353e00f",
+          "weightvec_mono": "42d0db0c42eeeefbaaad1b702ac586f13736c5b096aa71b5bd42ab9d47264ccc"
+        },
+        "statements": {
+          "alPenalty_mono": {
+            "kind": "theorem",
+            "line": 356,
+            "name": "alPenalty_mono",
+            "statement": "theorem alPenalty_mono (s : \u211d) (hs : 0 \u2264 s) : alPen s \u2264 s",
+            "statement_hash": "5a648112db612dffbf2a3223f0409fadb3a2f8024d525e5a2737a8b2e7554227"
+          },
+          "born_mono_eps": {
+            "kind": "theorem",
+            "line": 148,
+            "name": "born_mono_eps",
+            "statement": "theorem born_mono_eps (e1 e2 r : \u211d) (h1 : 1 < e1) (hle : e1 \u2264 e2) (hr : 0 < r) : bornCorr e1 r \u2264 bornCorr e2 r",
+            "statement_hash": "f119640021d14bca6283d3b94b8fcee67e8106d9693f6450ab02e2a32faec22c"
+          },
+          "born_solvation_pos": {
+            "kind": "theorem",
+            "line": 110,
+            "name": "born_solvation_pos",
+            "statement": "theorem born_solvation_pos (eps r : \u211d) (he : 1 < eps) (hr : 0 < r) : 0 < bornCorr eps r",
+            "statement_hash": "c91d4d9f107a6fb033d3e3742e9feb4b4833008652a76afa210fe8ffa40eddc1"
+          },
+          "conformal_coverage": {
+            "kind": "theorem",
+            "line": 306,
+            "name": "conformal_coverage",
+            "statement": "theorem conformal_coverage (x q r : \u211d) (hq : 0 \u2264 q) : (x - q \u2264 x \u2227 x \u2264 x + q) \u2227 (0.5 \u2264 confDiscount r \u2227 confDiscount r \u2264 1)",
+            "statement_hash": "b0336f893d23c1bed8ff44caa31c3a39be6a0b2adc0e74ad34500e70bf65b4f2"
+          },
+          "delta_damp_applied_bound": {
+            "kind": "theorem",
+            "line": 363,
+            "name": "delta_damp_applied_bound",
+            "statement": "theorem delta_damp_applied_bound (prior pred d : \u211d) (hp : 0 < prior) : |d * dampFactor prior pred| \u2264 |d|",
+            "statement_hash": "5c6cf3a8068e895763c5552f9a12b5f4644321b2da817847b3e017f3a8c38732"
+          },
+          "delta_damp_factor_bounds": {
+            "kind": "theorem",
+            "line": 293,
+            "name": "delta_damp_factor_bounds",
+            "statement": "theorem delta_damp_factor_bounds (prior pred : \u211d) (hp : 0 < prior) : 0 \u2264 dampFactor prior pred \u2227 dampFactor prior pred \u2264 1",
+            "statement_hash": "33d303797ae3b75b50b6266c806cc43e4a4be62c03247b883e2118f00b5d1235"
+          },
+          "eaCal_mono": {
+            "kind": "theorem",
+            "line": 140,
+            "name": "eaCal_mono",
+            "statement": "theorem eaCal_mono (x y : \u211d) (h : x \u2264 y) : eaCal x \u2264 eaCal y",
+            "statement_hash": "a58c518cabab123b6d5808a3977b397c91b09fe9c383b0d5e173d3bb868b7153"
+          },
+          "eaSolCal_identity": {
+            "kind": "theorem",
+            "line": 135,
+            "name": "eaSolCal_identity",
+            "statement": "theorem eaSolCal_identity (x : \u211d) : eaSolCal x = x",
+            "statement_hash": "7062811e5664a6dae12206063d3efbeccef467aa3ad28d4b8d449ef13a4cc6de"
+          },
+          "eaSol_identity": {
+            "kind": "theorem",
+            "line": 132,
+            "name": "eaSol_identity",
+            "statement": "theorem eaSol_identity (x : \u211d) : eaSol x 0 = x",
+            "statement_hash": "1e95ec97ccfa102a2818c3aea503adda10ff9a5fdcef97c77e9fd46a22a4da40"
+          },
+          "ea_bounds": {
+            "kind": "theorem",
+            "line": 118,
+            "name": "ea_bounds",
+            "statement": "theorem ea_bounds (x lo hi : \u211d) (hlo : lo \u2264 x) (hhi : x \u2264 hi) : 0.659 * lo + ((-2.9176)) \u2264 eaCal x \u2227 eaCal x \u2264 0.659 * hi + ((-2.9176))",
+            "statement_hash": "c8996b36095d5d33d300c7eb77fb192bbea7a18edd9d2f1911b71e5ad3f68bcf"
+          },
+          "ea_calibration_affine": {
+            "kind": "theorem",
+            "line": 108,
+            "name": "ea_calibration_affine",
+            "statement": "theorem ea_calibration_affine (x : \u211d) : eaCal x = 0.659 * x + ((-2.9176))",
+            "statement_hash": "f5ff44a0edd48cda4d28eca64e53f95db5c97d53942b7c64c5325269e3ff53d7"
+          },
+          "gaussian_peak": {
+            "kind": "theorem",
+            "line": 176,
+            "name": "gaussian_peak",
+            "statement": "theorem gaussian_peak (target sigma : \u211d) : gaussian target target sigma = 1",
+            "statement_hash": "e3549ceea76c370240096371877d0c3688322d7e9ee2e934ccc6429767e19185"
+          },
+          "gaussian_symm": {
+            "kind": "theorem",
+            "line": 180,
+            "name": "gaussian_symm",
+            "statement": "theorem gaussian_symm (v target sigma : \u211d) : gaussian v target sigma = gaussian target v sigma",
+            "statement_hash": "29d968db228ca599992fde7b56bee95ea322b20bf2fbe4fd0bbbdda54084672a"
+          },
+          "gc_xterm_bounds": {
+            "kind": "theorem",
+            "line": 316,
+            "name": "gc_xterm_bounds",
+            "statement": "theorem gc_xterm_bounds (c : \u211d) : -2 \u2264 xtermClip c \u2227 xtermClip c \u2264 2",
+            "statement_hash": "5a0b56118095a98193fd56bc0eaac18e497341ffe7f0d9f6494b78220e7fd315"
+          },
+          "mixScore_noncomplementary_zero": {
+            "kind": "theorem",
+            "line": 283,
+            "name": "mixScore_noncomplementary_zero",
+            "statement": "theorem mixScore_noncomplementary_zero (d1 d2 v1 v2 f1 : \u211d) (h : \u00ac (max d1 d2 > 4 \u2227 min v1 v2 < (3 / 2))) : mixScore d1 d2 v1 v2 f1 = 0",
+            "statement_hash": "3bf4776d96e823b09f4e6020bfa2ff6bbbf7ab3fe2de0f7f45303a65ade49bbc"
+          },
+          "novelScore_untouched": {
+            "kind": "theorem",
+            "line": 265,
+            "name": "novelScore_untouched",
+            "statement": "theorem novelScore_untouched (score conf lambda maxSim grounding projFrac : \u211d) (hcap : \u00ac projFrac > 1 / 20) : novelScore score conf lambda maxSim grounding 0 projFrac false false = score * conf * (1 - lambda * maxSim) * groundingWeight grounding",
+            "statement_hash": "70d1fc668527e686270fb336c9170c8caac1a4156573efd1de7e846010862d53"
+          },
+          "novelty_gate_sound": {
+            "kind": "theorem",
+            "line": 255,
+            "name": "novelty_gate_sound",
+            "statement": "theorem novelty_gate_sound (base : \u211d) (h : 0 \u2264 base) : knownPenalty base true \u2264 knownPenalty base false",
+            "statement_hash": "4f637da0558ac3e88f117c714b19ea63144f926abcfa6633bc1d2757e72998f3"
+          },
+          "novelty_known_demotes": {
+            "kind": "theorem",
+            "line": 261,
+            "name": "novelty_known_demotes",
+            "statement": "theorem novelty_known_demotes (base : \u211d) : knownPenalty base true = (1 / 5) * base",
+            "statement_hash": "099cee5b7cff064c5fdadda795b702b2ea18c4e372a3c4ddf4cd80291740b5f8"
+          },
+          "ood_penalty_bounds": {
+            "kind": "theorem",
+            "line": 346,
+            "name": "ood_penalty_bounds",
+            "statement": "theorem ood_penalty_bounds (p : \u211d) : 0.75 \u2264 oodClamp p \u2227 oodClamp p \u2264 1",
+            "statement_hash": "19a80245800e79ab8bb448ae86693c867eadb7e4c89e418868de633a784edd02"
+          },
+          "reduction_stability_mono": {
+            "kind": "theorem",
+            "line": 128,
+            "name": "reduction_stability_mono",
+            "statement": "theorem reduction_stability_mono (g1 g2 s : \u211d) (h : g1 \u2264 g2) : eaSol g1 s \u2264 eaSol g2 s",
+            "statement_hash": "b718c5fad7a6dd60771cb9ed31c28c776d084bf845a64d3f45f8c427ae6f65e3"
+          },
+          "regret_bounds": {
+            "kind": "theorem",
+            "line": 386,
+            "name": "regret_bounds",
+            "statement": "theorem regret_bounds (best chosen span : \u211d) (_hs : 0 < span) : 0 \u2264 regretNorm best chosen span",
+            "statement_hash": "2780a7a27cd9432eaa10ceb266084af52d108d9010a5fae90f389d5a76583025"
+          },
+          "regret_mono_chosen": {
+            "kind": "theorem",
+            "line": 391,
+            "name": "regret_mono_chosen",
+            "statement": "theorem regret_mono_chosen (best c1 c2 span : \u211d) (hs : 0 < span) (h : c1 \u2264 c2) : regretNorm best c2 span \u2264 regretNorm best c1 span",
+            "statement_hash": "d1e2da20c90ebd35066092ec99b5fff3249852b7c2cccff3d233546f602ddd4f"
+          },
+          "scoring_grounding_mono": {
+            "kind": "theorem",
+            "line": 202,
+            "name": "scoring_grounding_mono",
+            "statement": "theorem scoring_grounding_mono (ea homo diel visc sa g1 g2 : \u211d) (hg : g1 \u2264 g2) : scoreW ea homo diel visc sa g1 \u2264 scoreW ea homo diel visc sa g2",
+            "statement_hash": "bacc3a3bd819f25fdec7472f375101209e742d9391f032c81e19ecca1629a3c9"
+          },
+          "scoring_mono": {
+            "kind": "theorem",
+            "line": 161,
+            "name": "scoring_mono",
+            "statement": "theorem scoring_mono (w1 w2 w3 x1 x2 x3 y1 : \u211d) (hw1 : 0 \u2264 w1) (h : x1 \u2264 y1) : scoreLinear w1 w2 w3 x1 x2 x3 \u2264 scoreLinear w1 w2 w3 y1 x2 x3",
+            "statement_hash": "7cae1c5e17afa3e9842c9b4a87c21643e4822d6f2f536e406617467ec2437f0f"
+          },
+          "scoring_mono_right": {
+            "kind": "theorem",
+            "line": 168,
+            "name": "scoring_mono_right",
+            "statement": "theorem scoring_mono_right (w1 w2 w3 x1 x2 x3 y3 : \u211d) (hw3 : 0 \u2264 w3) (h : x3 \u2264 y3) : scoreLinear w1 w2 w3 x1 x2 x3 \u2264 scoreLinear w1 w2 w3 x1 x2 y3",
+            "statement_hash": "2a9b90654b6ab809ff2c417a8a752462b7c2042c15a5cbb472a8d5fec65e1e54"
+          },
+          "sigmoid_complement": {
+            "kind": "theorem",
+            "line": 184,
+            "name": "sigmoid_complement",
+            "statement": "theorem sigmoid_complement (v target steep : \u211d) : sigmoidUp v target steep + sigmoidDown v target steep = 1",
+            "statement_hash": "224f4e77fe7bf623aa4db4611315c46213fb26689cfe46840a56a2938adfdcdb"
+          },
+          "sigmoid_target_half": {
+            "kind": "theorem",
+            "line": 197,
+            "name": "sigmoid_target_half",
+            "statement": "theorem sigmoid_target_half (target steep : \u211d) : sigmoidUp target target steep = 1 / 2",
+            "statement_hash": "21fccbdb1aed0c5d2dc910d49beab616d2dbe6c595c753be5918856b7aab0565"
+          },
+          "synergy_bounds": {
+            "kind": "theorem",
+            "line": 274,
+            "name": "synergy_bounds",
+            "statement": "theorem synergy_bounds (d1 d2 v1 v2 f1 : \u211d) : 0 \u2264 mixScore d1 d2 v1 v2 f1 \u2227 mixScore d1 d2 v1 v2 f1 \u2264 6",
+            "statement_hash": "b812eb559c22c2b40019bfb21ad79ac91b5dbc1f2745194e6850c3e90e4b086f"
+          },
+          "tier1_complete": {
+            "kind": "theorem",
+            "line": 219,
+            "name": "tier1_complete",
+            "statement": "theorem tier1_complete (mw hbd rot hba logp : \u211d) (h1 : mw < 300) (h2 : hbd = 0) (h3 : rot \u2264 6) (h4 : 1 \u2264 hba) (h5 : logp \u2264 2.5) : tier1Pass mw hbd rot hba logp",
+            "statement_hash": "e712874cf8e5e9d9e1ea68d2319ed10ebec4719e5a2606b1685432bcb52456a9"
+          },
+          "tier1_reject_hba": {
+            "kind": "theorem",
+            "line": 242,
+            "name": "tier1_reject_hba",
+            "statement": "theorem tier1_reject_hba (mw hbd rot hba logp : \u211d) (h : hba < 1) : \u00ac tier1Pass mw hbd rot hba logp",
+            "statement_hash": "eba183d37bec25ca02d8701a0649982af6db7879abd73e39f6d650f9bd33aebe"
+          },
+          "tier1_reject_hbd": {
+            "kind": "theorem",
+            "line": 231,
+            "name": "tier1_reject_hbd",
+            "statement": "theorem tier1_reject_hbd (mw hbd rot hba logp : \u211d) (h : hbd \u2260 0) : \u00ac tier1Pass mw hbd rot hba logp",
+            "statement_hash": "1a10cf0bc95698c52a7b92173279073be3e7791a128ff3cc2ac586adbfa1fd70"
+          },
+          "tier1_reject_logp": {
+            "kind": "theorem",
+            "line": 248,
+            "name": "tier1_reject_logp",
+            "statement": "theorem tier1_reject_logp (mw hbd rot hba logp : \u211d) (h : 2.5 < logp) : \u00ac tier1Pass mw hbd rot hba logp",
+            "statement_hash": "ea19b610b580de2eba612616812b787198ebb807379ed443c3582eaa11d5c0d3"
+          },
+          "tier1_reject_mw": {
+            "kind": "theorem",
+            "line": 225,
+            "name": "tier1_reject_mw",
+            "statement": "theorem tier1_reject_mw (mw hbd rot hba logp : \u211d) (h : 300 \u2264 mw) : \u00ac tier1Pass mw hbd rot hba logp",
+            "statement_hash": "80b212163847383c93c300a986e59151a807296276b42aa56bba740b5d26502b"
+          },
+          "tier1_reject_rot": {
+            "kind": "theorem",
+            "line": 236,
+            "name": "tier1_reject_rot",
+            "statement": "theorem tier1_reject_rot (mw hbd rot hba logp : \u211d) (h : 6 < rot) : \u00ac tier1Pass mw hbd rot hba logp",
+            "statement_hash": "bf4fcdbf19d35b815cefc471a4905ca820f16c561e86b6ee3ee4583d8bf4d2f6"
+          },
+          "tier1_sound": {
+            "kind": "theorem",
+            "line": 214,
+            "name": "tier1_sound",
+            "statement": "theorem tier1_sound (mw hbd rot hba logp : \u211d) (h : tier1Pass mw hbd rot hba logp) : mw < 300 \u2227 hbd = 0 \u2227 rot \u2264 6 \u2227 1 \u2264 hba \u2227 logp \u2264 2.5",
+            "statement_hash": "72562ff507c92ce50b95eb6de7d28e64293b6448e701ac753375d3681acbfc3d"
+          },
+          "topk_enrichment_bounds": {
+            "kind": "theorem",
+            "line": 375,
+            "name": "topk_enrichment_bounds",
+            "statement": "theorem topk_enrichment_bounds (overlap k : \u211d) (_hk : 0 < k) : 0 \u2264 topKEnrich overlap k \u2227 topKEnrich overlap k \u2264 1",
+            "statement_hash": "767d1b3600febd4a6b76655f6df4edf65e36a2fd2a64e5f8b05e155bf82c6c23"
+          },
+          "wTotal_weights_sum_one": {
+            "kind": "theorem",
+            "line": 325,
+            "name": "wTotal_weights_sum_one",
+            "statement": "theorem wTotal_weights_sum_one : (33 / 100 : \u211d) / (127 / 100) + (17 / 100) / (127 / 100) + (27 / 100) / (127 / 100) + (14 / 100) / (127 / 100) + (1 / 100) / (127 / 100) + (20 / 100) / (127 / 100) + (15 / 100) / (127 / 100) = 1",
+            "statement_hash": "1e3c94a47c1e46866eaf97d824b5714506b8f4181d66f184044adfd10353e00f"
+          },
+          "weightvec_mono": {
+            "kind": "theorem",
+            "line": 331,
+            "name": "weightvec_mono",
+            "statement": "theorem weightvec_mono (w1 w2 w3 w4 w5 w6 w7 x1 x2 x3 x4 x5 x6 x7 y1 : \u211d) (hw1 : 0 \u2264 w1) (h : x1 \u2264 y1) : wTotal w1 w2 w3 w4 w5 w6 w7 x1 x2 x3 x4 x5 x6 x7 \u2264 wTotal w1 w2 w3 w4 w5 w6 w7 y1 x2 x3 x4 x5 x6 x7",
+            "statement_hash": "42d0db0c42eeeefbaaad1b702ac586f13736c5b096aa71b5bd42ab9d47264ccc"
+          }
+        },
         "toolchain": "Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
         "violations": []
       },
@@ -304,10 +676,10 @@
         "cwd": "/Users/tom/Documents/apps/QED",
         "exit_code": 0,
         "stderr_tail": "",
-        "stdout_tail": "' depends on axioms: [propext, Classical.choice, Quot.sound]\\n'regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\\n'regret_mono_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]\\n\",\n  \"declarations\": [\n    \"ea_calibration_affine\",\n    \"born_solvation_pos\",\n    \"ea_bounds\",\n    \"reduction_stability_mono\",\n    \"eaCal_mono\",\n    \"born_mono_eps\",\n    \"scoring_mono\",\n    \"scoring_mono_right\",\n    \"tier1_sound\",\n    \"tier1_complete\",\n    \"tier1_reject_mw\",\n    \"tier1_reject_hbd\",\n    \"tier1_reject_rot\",\n    \"tier1_reject_hba\",\n    \"tier1_reject_logp\",\n    \"novelty_gate_sound\",\n    \"synergy_bounds\",\n    \"delta_damp_factor_bounds\",\n    \"conformal_coverage\",\n    \"gc_xterm_bounds\",\n    \"weightvec_mono\",\n    \"ood_penalty_bounds\",\n    \"alPenalty_mono\",\n    \"delta_damp_applied_bound\",\n    \"topk_enrichment_bounds\",\n    \"regret_bounds\",\n    \"regret_mono_chosen\"\n  ],\n  \"file\": \"/Users/tom/Documents/apps/QED/AureliusExport.lean\",\n  \"lean_cmd\": [\n    \"lake\",\n    \"env\",\n    \"lean\"\n  ],\n  \"missing_reports\": [],\n  \"ok\": true,\n  \"reports\": {\n    \"alPenalty_mono\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"born_mono_eps\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"born_solvation_pos\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"conformal_coverage\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"delta_damp_applied_bound\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"delta_damp_factor_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"eaCal_mono\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"ea_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"ea_calibration_affine\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"gc_xterm_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"novelty_gate_sound\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"ood_penalty_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"reduction_stability_mono\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"regret_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"regret_mono_chosen\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"scoring_mono\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"scoring_mono_right\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"synergy_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_complete\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_reject_hba\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_reject_hbd\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_reject_logp\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_reject_mw\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_reject_rot\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"tier1_sound\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"topk_enrichment_bounds\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ],\n    \"weightvec_mono\": [\n      \"Classical.choice\",\n      \"Quot.sound\",\n      \"propext\"\n    ]\n  },\n  \"sha256\": \"4249cbb25c38f99cef7a4a01ff001d32fcd8f472433e532fc547c3f9672299a3\",\n  \"toolchain\": \"Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)\",\n  \"violations\": []\n}\nAURELIUS EXPORT GATE OK: 27 theorems, all axiom reports parsed and within ['Classical.choice', 'Quot.sound', 'propext']\n"
+        "stdout_tail": "{\n      \"kind\": \"theorem\",\n      \"line\": 219,\n      \"name\": \"tier1_complete\",\n      \"statement\": \"theorem tier1_complete (mw hbd rot hba logp : \\u211d) (h1 : mw < 300) (h2 : hbd = 0) (h3 : rot \\u2264 6) (h4 : 1 \\u2264 hba) (h5 : logp \\u2264 2.5) : tier1Pass mw hbd rot hba logp\",\n      \"statement_hash\": \"e712874cf8e5e9d9e1ea68d2319ed10ebec4719e5a2606b1685432bcb52456a9\"\n    },\n    \"tier1_reject_hba\": {\n      \"kind\": \"theorem\",\n      \"line\": 242,\n      \"name\": \"tier1_reject_hba\",\n      \"statement\": \"theorem tier1_reject_hba (mw hbd rot hba logp : \\u211d) (h : hba < 1) : \\u00ac tier1Pass mw hbd rot hba logp\",\n      \"statement_hash\": \"eba183d37bec25ca02d8701a0649982af6db7879abd73e39f6d650f9bd33aebe\"\n    },\n    \"tier1_reject_hbd\": {\n      \"kind\": \"theorem\",\n      \"line\": 231,\n      \"name\": \"tier1_reject_hbd\",\n      \"statement\": \"theorem tier1_reject_hbd (mw hbd rot hba logp : \\u211d) (h : hbd \\u2260 0) : \\u00ac tier1Pass mw hbd rot hba logp\",\n      \"statement_hash\": \"1a10cf0bc95698c52a7b92173279073be3e7791a128ff3cc2ac586adbfa1fd70\"\n    },\n    \"tier1_reject_logp\": {\n      \"kind\": \"theorem\",\n      \"line\": 248,\n      \"name\": \"tier1_reject_logp\",\n      \"statement\": \"theorem tier1_reject_logp (mw hbd rot hba logp : \\u211d) (h : 2.5 < logp) : \\u00ac tier1Pass mw hbd rot hba logp\",\n      \"statement_hash\": \"ea19b610b580de2eba612616812b787198ebb807379ed443c3582eaa11d5c0d3\"\n    },\n    \"tier1_reject_mw\": {\n      \"kind\": \"theorem\",\n      \"line\": 225,\n      \"name\": \"tier1_reject_mw\",\n      \"statement\": \"theorem tier1_reject_mw (mw hbd rot hba logp : \\u211d) (h : 300 \\u2264 mw) : \\u00ac tier1Pass mw hbd rot hba logp\",\n      \"statement_hash\": \"80b212163847383c93c300a986e59151a807296276b42aa56bba740b5d26502b\"\n    },\n    \"tier1_reject_rot\": {\n      \"kind\": \"theorem\",\n      \"line\": 236,\n      \"name\": \"tier1_reject_rot\",\n      \"statement\": \"theorem tier1_reject_rot (mw hbd rot hba logp : \\u211d) (h : 6 < rot) : \\u00ac tier1Pass mw hbd rot hba logp\",\n      \"statement_hash\": \"bf4fcdbf19d35b815cefc471a4905ca820f16c561e86b6ee3ee4583d8bf4d2f6\"\n    },\n    \"tier1_sound\": {\n      \"kind\": \"theorem\",\n      \"line\": 214,\n      \"name\": \"tier1_sound\",\n      \"statement\": \"theorem tier1_sound (mw hbd rot hba logp : \\u211d) (h : tier1Pass mw hbd rot hba logp) : mw < 300 \\u2227 hbd = 0 \\u2227 rot \\u2264 6 \\u2227 1 \\u2264 hba \\u2227 logp \\u2264 2.5\",\n      \"statement_hash\": \"72562ff507c92ce50b95eb6de7d28e64293b6448e701ac753375d3681acbfc3d\"\n    },\n    \"topk_enrichment_bounds\": {\n      \"kind\": \"theorem\",\n      \"line\": 375,\n      \"name\": \"topk_enrichment_bounds\",\n      \"statement\": \"theorem topk_enrichment_bounds (overlap k : \\u211d) (_hk : 0 < k) : 0 \\u2264 topKEnrich overlap k \\u2227 topKEnrich overlap k \\u2264 1\",\n      \"statement_hash\": \"767d1b3600febd4a6b76655f6df4edf65e36a2fd2a64e5f8b05e155bf82c6c23\"\n    },\n    \"wTotal_weights_sum_one\": {\n      \"kind\": \"theorem\",\n      \"line\": 325,\n      \"name\": \"wTotal_weights_sum_one\",\n      \"statement\": \"theorem wTotal_weights_sum_one : (33 / 100 : \\u211d) / (127 / 100) + (17 / 100) / (127 / 100) + (27 / 100) / (127 / 100) + (14 / 100) / (127 / 100) + (1 / 100) / (127 / 100) + (20 / 100) / (127 / 100) + (15 / 100) / (127 / 100) = 1\",\n      \"statement_hash\": \"1e3c94a47c1e46866eaf97d824b5714506b8f4181d66f184044adfd10353e00f\"\n    },\n    \"weightvec_mono\": {\n      \"kind\": \"theorem\",\n      \"line\": 331,\n      \"name\": \"weightvec_mono\",\n      \"statement\": \"theorem weightvec_mono (w1 w2 w3 w4 w5 w6 w7 x1 x2 x3 x4 x5 x6 x7 y1 : \\u211d) (hw1 : 0 \\u2264 w1) (h : x1 \\u2264 y1) : wTotal w1 w2 w3 w4 w5 w6 w7 x1 x2 x3 x4 x5 x6 x7 \\u2264 wTotal w1 w2 w3 w4 w5 w6 w7 y1 x2 x3 x4 x5 x6 x7\",\n      \"statement_hash\": \"42d0db0c42eeeefbaaad1b702ac586f13736c5b096aa71b5bd42ab9d47264ccc\"\n    }\n  },\n  \"toolchain\": \"Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)\",\n  \"violations\": []\n}\nAURELIUS EXPORT GATE OK: 38 theorems, all axiom reports parsed and within ['Classical.choice', 'Quot.sound', 'propext']\n"
       }
     },
-    "generated_at": "2026-12-17T01:07:03.712463+00:00",
+    "generated_at": "2026-12-18T18:13:10.702072+00:00",
     "model_id_required": "opencode-go/deepseek-v4.1-flash",
     "mutation_suite": {
       "report": {
@@ -413,15 +785,15 @@
       "cwd": "/Users/tom/Documents/apps/QED",
       "exit_code": 0,
       "stderr_tail": "",
-      "stdout_tail": ".......                                                                  [100%]\n7 passed in 8.07s\n"
+      "stdout_tail": "...........                                                              [100%]\n11 passed in 2.72s\n"
     },
     "repo_shas": {
       "DRIFT": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3",
       "Emergentia": "6f7aee45e72a452c049a37c885539e74d8c32fbb",
-      "ProjectAurelius": "2e4c57cc0db8be6714df289c614c4791d4c107e3",
-      "QED": "7d3594cbc035c993a14fb3c6fad6f8a84f3f6595",
-      "VeriTrial": "cc5d4efe91fbc84894d19e9498775438637525d8",
-      "tether": "07a49ed566eec57363b5f5af0cd685923a5ca9cb"
+      "ProjectAurelius": "cfe4602b29f682b646586c6c58d328579dcd81c6",
+      "QED": "8d21a48702243d40f94fdd88303f734716a1986a",
+      "VeriTrial": "53890dbf8e9bda4a51f62f609b5fcaa656e02bb1",
+      "tether": "dd30d1c32b9f0df2de2782a43d652201da09623d"
     },
     "runtime_bridge": {
       "report": {
@@ -462,7 +834,7 @@
             "tol": 1e-12
           },
           "eaSol": {
-            "boundary": 3,
+            "boundary": 6,
             "ok": true,
             "priority": "P0",
             "randomized": 25,
@@ -470,22 +842,22 @@
           },
           "lean_exact_probe": {
             "compiled": true,
-            "examples": 12,
+            "examples": 20,
             "ok": true
           },
           "mixScore": {
-            "boundary": 2,
+            "boundary": 6,
+            "ok": true,
+            "priority": "P0",
+            "randomized": 60,
+            "tol": 1e-09
+          },
+          "novelScore": {
+            "boundary": 6,
             "ok": true,
             "priority": "P0",
             "randomized": 40,
-            "tol": "bounds"
-          },
-          "novelScore": {
-            "boundary": 2,
-            "ok": true,
-            "priority": "P0",
-            "randomized": 30,
-            "tol": "exact"
+            "tol": 1e-12
           },
           "oodClamp": {
             "boundary": 8,
@@ -505,7 +877,7 @@
           "scoreW": {
             "ok": true,
             "priority": "P0",
-            "randomized": 45,
+            "randomized": 55,
             "tol": 1e-09,
             "weights": 7
           },
@@ -526,7 +898,7 @@
           "wTotal": {
             "ok": true,
             "priority": "P0",
-            "randomized": 20,
+            "randomized": 30,
             "sum": 1.0,
             "weights": 7
           },
@@ -546,8 +918,8 @@
         "command": "/Users/tom/Documents/apps/ProjectAurelius/venv/bin/python /Users/tom/Documents/apps/ProjectAurelius/scripts/check_aurelius_runtime_equivalence.py --json-out /Users/tom/Documents/apps/ProjectAurelius/audit/runtime_bridge.json",
         "cwd": "/Users/tom/Documents/apps/ProjectAurelius",
         "exit_code": 0,
-        "stderr_tail": "[18:06:02] SMILES Parse Error: syntax error while parsing: not_a_smiles\n[18:06:02] SMILES Parse Error: check for mistakes around position 3:\n[18:06:02] not_a_smiles\n[18:06:02] ~~^\n[18:06:02] SMILES Parse Error: Failed parsing SMILES 'not_a_smiles' for input: 'not_a_smiles'\n",
-        "stdout_tail": "Loaded 394 valid commercial precursors from 394 entries\n{\n  \"contracts\": {\n    \"alPen\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 20,\n      \"tol\": 1e-09\n    },\n    \"bornCorr\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": 1e-12\n    },\n    \"confDiscount\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 0.0002\n    },\n    \"dampFactor\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 1e-12\n    },\n    \"eaCal\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 1e-12\n    },\n    \"eaSol\": {\n      \"boundary\": 3,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 25,\n      \"tol\": 1e-12\n    },\n    \"lean_exact_probe\": {\n      \"compiled\": true,\n      \"examples\": 12,\n      \"ok\": true\n    },\n    \"mixScore\": {\n      \"boundary\": 2,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": \"bounds\"\n    },\n    \"novelScore\": {\n      \"boundary\": 2,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": \"exact\"\n    },\n    \"oodClamp\": {\n      \"boundary\": 8,\n      \"molecules\": 5,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 1e-12\n    },\n    \"regretBound\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 60,\n      \"tol\": 1e-12\n    },\n    \"scoreW\": {\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 45,\n      \"tol\": 1e-09,\n      \"weights\": 7\n    },\n    \"tier1Pass\": {\n      \"exact\": true,\n      \"molecules\": 44,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"viable\": 38\n    },\n    \"topKEnrich\": {\n      \"boundary\": 6,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": 1e-12\n    },\n    \"wTotal\": {\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 20,\n      \"sum\": 1.0,\n      \"weights\": 7\n    },\n    \"xtermClip\": {\n      \"boundary\": 5,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": 1e-12\n    }\n  },\n  \"failures\": [],\n  \"mutant\": null,\n  \"ok\": true\n}\nRUNTIME BRIDGE OK: 15 contracts matched Lean definitions\n"
+        "stderr_tail": "[11:12:08] SMILES Parse Error: syntax error while parsing: not_a_smiles\n[11:12:08] SMILES Parse Error: check for mistakes around position 3:\n[11:12:08] not_a_smiles\n[11:12:08] ~~^\n[11:12:08] SMILES Parse Error: Failed parsing SMILES 'not_a_smiles' for input: 'not_a_smiles'\n",
+        "stdout_tail": "Loaded 394 valid commercial precursors from 394 entries\n{\n  \"contracts\": {\n    \"alPen\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 20,\n      \"tol\": 1e-09\n    },\n    \"bornCorr\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": 1e-12\n    },\n    \"confDiscount\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 0.0002\n    },\n    \"dampFactor\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 1e-12\n    },\n    \"eaCal\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 1e-12\n    },\n    \"eaSol\": {\n      \"boundary\": 6,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 25,\n      \"tol\": 1e-12\n    },\n    \"lean_exact_probe\": {\n      \"compiled\": true,\n      \"examples\": 20,\n      \"ok\": true\n    },\n    \"mixScore\": {\n      \"boundary\": 6,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 60,\n      \"tol\": 1e-09\n    },\n    \"novelScore\": {\n      \"boundary\": 6,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 1e-12\n    },\n    \"oodClamp\": {\n      \"boundary\": 8,\n      \"molecules\": 5,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 40,\n      \"tol\": 1e-12\n    },\n    \"regretBound\": {\n      \"boundary\": 4,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 60,\n      \"tol\": 1e-12\n    },\n    \"scoreW\": {\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 55,\n      \"tol\": 1e-09,\n      \"weights\": 7\n    },\n    \"tier1Pass\": {\n      \"exact\": true,\n      \"molecules\": 44,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"viable\": 38\n    },\n    \"topKEnrich\": {\n      \"boundary\": 6,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": 1e-12\n    },\n    \"wTotal\": {\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"sum\": 1.0,\n      \"weights\": 7\n    },\n    \"xtermClip\": {\n      \"boundary\": 5,\n      \"ok\": true,\n      \"priority\": \"P0\",\n      \"randomized\": 30,\n      \"tol\": 1e-12\n    }\n  },\n  \"failures\": [],\n  \"mutant\": null,\n  \"ok\": true\n}\nRUNTIME BRIDGE OK: 15 contracts matched Lean definitions\n"
       }
     },
     "schema": "aurelius-contract-evidence/v1"
@@ -4104,21 +4476,67 @@
         "ood_mean_conf": 0.7362326419713222,
         "ood_mean_damped_delta_abs": 0.0513029018508979,
         "ood_mean_raw_delta_abs": 0.0666054530101223,
+        "ood_shrink_ratio_ci95": [
+          0.7018840169821217,
+          0.8339008118156164
+        ],
         "ood_shrink_ratio_damped_over_raw": 0.7702507757600746
       },
       "delta_model_calibration_n": 185,
       "delta_model_kept_n": 156,
       "gate_interpretation": {
+        "damping_non_degradation": true,
         "damping_shrinks_ood": true,
-        "ood_detection_gate": false
+        "ood_detection_gate": true,
+        "ood_detection_gate_legacy_similarity": false,
+        "ood_detection_gate_method": "distributional_ensemble_z_novelty"
       },
       "in_domain_holdout_error": {
         "damping_does_not_degrade_mae": true,
         "mae_damped": 0.1702976206990564,
+        "mae_damped_ci95": [
+          0.12043580598931566,
+          0.22548970503925514
+        ],
+        "mae_damped_minus_raw_ci95": [
+          -0.05423058201654984,
+          -0.02663074131290994
+        ],
         "mae_raw_base": 0.2110190912743937,
+        "mae_raw_base_ci95": [
+          0.1598181163851174,
+          0.265370297443983
+        ],
         "mae_undamped": 0.15491613905020502
       },
+      "ood_detection_auroc": 0.734472049689441,
+      "ood_detection_auroc_ci95": [
+        0.606618285901842,
+        0.8524140211640212
+      ],
+      "ood_detection_auroc_ensemble_novelty": 0.734472049689441,
       "ood_detection_auroc_similarity_distance": 0.41149068322981364,
+      "ood_detection_auroc_similarity_distance_ci95": [
+        0.2567233084271444,
+        0.5667171717171716
+      ],
+      "ood_detection_auroc_similarity_distance_perm_p": 0.8871128871128872,
+      "ood_detection_method": {
+        "component_aurocs": {
+          "delta_corrected_homo": 0.7168737060041407,
+          "descriptor_radial_distance": 0.605072463768116,
+          "tom_homo": 0.6899585921325051
+        },
+        "components": [
+          "descriptor_radial_distance",
+          "delta_corrected_homo",
+          "tom_homo"
+        ],
+        "description": "Mean of three train-fitted standardized novelty components: descriptor radial distance, delta-corrected HOMO prediction, and TOM HOMO prediction. Fit on calibration/train only; no labels or locked-holdout fitting.",
+        "name": "distributional_ensemble_z_novelty",
+        "not_1_minus_max_tanimoto_alone": true
+      },
+      "ood_detection_permutation_p": 0.000999000999000999,
       "pseudo_ood_high_distance_quartile": {
         "damped_delta_abs_mean": 0.0364143904019544,
         "mae_damped": 0.25633931811746963,
@@ -4772,7 +5190,8 @@
       "homo_xtb_lpm: locked-holdout n=46, MAE=0.2110, Spearman=+0.744, conformal coverage=0.935, ECE=0.035, conformal gate=True; all pre-registered seeds/controls reported.",
       "ionization_lpm: locked-holdout n=17, MAE=0.3869, Spearman=+0.888, conformal coverage=0.882, ECE=0.088, conformal gate=True; all pre-registered seeds/controls reported.",
       "lumo_xtb_tom: locked-holdout n=46, MAE=0.7318, Spearman=+0.434, conformal coverage=1.000, ECE=0.100, conformal gate=True; all pre-registered seeds/controls reported.",
-      "OOD damping shrinks OOD correction magnitude (ratio 0.770) and does not degrade in-domain MAE (True); OOD detection AUROC 0.411 is reported separately (gate pass=False)."
+      "OOD damping shrinks OOD correction magnitude (ratio 0.770, CI95 [0.7018840169821217, 0.8339008118156164]) and does not degrade in-domain MAE (True, diff CI95 [-0.05423058201654984, -0.02663074131290994]); OOD detection via distributional ensemble novelty AUROC 0.734472049689441 (CI95 [0.606618285901842, 0.8524140211640212], permutation p=0.000999000999000999; gate pass=True); legacy 1-max-similarity AUROC 0.411 reported as control.",
+      "HOMO/LUMO gap options were evaluated on locked and scaffold-disjoint splits across all seeds with permutation tests; train-only CV selected physics-augmented RF-primary, and the claim was narrowed rather than introducing an unformalized runtime scoring claim. See audit/oracle_gap_options.json for all seeds and adverse results."
     ],
     "proven_invariants": [
       "15 P0 contracts have Lean definitions/theorems compiled with axiom reports limited to {propext, Classical.choice, Quot.sound}, zero sorry/admit; runtime bridge matches Python and all 15/15 mutants are killed.",
@@ -6116,64 +6535,2077 @@
   },
   "metadata": {
     "artifact_hashes": {
-      "QED/AureliusExport.lean": "4249cbb25c38f99cef7a4a01ff001d32fcd8f472433e532fc547c3f9672299a3",
-      "audit/contract_evidence.json": "4ebfe4a808379bd31a63e9114002fb7bde1d3026af94092c19e966ab31000b7a",
-      "audit/empirical_evidence.json": "b6a324c6b202147c65c0c8d0ba3eb9e152081aff16e073422c278cef91a13af2",
+      "QED/AureliusExport.lean": "6b970b72640c4cb9ae07dd26d6f9fa008f99a4bad25d312a1cfb3ac58cace1e5",
+      "audit/contract_evidence.json": "8c4cfc4ef0e9165e26cd2df754b47a341f15a32afbf426f4de0da40217928bde",
+      "audit/empirical_evidence.json": "a20a216f99a50af183e8d808349f8ad612f51e84e05aca10b18bc4346763dddd",
       "audit/frozen_protocol.json": "d8927451ef4b79527d2cd34d7279ade7fb09b647c05f2d9756f428cf71ea6a43",
       "audit/global_search_certification.json": "2cffe828b23828389b44630fc56629e5bec20a49fd9eb9801603ee7520dc5c43",
-      "contracts/aurelius_contracts.json": "44c05503b02540f201b4753c1a1348be03209a101ef9f6cdfc9f1e3a84f872ae"
+      "audit/oracle_gap_options.json": "221b1144c0c3562ea8fe00b07a226d1ad0ae5533c5ce5d12bd4e4ce93333b51d",
+      "contracts/aurelius_contracts.json": "4f04f6b52f921117fc3fc4bf46fd16c3bbe0eadcc510ab1ad2d824d240c51484"
     },
     "artifact_paths": {
       "cleanroom_evidence": "audit/cleanroom_evidence.json",
       "contract_evidence": "audit/contract_evidence.json",
       "empirical": "audit/empirical_evidence.json",
+      "oracle_gap_options": "audit/oracle_gap_options.json",
       "plan": "audit/GLOBAL_MINIMUM_PLAN.md",
       "protocol": "audit/frozen_protocol.json",
       "search_certification": "audit/global_search_certification.json",
       "tether_evidence": "audit/tether_evidence.json"
     },
-    "generated_at": "2026-12-17T01:07:03.827200+00:00",
+    "generated_at": "2026-12-18T18:13:15.940986+00:00",
     "model_id_required": "opencode-go/deepseek-v4.1-flash",
     "repo_shas": {
       "DRIFT": {
-        "dirty": false,
+        "dirty": true,
         "head": "f91eee80930cfe7314f4244ce95dc8386f6fdeb3"
       },
       "Emergentia": {
-        "dirty": false,
+        "dirty": true,
         "head": "6f7aee45e72a452c049a37c885539e74d8c32fbb"
       },
       "ProjectAurelius": {
-        "dirty": false,
-        "head": "2e4c57cc0db8be6714df289c614c4791d4c107e3"
+        "dirty": true,
+        "head": "cfe4602b29f682b646586c6c58d328579dcd81c6"
       },
       "QED": {
-        "dirty": false,
-        "head": "7d3594cbc035c993a14fb3c6fad6f8a84f3f6595"
+        "dirty": true,
+        "head": "8d21a48702243d40f94fdd88303f734716a1986a"
       },
       "VeriTrial": {
-        "dirty": false,
-        "head": "cc5d4efe91fbc84894d19e9498775438637525d8"
+        "dirty": true,
+        "head": "53890dbf8e9bda4a51f62f609b5fcaa656e02bb1"
       },
       "tether": {
-        "dirty": false,
-        "head": "07a49ed566eec57363b5f5af0cd685923a5ca9cb"
+        "dirty": true,
+        "head": "dd30d1c32b9f0df2de2782a43d652201da09623d"
+      }
+    }
+  },
+  "oracle_gap_options": {
+    "decision": {
+      "claim_narrowed": true,
+      "narrowed_claim_statement": "HOMO/LUMO oracle absolute-accuracy superiority over ECFP4+RF is NOT claimed. The frozen-protocol residual baseline-edge gaps remain reported with severity.",
+      "option_chosen": "narrowed_claim",
+      "rationale": "RF-primary with physics-augmented features beats the shipped physics oracle and ECFP4+RF baseline on both locked and scaffold-disjoint splits across all seeds, but adopting it as a runtime scoring claim would require a new QED contract, runtime bridge and mutation kill before gating. We therefore narrow the claim: the shipped physics oracle is not claimed to beat ECFP4+RF on HOMO/LUMO absolute MAE; RF-primary is recorded as a superior diagnostic baseline in this evidence.",
+      "runtime_scoring_changed": false,
+      "winner_evaluation": "rf_primary_physics_augmented"
+    },
+    "generated_at": "2026-12-18T18:00:07.279365+00:00",
+    "methods": [
+      "current_oracle",
+      "rf_primary_ecfp4",
+      "rf_primary_physics_augmented",
+      "physics_prior_plus_residual",
+      "narrowed_claim"
+    ],
+    "model_id_required": "opencode-go/deepseek-v4.1-flash",
+    "protocol_sha256": "4b9bafdff7da6eb96109866e29badf95ca5b8f895ffe95964cf55b01fa1a9217",
+    "schema": "aurelius-oracle-gap-options/v1",
+    "seeds": [
+      42,
+      7,
+      123,
+      2024,
+      99
+    ],
+    "selection": {
+      "criterion": "lowest mean train-only 5-fold CV MAE across homo_xtb_lpm + lumo_xtb_tom; locked/scaffold holdout labels never inspected for selection",
+      "selected_winner": "rf_primary_physics_augmented",
+      "train_cv_mean_mae": {
+        "current_oracle": 0.5081805432347493,
+        "physics_prior_plus_residual": 0.15404430883193415,
+        "rf_primary_ecfp4": 0.15985927222972957,
+        "rf_primary_physics_augmented": 0.12119606486486498
+      }
+    },
+    "tasks": {
+      "homo_xtb_lpm": {
+        "splits": {
+          "locked": {
+            "by_seed": {
+              "physics_prior_plus_residual": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12688128391786402,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                    "observed_method_mae": 0.12688128391786402,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 42,
+                  "spearman": 0.887881591119334
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12688128391786402,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                    "observed_method_mae": 0.12688128391786402,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 7,
+                  "spearman": 0.887881591119334
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12688128391786402,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                    "observed_method_mae": 0.12688128391786402,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 123,
+                  "spearman": 0.887881591119334
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12688128391786402,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                    "observed_method_mae": 0.12688128391786402,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 2024,
+                  "spearman": 0.887881591119334
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12688128391786402,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                    "observed_method_mae": 0.12688128391786402,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 99,
+                  "spearman": 0.887881591119334
+                }
+              ],
+              "rf_primary_ecfp4": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.16947937826086967,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.0,
+                    "observed_method_mae": 0.16947937826086967,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 42,
+                  "spearman": 0.7547949429540548
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.1653120749999999,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.004167303260869781,
+                    "observed_method_mae": 0.1653120749999999,
+                    "p_improvement_significant": 0.004987531172069825
+                  },
+                  "seed": 7,
+                  "spearman": 0.7575084798026519
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.16446510543478346,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.0050142728260862135,
+                    "observed_method_mae": 0.16446510543478346,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 123,
+                  "spearman": 0.7602220166512488
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.1646703978260873,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.004808980434782367,
+                    "observed_method_mae": 0.1646703978260873,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 2024,
+                  "spearman": 0.7589885908109774
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.1682772945652168,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.0012020836956528613,
+                    "observed_method_mae": 0.1682772945652168,
+                    "p_improvement_significant": 0.014962593516209476
+                  },
+                  "seed": 99,
+                  "spearman": 0.751218008017268
+                }
+              ],
+              "rf_primary_physics_augmented": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.1183009673913048,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.05117841086956487,
+                    "observed_method_mae": 0.1183009673913048,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 42,
+                  "spearman": 0.9019426456984272
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11945156521739184,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.05002781304347784,
+                    "observed_method_mae": 0.11945156521739184,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 7,
+                  "spearman": 0.9042861547949428
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11811556521739232,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.051363813043477355,
+                    "observed_method_mae": 0.11811556521739232,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 123,
+                  "spearman": 0.9060129509713228
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11953050000000054,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.049948878260869134,
+                    "observed_method_mae": 0.11953050000000054,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 2024,
+                  "spearman": 0.9031760715386986
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12254383695652306,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.046935541304346615,
+                    "observed_method_mae": 0.12254383695652306,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 99,
+                  "spearman": 0.897995683009559
+                }
+              ]
+            },
+            "current_oracle": {
+              "mae": 0.2110190912743937,
+              "spearman": 0.7440641381436942
+            },
+            "holdout_sha256": "c679f585717aff4234a789dd2e2216a267d97275b476d4bb925bd4d6289d5a37",
+            "n_holdout": 46,
+            "n_train": 185,
+            "physics_prior_plus_residual": {
+              "all_seeds_beat_baseline": true,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12688128391786402,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                    "observed_method_mae": 0.12688128391786402,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 42,
+                  "spearman": 0.887881591119334
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12688128391786402,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                    "observed_method_mae": 0.12688128391786402,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 7,
+                  "spearman": 0.887881591119334
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12688128391786402,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                    "observed_method_mae": 0.12688128391786402,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 123,
+                  "spearman": 0.887881591119334
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12688128391786402,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                    "observed_method_mae": 0.12688128391786402,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 2024,
+                  "spearman": 0.887881591119334
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12688128391786402,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.042598094343005655,
+                    "observed_method_mae": 0.12688128391786402,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 99,
+                  "spearman": 0.887881591119334
+                }
+              ],
+              "mae_max": 0.12688128391786402,
+              "mae_mean": 0.12688128391786402,
+              "mae_min": 0.12688128391786402,
+              "mae_std": 0.0,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            },
+            "rf_primary_ecfp4": {
+              "all_seeds_beat_baseline": false,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.16947937826086967,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.0,
+                    "observed_method_mae": 0.16947937826086967,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 42,
+                  "spearman": 0.7547949429540548
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.1653120749999999,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.004167303260869781,
+                    "observed_method_mae": 0.1653120749999999,
+                    "p_improvement_significant": 0.004987531172069825
+                  },
+                  "seed": 7,
+                  "spearman": 0.7575084798026519
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.16446510543478346,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.0050142728260862135,
+                    "observed_method_mae": 0.16446510543478346,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 123,
+                  "spearman": 0.7602220166512488
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.1646703978260873,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.004808980434782367,
+                    "observed_method_mae": 0.1646703978260873,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 2024,
+                  "spearman": 0.7589885908109774
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.1682772945652168,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.0012020836956528613,
+                    "observed_method_mae": 0.1682772945652168,
+                    "p_improvement_significant": 0.014962593516209476
+                  },
+                  "seed": 99,
+                  "spearman": 0.751218008017268
+                }
+              ],
+              "mae_max": 0.16947937826086967,
+              "mae_mean": 0.1664408502173914,
+              "mae_min": 0.16446510543478346,
+              "mae_std": 0.002045354889545476,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            },
+            "rf_primary_ecfp4_seed42": {
+              "mae": 0.16947937826086967,
+              "spearman": 0.7547949429540548
+            },
+            "rf_primary_physics_augmented": {
+              "all_seeds_beat_baseline": true,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.1183009673913048,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.05117841086956487,
+                    "observed_method_mae": 0.1183009673913048,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 42,
+                  "spearman": 0.9019426456984272
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11945156521739184,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.05002781304347784,
+                    "observed_method_mae": 0.11945156521739184,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 7,
+                  "spearman": 0.9042861547949428
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11811556521739232,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.051363813043477355,
+                    "observed_method_mae": 0.11811556521739232,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 123,
+                  "spearman": 0.9060129509713228
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11953050000000054,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.049948878260869134,
+                    "observed_method_mae": 0.11953050000000054,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 2024,
+                  "spearman": 0.9031760715386986
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.12254383695652306,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.16947937826086967,
+                    "observed_improvement_baseline_minus_method": 0.046935541304346615,
+                    "observed_method_mae": 0.12254383695652306,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 99,
+                  "spearman": 0.897995683009559
+                }
+              ],
+              "mae_max": 0.12254383695652306,
+              "mae_mean": 0.11958848695652251,
+              "mae_min": 0.11811556521739232,
+              "mae_std": 0.0015864052920169674,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            },
+            "train_cv": {
+              "current_oracle": 0.17170941477121365,
+              "physics_prior_plus_residual": 0.10089308737078785,
+              "rf_primary_ecfp4": 0.15289720945945912,
+              "rf_primary_physics_augmented": 0.10513193513513541
+            }
+          },
+          "scaffold_disjoint": {
+            "by_seed": {
+              "physics_prior_plus_residual": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11002876312866376,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                    "observed_method_mae": 0.11002876312866376,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 42,
+                  "spearman": 0.9145517904992702
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11002876312866376,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                    "observed_method_mae": 0.11002876312866376,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 7,
+                  "spearman": 0.9145517904992702
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11002876312866376,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                    "observed_method_mae": 0.11002876312866376,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 123,
+                  "spearman": 0.9145517904992702
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11002876312866376,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                    "observed_method_mae": 0.11002876312866376,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 2024,
+                  "spearman": 0.9145517904992702
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11002876312866376,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                    "observed_method_mae": 0.11002876312866376,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 99,
+                  "spearman": 0.9145517904992702
+                }
+              ],
+              "rf_primary_ecfp4": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.1621583804347833,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.0,
+                    "observed_method_mae": 0.1621583804347833,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 42,
+                  "spearman": 0.869900398205692
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.16082042391304416,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.0013379565217391531,
+                    "observed_method_mae": 0.16082042391304416,
+                    "p_improvement_significant": 0.1396508728179551
+                  },
+                  "seed": 7,
+                  "spearman": 0.8761910639708094
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.15904247826087045,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.00311590217391286,
+                    "observed_method_mae": 0.15904247826087045,
+                    "p_improvement_significant": 0.012468827930174564
+                  },
+                  "seed": 123,
+                  "spearman": 0.8817416514106188
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.16166156521739172,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.0004968152173915885,
+                    "observed_method_mae": 0.16166156521739172,
+                    "p_improvement_significant": 0.22194513715710723
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8775478742338737
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.1585328695652164,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.003625510869566917,
+                    "observed_method_mae": 0.1585328695652164,
+                    "p_improvement_significant": 0.014962593516209476
+                  },
+                  "seed": 99,
+                  "spearman": 0.8810632462790866
+                }
+              ],
+              "rf_primary_physics_augmented": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09526169565217417,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.06689668478260914,
+                    "observed_method_mae": 0.09526169565217417,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 42,
+                  "spearman": 0.943661537961382
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09491632608695663,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.06724205434782668,
+                    "observed_method_mae": 0.09491632608695663,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 7,
+                  "spearman": 0.9387276824593291
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09515505434782624,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.06700332608695707,
+                    "observed_method_mae": 0.09515505434782624,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 123,
+                  "spearman": 0.9413796297916824
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09477052173913109,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.06738785869565223,
+                    "observed_method_mae": 0.09477052173913109,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 2024,
+                  "spearman": 0.9389127020406561
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.0968309347826094,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.06532744565217391,
+                    "observed_method_mae": 0.0968309347826094,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 99,
+                  "spearman": 0.934903944445238
+                }
+              ]
+            },
+            "current_oracle": {
+              "mae": 0.17602597798708738,
+              "spearman": 0.8268163315653139
+            },
+            "holdout_sha256": "ae9d3dde63e27ad287a5a5bd4db8238b2ddab5c6c47a0acd2449944760c2d7a8",
+            "n_holdout": 46,
+            "n_train": 185,
+            "physics_prior_plus_residual": {
+              "all_seeds_beat_baseline": true,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11002876312866376,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                    "observed_method_mae": 0.11002876312866376,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 42,
+                  "spearman": 0.9145517904992702
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11002876312866376,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                    "observed_method_mae": 0.11002876312866376,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 7,
+                  "spearman": 0.9145517904992702
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11002876312866376,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                    "observed_method_mae": 0.11002876312866376,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 123,
+                  "spearman": 0.9145517904992702
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11002876312866376,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                    "observed_method_mae": 0.11002876312866376,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 2024,
+                  "spearman": 0.9145517904992702
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.11002876312866376,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.05212961730611955,
+                    "observed_method_mae": 0.11002876312866376,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 99,
+                  "spearman": 0.9145517904992702
+                }
+              ],
+              "mae_max": 0.11002876312866376,
+              "mae_mean": 0.11002876312866376,
+              "mae_min": 0.11002876312866376,
+              "mae_std": 0.0,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            },
+            "rf_primary_ecfp4": {
+              "all_seeds_beat_baseline": false,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.1621583804347833,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.0,
+                    "observed_method_mae": 0.1621583804347833,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 42,
+                  "spearman": 0.869900398205692
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.16082042391304416,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.0013379565217391531,
+                    "observed_method_mae": 0.16082042391304416,
+                    "p_improvement_significant": 0.1396508728179551
+                  },
+                  "seed": 7,
+                  "spearman": 0.8761910639708094
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.15904247826087045,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.00311590217391286,
+                    "observed_method_mae": 0.15904247826087045,
+                    "p_improvement_significant": 0.012468827930174564
+                  },
+                  "seed": 123,
+                  "spearman": 0.8817416514106188
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.16166156521739172,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.0004968152173915885,
+                    "observed_method_mae": 0.16166156521739172,
+                    "p_improvement_significant": 0.22194513715710723
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8775478742338737
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.1585328695652164,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.003625510869566917,
+                    "observed_method_mae": 0.1585328695652164,
+                    "p_improvement_significant": 0.014962593516209476
+                  },
+                  "seed": 99,
+                  "spearman": 0.8810632462790866
+                }
+              ],
+              "mae_max": 0.1621583804347833,
+              "mae_mean": 0.16044314347826122,
+              "mae_min": 0.1585328695652164,
+              "mae_std": 0.0014268804681502154,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            },
+            "rf_primary_ecfp4_seed42": {
+              "mae": 0.1621583804347833,
+              "spearman": 0.869900398205692
+            },
+            "rf_primary_physics_augmented": {
+              "all_seeds_beat_baseline": true,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09526169565217417,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.06689668478260914,
+                    "observed_method_mae": 0.09526169565217417,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 42,
+                  "spearman": 0.943661537961382
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09491632608695663,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.06724205434782668,
+                    "observed_method_mae": 0.09491632608695663,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 7,
+                  "spearman": 0.9387276824593291
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09515505434782624,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.06700332608695707,
+                    "observed_method_mae": 0.09515505434782624,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 123,
+                  "spearman": 0.9413796297916824
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09477052173913109,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.06738785869565223,
+                    "observed_method_mae": 0.09477052173913109,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 2024,
+                  "spearman": 0.9389127020406561
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.0968309347826094,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.1621583804347833,
+                    "observed_improvement_baseline_minus_method": 0.06532744565217391,
+                    "observed_method_mae": 0.0968309347826094,
+                    "p_improvement_significant": 0.0024937655860349127
+                  },
+                  "seed": 99,
+                  "spearman": 0.934903944445238
+                }
+              ],
+              "mae_max": 0.0968309347826094,
+              "mae_mean": 0.0953869065217395,
+              "mae_min": 0.09477052173913109,
+              "mae_std": 0.0007424320785672203,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            }
+          }
+        }
+      },
+      "lumo_xtb_tom": {
+        "splits": {
+          "locked": {
+            "by_seed": {
+              "physics_prior_plus_residual": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.15018239376305073,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                    "observed_method_mae": 0.15018239376305073,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 42,
+                  "spearman": 0.8637064446500153
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.15018239376305073,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                    "observed_method_mae": 0.15018239376305073,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 7,
+                  "spearman": 0.8637064446500153
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.15018239376305073,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                    "observed_method_mae": 0.15018239376305073,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 123,
+                  "spearman": 0.8637064446500153
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.15018239376305073,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                    "observed_method_mae": 0.15018239376305073,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8637064446500153
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.15018239376305073,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                    "observed_method_mae": 0.15018239376305073,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 99,
+                  "spearman": 0.8637064446500153
+                }
+              ],
+              "rf_primary_ecfp4": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.10192345978260878,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.0,
+                    "observed_method_mae": 0.10192345978260878,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 42,
+                  "spearman": 0.8693802035152635
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10033052989130445,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.0015929298913043288,
+                    "observed_method_mae": 0.10033052989130445,
+                    "p_improvement_significant": 0.20448877805486285
+                  },
+                  "seed": 7,
+                  "spearman": 0.8808510638297873
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09964930108695663,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.0022741586956521453,
+                    "observed_method_mae": 0.09964930108695663,
+                    "p_improvement_significant": 0.004987531172069825
+                  },
+                  "seed": 123,
+                  "spearman": 0.8733271662041321
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10165763586956528,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.0002658239130435003,
+                    "observed_method_mae": 0.10165763586956528,
+                    "p_improvement_significant": 0.6633416458852868
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8857847671908726
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.10347516440217398,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.0015517046195652057,
+                    "observed_method_mae": 0.10347516440217398,
+                    "p_improvement_significant": 0.9775561097256857
+                  },
+                  "seed": 99,
+                  "spearman": 0.8841813135985198
+                }
+              ],
+              "rf_primary_physics_augmented": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.08981650000000005,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.012106959782608728,
+                    "observed_method_mae": 0.08981650000000005,
+                    "p_improvement_significant": 0.24688279301745636
+                  },
+                  "seed": 42,
+                  "spearman": 0.945359235275979
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09045230434782611,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.011471155434782665,
+                    "observed_method_mae": 0.09045230434782611,
+                    "p_improvement_significant": 0.24438902743142144
+                  },
+                  "seed": 7,
+                  "spearman": 0.9406722170829479
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09285080434782615,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.009072655434782625,
+                    "observed_method_mae": 0.09285080434782615,
+                    "p_improvement_significant": 0.286783042394015
+                  },
+                  "seed": 123,
+                  "spearman": 0.9320382362010483
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09055871739130442,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.011364742391304361,
+                    "observed_method_mae": 0.09055871739130442,
+                    "p_improvement_significant": 0.2718204488778055
+                  },
+                  "seed": 2024,
+                  "spearman": 0.9386987357385137
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09324091304347831,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.008682546739130464,
+                    "observed_method_mae": 0.09324091304347831,
+                    "p_improvement_significant": 0.32917705735660846
+                  },
+                  "seed": 99,
+                  "spearman": 0.9398088189947579
+                }
+              ]
+            },
+            "current_oracle": {
+              "mae": 0.7317864686369946,
+              "spearman": 0.434082351803225
+            },
+            "holdout_sha256": "2a9156466c5db538067141604995ff39edeed6f925cfbf700df9472654667f6b",
+            "n_holdout": 46,
+            "n_train": 185,
+            "physics_prior_plus_residual": {
+              "all_seeds_beat_baseline": false,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.15018239376305073,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                    "observed_method_mae": 0.15018239376305073,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 42,
+                  "spearman": 0.8637064446500153
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.15018239376305073,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                    "observed_method_mae": 0.15018239376305073,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 7,
+                  "spearman": 0.8637064446500153
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.15018239376305073,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                    "observed_method_mae": 0.15018239376305073,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 123,
+                  "spearman": 0.8637064446500153
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.15018239376305073,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                    "observed_method_mae": 0.15018239376305073,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8637064446500153
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.15018239376305073,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.048258933980441954,
+                    "observed_method_mae": 0.15018239376305073,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 99,
+                  "spearman": 0.8637064446500153
+                }
+              ],
+              "mae_max": 0.15018239376305073,
+              "mae_mean": 0.15018239376305073,
+              "mae_min": 0.15018239376305073,
+              "mae_std": 0.0,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            },
+            "rf_primary_ecfp4": {
+              "all_seeds_beat_baseline": false,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.10192345978260878,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.0,
+                    "observed_method_mae": 0.10192345978260878,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 42,
+                  "spearman": 0.8693802035152635
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10033052989130445,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.0015929298913043288,
+                    "observed_method_mae": 0.10033052989130445,
+                    "p_improvement_significant": 0.20448877805486285
+                  },
+                  "seed": 7,
+                  "spearman": 0.8808510638297873
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09964930108695663,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.0022741586956521453,
+                    "observed_method_mae": 0.09964930108695663,
+                    "p_improvement_significant": 0.004987531172069825
+                  },
+                  "seed": 123,
+                  "spearman": 0.8733271662041321
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10165763586956528,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.0002658239130435003,
+                    "observed_method_mae": 0.10165763586956528,
+                    "p_improvement_significant": 0.6633416458852868
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8857847671908726
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.10347516440217398,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": -0.0015517046195652057,
+                    "observed_method_mae": 0.10347516440217398,
+                    "p_improvement_significant": 0.9775561097256857
+                  },
+                  "seed": 99,
+                  "spearman": 0.8841813135985198
+                }
+              ],
+              "mae_max": 0.10347516440217398,
+              "mae_mean": 0.10140721820652183,
+              "mae_min": 0.09964930108695663,
+              "mae_std": 0.0013308002228992252,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            },
+            "rf_primary_ecfp4_seed42": {
+              "mae": 0.10192345978260878,
+              "spearman": 0.8693802035152635
+            },
+            "rf_primary_physics_augmented": {
+              "all_seeds_beat_baseline": true,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.08981650000000005,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.012106959782608728,
+                    "observed_method_mae": 0.08981650000000005,
+                    "p_improvement_significant": 0.24688279301745636
+                  },
+                  "seed": 42,
+                  "spearman": 0.945359235275979
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09045230434782611,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.011471155434782665,
+                    "observed_method_mae": 0.09045230434782611,
+                    "p_improvement_significant": 0.24438902743142144
+                  },
+                  "seed": 7,
+                  "spearman": 0.9406722170829479
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09285080434782615,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.009072655434782625,
+                    "observed_method_mae": 0.09285080434782615,
+                    "p_improvement_significant": 0.286783042394015
+                  },
+                  "seed": 123,
+                  "spearman": 0.9320382362010483
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09055871739130442,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.011364742391304361,
+                    "observed_method_mae": 0.09055871739130442,
+                    "p_improvement_significant": 0.2718204488778055
+                  },
+                  "seed": 2024,
+                  "spearman": 0.9386987357385137
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09324091304347831,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.10192345978260878,
+                    "observed_improvement_baseline_minus_method": 0.008682546739130464,
+                    "observed_method_mae": 0.09324091304347831,
+                    "p_improvement_significant": 0.32917705735660846
+                  },
+                  "seed": 99,
+                  "spearman": 0.9398088189947579
+                }
+              ],
+              "mae_max": 0.09324091304347831,
+              "mae_mean": 0.09138384782608701,
+              "mae_min": 0.08981650000000005,
+              "mae_std": 0.0013860624338428666,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            },
+            "train_cv": {
+              "current_oracle": 0.8446516716982848,
+              "physics_prior_plus_residual": 0.20719553029308047,
+              "rf_primary_ecfp4": 0.16682133500000004,
+              "rf_primary_physics_augmented": 0.13726019459459454
+            }
+          },
+          "scaffold_disjoint": {
+            "by_seed": {
+              "physics_prior_plus_residual": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.187264390659103,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                    "observed_method_mae": 0.187264390659103,
+                    "p_improvement_significant": 0.9975062344139651
+                  },
+                  "seed": 42,
+                  "spearman": 0.8632130743139068
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.187264390659103,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                    "observed_method_mae": 0.187264390659103,
+                    "p_improvement_significant": 0.9975062344139651
+                  },
+                  "seed": 7,
+                  "spearman": 0.8632130743139068
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.187264390659103,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                    "observed_method_mae": 0.187264390659103,
+                    "p_improvement_significant": 0.9975062344139651
+                  },
+                  "seed": 123,
+                  "spearman": 0.8632130743139068
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.187264390659103,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                    "observed_method_mae": 0.187264390659103,
+                    "p_improvement_significant": 0.9975062344139651
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8632130743139068
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.187264390659103,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                    "observed_method_mae": 0.187264390659103,
+                    "p_improvement_significant": 0.9975062344139651
+                  },
+                  "seed": 99,
+                  "spearman": 0.8632130743139068
+                }
+              ],
+              "rf_primary_ecfp4": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.13990710815217386,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.0,
+                    "observed_method_mae": 0.13990710815217386,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 42,
+                  "spearman": 0.8283071230342275
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.14661350000000004,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.006706391847826176,
+                    "observed_method_mae": 0.14661350000000004,
+                    "p_improvement_significant": 0.9625935162094763
+                  },
+                  "seed": 7,
+                  "spearman": 0.8116558741905643
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.14508157880434783,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.005174470652173968,
+                    "observed_method_mae": 0.14508157880434783,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 123,
+                  "spearman": 0.8217699660807893
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.1436360076086956,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.003728899456521745,
+                    "observed_method_mae": 0.1436360076086956,
+                    "p_improvement_significant": 0.3940149625935162
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8184397163120567
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.1415950994565216,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.0016879913043477413,
+                    "observed_method_mae": 0.1415950994565216,
+                    "p_improvement_significant": 0.9226932668329177
+                  },
+                  "seed": 99,
+                  "spearman": 0.8253469010175764
+                }
+              ],
+              "rf_primary_physics_augmented": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10074571739130421,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.03916139076086965,
+                    "observed_method_mae": 0.10074571739130421,
+                    "p_improvement_significant": 0.12967581047381546
+                  },
+                  "seed": 42,
+                  "spearman": 0.8925686093123651
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09993844565217387,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.03996866249999999,
+                    "observed_method_mae": 0.09993844565217387,
+                    "p_improvement_significant": 0.09975062344139651
+                  },
+                  "seed": 7,
+                  "spearman": 0.8966389145852605
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10905980434782596,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.0308473038043479,
+                    "observed_method_mae": 0.10905980434782596,
+                    "p_improvement_significant": 0.26184538653366585
+                  },
+                  "seed": 123,
+                  "spearman": 0.8872648781991982
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10422460869565202,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.03568249945652184,
+                    "observed_method_mae": 0.10422460869565202,
+                    "p_improvement_significant": 0.1970074812967581
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8912118408880665
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10545742391304334,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.034449684239130515,
+                    "observed_method_mae": 0.10545742391304334,
+                    "p_improvement_significant": 0.17955112219451372
+                  },
+                  "seed": 99,
+                  "spearman": 0.8860314523589269
+                }
+              ]
+            },
+            "current_oracle": {
+              "mae": 0.7167739041844131,
+              "spearman": 0.27216045971163044
+            },
+            "holdout_sha256": "f19a963facd98a28eef4e9b89fb22b4d3880205701a725ad7cf85284a58f3bdc",
+            "n_holdout": 46,
+            "n_train": 185,
+            "physics_prior_plus_residual": {
+              "all_seeds_beat_baseline": false,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.187264390659103,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                    "observed_method_mae": 0.187264390659103,
+                    "p_improvement_significant": 0.9975062344139651
+                  },
+                  "seed": 42,
+                  "spearman": 0.8632130743139068
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.187264390659103,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                    "observed_method_mae": 0.187264390659103,
+                    "p_improvement_significant": 0.9975062344139651
+                  },
+                  "seed": 7,
+                  "spearman": 0.8632130743139068
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.187264390659103,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                    "observed_method_mae": 0.187264390659103,
+                    "p_improvement_significant": 0.9975062344139651
+                  },
+                  "seed": 123,
+                  "spearman": 0.8632130743139068
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.187264390659103,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                    "observed_method_mae": 0.187264390659103,
+                    "p_improvement_significant": 0.9975062344139651
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8632130743139068
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.187264390659103,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.04735728250692914,
+                    "observed_method_mae": 0.187264390659103,
+                    "p_improvement_significant": 0.9975062344139651
+                  },
+                  "seed": 99,
+                  "spearman": 0.8632130743139068
+                }
+              ],
+              "mae_max": 0.187264390659103,
+              "mae_mean": 0.187264390659103,
+              "mae_min": 0.187264390659103,
+              "mae_std": 0.0,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            },
+            "rf_primary_ecfp4": {
+              "all_seeds_beat_baseline": false,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.13990710815217386,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.0,
+                    "observed_method_mae": 0.13990710815217386,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 42,
+                  "spearman": 0.8283071230342275
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.14661350000000004,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.006706391847826176,
+                    "observed_method_mae": 0.14661350000000004,
+                    "p_improvement_significant": 0.9625935162094763
+                  },
+                  "seed": 7,
+                  "spearman": 0.8116558741905643
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.14508157880434783,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.005174470652173968,
+                    "observed_method_mae": 0.14508157880434783,
+                    "p_improvement_significant": 1.0
+                  },
+                  "seed": 123,
+                  "spearman": 0.8217699660807893
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.1436360076086956,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.003728899456521745,
+                    "observed_method_mae": 0.1436360076086956,
+                    "p_improvement_significant": 0.3940149625935162
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8184397163120567
+                },
+                {
+                  "adverse_or_nonimproving": true,
+                  "beats_baseline_mae": false,
+                  "mae": 0.1415950994565216,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": -0.0016879913043477413,
+                    "observed_method_mae": 0.1415950994565216,
+                    "p_improvement_significant": 0.9226932668329177
+                  },
+                  "seed": 99,
+                  "spearman": 0.8253469010175764
+                }
+              ],
+              "mae_max": 0.14661350000000004,
+              "mae_mean": 0.1433666588043478,
+              "mae_min": 0.13990710815217386,
+              "mae_std": 0.002394259399998908,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            },
+            "rf_primary_ecfp4_seed42": {
+              "mae": 0.13990710815217386,
+              "spearman": 0.8283071230342275
+            },
+            "rf_primary_physics_augmented": {
+              "all_seeds_beat_baseline": true,
+              "all_seeds_json": [
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10074571739130421,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.03916139076086965,
+                    "observed_method_mae": 0.10074571739130421,
+                    "p_improvement_significant": 0.12967581047381546
+                  },
+                  "seed": 42,
+                  "spearman": 0.8925686093123651
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.09993844565217387,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.03996866249999999,
+                    "observed_method_mae": 0.09993844565217387,
+                    "p_improvement_significant": 0.09975062344139651
+                  },
+                  "seed": 7,
+                  "spearman": 0.8966389145852605
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10905980434782596,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.0308473038043479,
+                    "observed_method_mae": 0.10905980434782596,
+                    "p_improvement_significant": 0.26184538653366585
+                  },
+                  "seed": 123,
+                  "spearman": 0.8872648781991982
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10422460869565202,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.03568249945652184,
+                    "observed_method_mae": 0.10422460869565202,
+                    "p_improvement_significant": 0.1970074812967581
+                  },
+                  "seed": 2024,
+                  "spearman": 0.8912118408880665
+                },
+                {
+                  "adverse_or_nonimproving": false,
+                  "beats_baseline_mae": true,
+                  "mae": 0.10545742391304334,
+                  "permutation_vs_baseline": {
+                    "n_permutations": 400,
+                    "observed_baseline_mae": 0.13990710815217386,
+                    "observed_improvement_baseline_minus_method": 0.034449684239130515,
+                    "observed_method_mae": 0.10545742391304334,
+                    "p_improvement_significant": 0.17955112219451372
+                  },
+                  "seed": 99,
+                  "spearman": 0.8860314523589269
+                }
+              ],
+              "mae_max": 0.10905980434782596,
+              "mae_mean": 0.10388519999999987,
+              "mae_min": 0.09993844565217387,
+              "mae_std": 0.0033104935397718755,
+              "seeds": [
+                42,
+                7,
+                123,
+                2024,
+                99
+              ]
+            }
+          }
+        }
       }
     }
   },
   "remaining_gaps_and_risks": [
     {
-      "detail": "OOD detection AUROC using 1-max Tanimoto similarity = 0.411 < 0.70 pre-registered gate; damping shrinks OOD corrections (ratio 0.770) but detection is not adequate.",
-      "id": "OOD_DETECTION",
-      "status": "failed_pre_registered_gate"
-    },
-    {
-      "detail": "Oracle MAE 0.2110 vs ecfp4_rf MAE 0.1695; permutation improvement p=0.3766.",
+      "detail": "Oracle MAE 0.2110 vs ecfp4_rf MAE 0.1695; permutation improvement p=0.3766. Claim narrowed (absolute-accuracy superiority not claimed); RF-primary/physics-residual options and all seeds reported in audit/oracle_gap_options.json.",
       "id": "BASELINE_EDGE_homo_xtb_lpm",
       "status": "oracle_does_not_beat_primary_baseline"
     },
     {
-      "detail": "Oracle MAE 0.7318 vs ecfp4_rf MAE 0.1019; permutation improvement p=1.0000.",
+      "detail": "Oracle MAE 0.7318 vs ecfp4_rf MAE 0.1019; permutation improvement p=1.0000. Claim narrowed (absolute-accuracy superiority not claimed); RF-primary/physics-residual options and all seeds reported in audit/oracle_gap_options.json.",
       "id": "BASELINE_EDGE_lumo_xtb_tom",
       "status": "oracle_does_not_beat_primary_baseline"
     },

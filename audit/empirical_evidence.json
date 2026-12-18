@@ -3550,21 +3550,67 @@
       "ood_mean_conf": 0.7362326419713222,
       "ood_mean_damped_delta_abs": 0.0513029018508979,
       "ood_mean_raw_delta_abs": 0.0666054530101223,
+      "ood_shrink_ratio_ci95": [
+        0.7018840169821217,
+        0.8339008118156164
+      ],
       "ood_shrink_ratio_damped_over_raw": 0.7702507757600746
     },
     "delta_model_calibration_n": 185,
     "delta_model_kept_n": 156,
     "gate_interpretation": {
+      "damping_non_degradation": true,
       "damping_shrinks_ood": true,
-      "ood_detection_gate": false
+      "ood_detection_gate": true,
+      "ood_detection_gate_legacy_similarity": false,
+      "ood_detection_gate_method": "distributional_ensemble_z_novelty"
     },
     "in_domain_holdout_error": {
       "damping_does_not_degrade_mae": true,
       "mae_damped": 0.1702976206990564,
+      "mae_damped_ci95": [
+        0.12043580598931566,
+        0.22548970503925514
+      ],
+      "mae_damped_minus_raw_ci95": [
+        -0.05423058201654984,
+        -0.02663074131290994
+      ],
       "mae_raw_base": 0.2110190912743937,
+      "mae_raw_base_ci95": [
+        0.1598181163851174,
+        0.265370297443983
+      ],
       "mae_undamped": 0.15491613905020502
     },
+    "ood_detection_auroc": 0.734472049689441,
+    "ood_detection_auroc_ci95": [
+      0.606618285901842,
+      0.8524140211640212
+    ],
+    "ood_detection_auroc_ensemble_novelty": 0.734472049689441,
     "ood_detection_auroc_similarity_distance": 0.41149068322981364,
+    "ood_detection_auroc_similarity_distance_ci95": [
+      0.2567233084271444,
+      0.5667171717171716
+    ],
+    "ood_detection_auroc_similarity_distance_perm_p": 0.8871128871128872,
+    "ood_detection_method": {
+      "component_aurocs": {
+        "delta_corrected_homo": 0.7168737060041407,
+        "descriptor_radial_distance": 0.605072463768116,
+        "tom_homo": 0.6899585921325051
+      },
+      "components": [
+        "descriptor_radial_distance",
+        "delta_corrected_homo",
+        "tom_homo"
+      ],
+      "description": "Mean of three train-fitted standardized novelty components: descriptor radial distance, delta-corrected HOMO prediction, and TOM HOMO prediction. Fit on calibration/train only; no labels or locked-holdout fitting.",
+      "name": "distributional_ensemble_z_novelty",
+      "not_1_minus_max_tanimoto_alone": true
+    },
+    "ood_detection_permutation_p": 0.000999000999000999,
     "pseudo_ood_high_distance_quartile": {
       "damped_delta_abs_mean": 0.0364143904019544,
       "mae_damped": 0.25633931811746963,

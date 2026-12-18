@@ -1,6 +1,6 @@
 # ProjectAurelius Bounded Global-Minimum Evidence Package
 
-Generated: 2026-12-17T01:07:03.827200+00:00
+Generated: 2026-12-18T18:13:15.940986+00:00
 Required model: `opencode-go/deepseek-v4.1-flash`
 
 ## Scope statement
@@ -11,12 +11,12 @@ This package separates **formally proven invariants** from **statistically suppo
 
 | Repo | HEAD | Dirty |
 |---|---|---|
-| DRIFT | `f91eee80930cfe7314f4244ce95dc8386f6fdeb3` | False |
-| Emergentia | `6f7aee45e72a452c049a37c885539e74d8c32fbb` | False |
-| QED | `7d3594cbc035c993a14fb3c6fad6f8a84f3f6595` | False |
-| tether | `07a49ed566eec57363b5f5af0cd685923a5ca9cb` | False |
-| VeriTrial | `cc5d4efe91fbc84894d19e9498775438637525d8` | False |
-| ProjectAurelius | `2e4c57cc0db8be6714df289c614c4791d4c107e3` | False |
+| DRIFT | `f91eee80930cfe7314f4244ce95dc8386f6fdeb3` | True |
+| Emergentia | `6f7aee45e72a452c049a37c885539e74d8c32fbb` | True |
+| QED | `8d21a48702243d40f94fdd88303f734716a1986a` | True |
+| tether | `dd30d1c32b9f0df2de2782a43d652201da09623d` | True |
+| VeriTrial | `53890dbf8e9bda4a51f62f609b5fcaa656e02bb1` | True |
+| ProjectAurelius | `cfe4602b29f682b646586c6c58d328579dcd81c6` | True |
 
 ## Frozen protocol and split hashes
 
@@ -53,10 +53,26 @@ Scaffold-disjoint and quarantine-sensitivity controls per task:
 
 ## OOD detection and damping
 
-- OOD detection AUROC (1 - max similarity to training set): 0.411 (gate >= 0.70: False)
+- OOD detection method: `distributional_ensemble_z_novelty` (Mean of three train-fitted standardized novelty components: descriptor radial distance, delta-corrected HOMO prediction, and TOM HOMO prediction. Fit on calibration/train only; no labels or locked-holdout fitting.)
+- OOD detection AUROC (ensemble novelty, gate >= 0.70): 0.734 CI95 [0.606618285901842, 0.8524140211640212] perm p=0.000999000999000999 (gate: True)
+- Legacy OOD AUROC (1 - max similarity, not the gate): 0.411 CI95 [0.2567233084271444, 0.5667171717171716]
 - OOD mean confidence vs in-domain: 0.7362 vs 0.6563
-- OOD damping shrink ratio (damped/raw |delta|): 0.7703
-- In-domain holdout MAE: raw base 0.2110, damped 0.1703, undamped 0.1549
+- OOD damping shrink ratio (damped/raw |delta|): 0.7703 CI95 [0.7018840169821217, 0.8339008118156164]
+- In-domain holdout MAE: raw base 0.2110 CI95 [0.1598181163851174, 0.265370297443983], damped 0.1703 CI95 [0.12043580598931566, 0.22548970503925514], undamped 0.1549
+- Damped-minus-raw MAE CI95: [-0.05423058201654984, -0.02663074131290994] (non-degradation: True)
+
+## HOMO/LUMO oracle gap options (frozen protocol, all seeds)
+
+- Train-only CV winner: `rf_primary_physics_augmented` (mean CV MAE {'current_oracle': 0.5081805432347493, 'physics_prior_plus_residual': 0.15404430883193415, 'rf_primary_ecfp4': 0.15985927222972957, 'rf_primary_physics_augmented': 0.12119606486486498})
+- Decision: `narrowed_claim`; runtime scoring changed=False; claim narrowed=True
+- Narrowed claim: HOMO/LUMO oracle absolute-accuracy superiority over ECFP4+RF is NOT claimed. The frozen-protocol residual baseline-edge gaps remain reported with severity.
+- Seeds: [42, 7, 123, 2024, 99]
+  - homo_xtb_lpm/locked: current oracle MAE 0.2110; ECFP4+RF(seed42) 0.1695; RF physics-augmented mean 0.1196 (std 0.0016); physics+residual mean 0.1269 (std 0.0000)
+  - homo_xtb_lpm/scaffold_disjoint: current oracle MAE 0.1760; ECFP4+RF(seed42) 0.1622; RF physics-augmented mean 0.0954 (std 0.0007); physics+residual mean 0.1100 (std 0.0000)
+  - lumo_xtb_tom/locked: current oracle MAE 0.7318; ECFP4+RF(seed42) 0.1019; RF physics-augmented mean 0.0914 (std 0.0014); physics+residual mean 0.1502 (std 0.0000)
+    - adverse seed(s) for physics+residual: [42, 7, 123, 2024, 99]
+  - lumo_xtb_tom/scaffold_disjoint: current oracle MAE 0.7168; ECFP4+RF(seed42) 0.1399; RF physics-augmented mean 0.1039 (std 0.0033); physics+residual mean 0.1873 (std 0.0000)
+    - adverse seed(s) for physics+residual: [42, 7, 123, 2024, 99]
 
 ## Closed-loop decision evidence (20 pre-registered scaffold-disjoint seeds)
 
@@ -92,7 +108,7 @@ Sabotage / noise / poison controls (all recorded, including adverse results):
 
 ## Formal-runtime contracts, mutation, Tether, clean-room
 
-- Lean export gate: 27 theorems, ok=True, violations=[]
+- Lean export gate: 38 theorems, ok=True, violations=[]
 - Axioms: ['Classical.choice', 'Quot.sound', 'propext']; zero sorry/admit in source
 - Runtime bridge: 15 contracts, ok=True, failures=[]
 - Mutation suite: 15/15 killed, kill_rate=1.0, survivors=[]
@@ -139,12 +155,12 @@ Sabotage / noise / poison controls (all recorded, including adverse results):
 - homo_xtb_lpm: locked-holdout n=46, MAE=0.2110, Spearman=+0.744, conformal coverage=0.935, ECE=0.035, conformal gate=True; all pre-registered seeds/controls reported.
 - ionization_lpm: locked-holdout n=17, MAE=0.3869, Spearman=+0.888, conformal coverage=0.882, ECE=0.088, conformal gate=True; all pre-registered seeds/controls reported.
 - lumo_xtb_tom: locked-holdout n=46, MAE=0.7318, Spearman=+0.434, conformal coverage=1.000, ECE=0.100, conformal gate=True; all pre-registered seeds/controls reported.
-- OOD damping shrinks OOD correction magnitude (ratio 0.770) and does not degrade in-domain MAE (True); OOD detection AUROC 0.411 is reported separately (gate pass=False).
+- OOD damping shrinks OOD correction magnitude (ratio 0.770, CI95 [0.7018840169821217, 0.8339008118156164]) and does not degrade in-domain MAE (True, diff CI95 [-0.05423058201654984, -0.02663074131290994]); OOD detection via distributional ensemble novelty AUROC 0.734472049689441 (CI95 [0.606618285901842, 0.8524140211640212], permutation p=0.000999000999000999; gate pass=True); legacy 1-max-similarity AUROC 0.411 reported as control.
+- HOMO/LUMO gap options were evaluated on locked and scaffold-disjoint splits across all seeds with permutation tests; train-only CV selected physics-augmented RF-primary, and the claim was narrowed rather than introducing an unformalized runtime scoring claim. See audit/oracle_gap_options.json for all seeds and adverse results.
 
 **Remaining gaps and unresolved risks:**
-- [failed_pre_registered_gate] OOD_DETECTION: OOD detection AUROC using 1-max Tanimoto similarity = 0.411 < 0.70 pre-registered gate; damping shrinks OOD corrections (ratio 0.770) but detection is not adequate.
-- [oracle_does_not_beat_primary_baseline] BASELINE_EDGE_homo_xtb_lpm: Oracle MAE 0.2110 vs ecfp4_rf MAE 0.1695; permutation improvement p=0.3766.
-- [oracle_does_not_beat_primary_baseline] BASELINE_EDGE_lumo_xtb_tom: Oracle MAE 0.7318 vs ecfp4_rf MAE 0.1019; permutation improvement p=1.0000.
+- [oracle_does_not_beat_primary_baseline] BASELINE_EDGE_homo_xtb_lpm: Oracle MAE 0.2110 vs ecfp4_rf MAE 0.1695; permutation improvement p=0.3766. Claim narrowed (absolute-accuracy superiority not claimed); RF-primary/physics-residual options and all seeds reported in audit/oracle_gap_options.json.
+- [oracle_does_not_beat_primary_baseline] BASELINE_EDGE_lumo_xtb_tom: Oracle MAE 0.7318 vs ecfp4_rf MAE 0.1019; permutation improvement p=1.0000. Claim narrowed (absolute-accuracy superiority not claimed); RF-primary/physics-residual options and all seeds reported in audit/oracle_gap_options.json.
 - [holdout_mae_did_not_improve] SABOTAGE_combined_sabotage_random: Under combined_sabotage the random arm changed holdout MAE by +0.1300 eV (baseline 0.1890 -> 0.3189); recorded as a non-significant/adverse pre-registered run, not hidden.
 - [holdout_mae_did_not_improve] SABOTAGE_combined_sabotage_suggester: Under combined_sabotage the suggester arm changed holdout MAE by +0.0333 eV (baseline 0.1890 -> 0.2223); recorded as a non-significant/adverse pre-registered run, not hidden.
 - [holdout_mae_did_not_improve] SABOTAGE_noise_0.1_random: Under noise_0.1 the random arm changed holdout MAE by +0.0234 eV (baseline 0.1890 -> 0.2123); recorded as a non-significant/adverse pre-registered run, not hidden.

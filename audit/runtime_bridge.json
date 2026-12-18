@@ -36,7 +36,7 @@
       "tol": 1e-12
     },
     "eaSol": {
-      "boundary": 3,
+      "boundary": 6,
       "ok": true,
       "priority": "P0",
       "randomized": 25,
@@ -44,22 +44,22 @@
     },
     "lean_exact_probe": {
       "compiled": true,
-      "examples": 12,
+      "examples": 20,
       "ok": true
     },
     "mixScore": {
-      "boundary": 2,
+      "boundary": 6,
+      "ok": true,
+      "priority": "P0",
+      "randomized": 60,
+      "tol": 1e-09
+    },
+    "novelScore": {
+      "boundary": 6,
       "ok": true,
       "priority": "P0",
       "randomized": 40,
-      "tol": "bounds"
-    },
-    "novelScore": {
-      "boundary": 2,
-      "ok": true,
-      "priority": "P0",
-      "randomized": 30,
-      "tol": "exact"
+      "tol": 1e-12
     },
     "oodClamp": {
       "boundary": 8,
@@ -79,7 +79,7 @@
     "scoreW": {
       "ok": true,
       "priority": "P0",
-      "randomized": 45,
+      "randomized": 55,
       "tol": 1e-09,
       "weights": 7
     },
@@ -100,7 +100,7 @@
     "wTotal": {
       "ok": true,
       "priority": "P0",
-      "randomized": 20,
+      "randomized": 30,
       "sum": 1.0,
       "weights": 7
     },

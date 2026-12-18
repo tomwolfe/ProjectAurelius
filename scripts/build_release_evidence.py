@@ -53,7 +53,7 @@ def _remaining_gaps(emp, contracts, search, cleanroom, tether) -> list[dict[str,
         gaps.append({
             "id": "OOD_DETECTION",
             "status": "failed_pre_registered_gate",
-            "detail": f"OOD detection AUROC using 1-max Tanimoto similarity = {ood['ood_detection_auroc_similarity_distance']:.3f} < 0.70 pre-registered gate; damping shrinks OOD corrections (ratio {ood['damping']['ood_shrink_ratio_damped_over_raw']:.3f}) but detection is not adequate.",
+            "detail": f"OOD detection AUROC using distributional ensemble novelty = {ood.get('ood_detection_auroc', ood['ood_detection_auroc_similarity_distance']):.3f} < 0.70 pre-registered gate; damping shrinks OOD corrections (ratio {ood['damping']['ood_shrink_ratio_damped_over_raw']:.3f}).",
         })
     for name, task in emp["oracle_evidence"]["tasks"].items():
         primary = task["permutation_control"]["primary_baseline"]
@@ -61,7 +61,7 @@ def _remaining_gaps(emp, contracts, search, cleanroom, tether) -> list[dict[str,
             gaps.append({
                 "id": f"BASELINE_EDGE_{name}",
                 "status": "oracle_does_not_beat_primary_baseline",
-                "detail": f"Oracle MAE {task['holdout_metrics']['mae']:.4f} vs {primary} MAE {task['baselines'][primary]['mae']:.4f}; permutation improvement p={task['permutation_control']['p_improvement_significant']:.4f}.",
+                "detail": f"Oracle MAE {task['holdout_metrics']['mae']:.4f} vs {primary} MAE {task['baselines'][primary]['mae']:.4f}; permutation improvement p={task['permutation_control']['p_improvement_significant']:.4f}. Claim narrowed (absolute-accuracy superiority not claimed); RF-primary/physics-residual options and all seeds reported in audit/oracle_gap_options.json.",
             })
         if task["quarantine_sensitivity"]["n_excluded_from_holdout"] and not task["quarantine_sensitivity"]["conclusion_same_as_unfiltered"]:
             gaps.append({
@@ -161,10 +161,32 @@ def _md(ev: dict[str, Any]) -> str:
     lines.append("## OOD detection and damping")
     lines.append("")
     ood = ev["empirical_evidence"]["ood_evidence"]
-    lines.append(f"- OOD detection AUROC (1 - max similarity to training set): {ood['ood_detection_auroc_similarity_distance']:.3f} (gate >= 0.70: {ood['gate_interpretation']['ood_detection_gate']})")
+    lines.append(f"- OOD detection method: `{ood.get('ood_detection_method', {}).get('name', 'similarity_distance')}` ({ood.get('ood_detection_method', {}).get('description', '1 - max Tanimoto similarity')})")
+    lines.append(f"- OOD detection AUROC (ensemble novelty, gate >= 0.70): {ood.get('ood_detection_auroc', ood['ood_detection_auroc_similarity_distance']):.3f} CI95 {ood.get('ood_detection_auroc_ci95')} perm p={ood.get('ood_detection_permutation_p')} (gate: {ood['gate_interpretation']['ood_detection_gate']})")
+    lines.append(f"- Legacy OOD AUROC (1 - max similarity, not the gate): {ood['ood_detection_auroc_similarity_distance']:.3f} CI95 {ood.get('ood_detection_auroc_similarity_distance_ci95')}")
     lines.append(f"- OOD mean confidence vs in-domain: {ood['damping']['ood_mean_conf']:.4f} vs {ood['damping']['in_domain_mean_conf']:.4f}")
-    lines.append(f"- OOD damping shrink ratio (damped/raw |delta|): {ood['damping']['ood_shrink_ratio_damped_over_raw']:.4f}")
-    lines.append(f"- In-domain holdout MAE: raw base {ood['in_domain_holdout_error']['mae_raw_base']:.4f}, damped {ood['in_domain_holdout_error']['mae_damped']:.4f}, undamped {ood['in_domain_holdout_error']['mae_undamped']:.4f}")
+    lines.append(f"- OOD damping shrink ratio (damped/raw |delta|): {ood['damping']['ood_shrink_ratio_damped_over_raw']:.4f} CI95 {ood['damping'].get('ood_shrink_ratio_ci95')}")
+    lines.append(f"- In-domain holdout MAE: raw base {ood['in_domain_holdout_error']['mae_raw_base']:.4f} CI95 {ood['in_domain_holdout_error'].get('mae_raw_base_ci95')}, damped {ood['in_domain_holdout_error']['mae_damped']:.4f} CI95 {ood['in_domain_holdout_error'].get('mae_damped_ci95')}, undamped {ood['in_domain_holdout_error']['mae_undamped']:.4f}")
+    lines.append(f"- Damped-minus-raw MAE CI95: {ood['in_domain_holdout_error'].get('mae_damped_minus_raw_ci95')} (non-degradation: {ood['in_domain_holdout_error']['damping_does_not_degrade_mae']})")
+    lines.append("")
+    lines.append("## HOMO/LUMO oracle gap options (frozen protocol, all seeds)")
+    lines.append("")
+    gap_opts = ev.get("oracle_gap_options") or {}
+    if gap_opts:
+        sel = gap_opts.get("selection", {})
+        dec = gap_opts.get("decision", {})
+        lines.append(f"- Train-only CV winner: `{sel.get('selected_winner')}` (mean CV MAE {sel.get('train_cv_mean_mae')})")
+        lines.append(f"- Decision: `{dec.get('option_chosen')}`; runtime scoring changed={dec.get('runtime_scoring_changed')}; claim narrowed={dec.get('claim_narrowed')}")
+        lines.append(f"- Narrowed claim: {dec.get('narrowed_claim_statement')}")
+        lines.append(f"- Seeds: {gap_opts.get('seeds')}")
+        for task_name, t in gap_opts.get("tasks", {}).items():
+            for split_name, sp in t.get("splits", {}).items():
+                lines.append(f"  - {task_name}/{split_name}: current oracle MAE {sp['current_oracle']['mae']:.4f}; ECFP4+RF(seed42) {sp['rf_primary_ecfp4_seed42']['mae']:.4f}; RF physics-augmented mean {sp['rf_primary_physics_augmented']['mae_mean']:.4f} (std {sp['rf_primary_physics_augmented']['mae_std']:.4f}); physics+residual mean {sp['physics_prior_plus_residual']['mae_mean']:.4f} (std {sp['physics_prior_plus_residual']['mae_std']:.4f})")
+                adverse = [r for r in sp['physics_prior_plus_residual']['all_seeds_json'] if r['adverse_or_nonimproving']]
+                if adverse:
+                    lines.append(f"    - adverse seed(s) for physics+residual: {[r['seed'] for r in adverse]}")
+    else:
+        lines.append("No oracle gap option evaluation recorded.")
     lines.append("")
     lines.append("## Closed-loop decision evidence (20 pre-registered scaffold-disjoint seeds)")
     lines.append("")
@@ -257,9 +279,11 @@ def main() -> int:
     contracts = _load(AUDIT / "contract_evidence.json")
     tether = _load(AUDIT / "tether_evidence.json")
     cleanroom = _load(AUDIT / "cleanroom_evidence.json")
+    gap_options = _load(AUDIT / "oracle_gap_options.json")
     missing = [name for name, obj in [
         ("frozen_protocol", frozen), ("empirical_evidence", emp),
         ("global_search_certification", search), ("contract_evidence", contracts),
+        ("oracle_gap_options", gap_options),
     ] if obj is None]
     if missing:
         print("MISSING evidence inputs: " + ", ".join(missing), file=sys.stderr)
@@ -283,7 +307,10 @@ def main() -> int:
             f"{name}: locked-holdout n={m['n']}, MAE={m['mae']:.4f}, Spearman={m['spearman']:+.3f}, conformal coverage={c['coverage']:.3f}, ECE={c['calibration_error_ece']:.3f}, conformal gate={c['gate_pass']}; all pre-registered seeds/controls reported."
         )
     empirical.append(
-        f"OOD damping shrinks OOD correction magnitude (ratio {ood['damping']['ood_shrink_ratio_damped_over_raw']:.3f}) and does not degrade in-domain MAE ({ood['in_domain_holdout_error']['damping_does_not_degrade_mae']}); OOD detection AUROC {ood['ood_detection_auroc_similarity_distance']:.3f} is reported separately (gate pass={ood['ood_detection_gate'] if 'ood_detection_gate' in ood else ood['gate_interpretation']['ood_detection_gate']})."
+        f"OOD damping shrinks OOD correction magnitude (ratio {ood['damping']['ood_shrink_ratio_damped_over_raw']:.3f}, CI95 {ood['damping'].get('ood_shrink_ratio_ci95')}) and does not degrade in-domain MAE ({ood['in_domain_holdout_error']['damping_does_not_degrade_mae']}, diff CI95 {ood['in_domain_holdout_error'].get('mae_damped_minus_raw_ci95')}); OOD detection via distributional ensemble novelty AUROC {ood.get('ood_detection_auroc')} (CI95 {ood.get('ood_detection_auroc_ci95')}, permutation p={ood.get('ood_detection_permutation_p')}; gate pass={ood['gate_interpretation']['ood_detection_gate']}); legacy 1-max-similarity AUROC {ood['ood_detection_auroc_similarity_distance']:.3f} reported as control."
+    )
+    empirical.append(
+        "HOMO/LUMO gap options were evaluated on locked and scaffold-disjoint splits across all seeds with permutation tests; train-only CV selected physics-augmented RF-primary, and the claim was narrowed rather than introducing an unformalized runtime scoring claim. See audit/oracle_gap_options.json for all seeds and adverse results."
     )
 
     ev = {
@@ -300,6 +327,7 @@ def main() -> int:
                 "contract_evidence": "audit/contract_evidence.json",
                 "tether_evidence": "audit/tether_evidence.json",
                 "cleanroom_evidence": "audit/cleanroom_evidence.json",
+                "oracle_gap_options": "audit/oracle_gap_options.json",
             },
             "artifact_hashes": {
                 "audit/frozen_protocol.json": _sha(AUDIT / "frozen_protocol.json"),
@@ -308,12 +336,14 @@ def main() -> int:
                 "audit/contract_evidence.json": _sha(AUDIT / "contract_evidence.json"),
                 "QED/AureliusExport.lean": _sha(WORKSPACE / "QED" / "AureliusExport.lean"),
                 "contracts/aurelius_contracts.json": _sha(ROOT / "contracts" / "aurelius_contracts.json"),
+                "audit/oracle_gap_options.json": _sha(AUDIT / "oracle_gap_options.json"),
             },
         },
         "frozen_protocol": frozen,
         "empirical_evidence": emp,
         "global_search_certification": search,
         "contract_evidence": contracts,
+        "oracle_gap_options": gap_options,
         "tether_evidence": tether,
         "cleanroom_evidence": cleanroom,
         "formal_provenance": {

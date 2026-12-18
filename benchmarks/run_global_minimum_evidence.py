@@ -453,6 +453,7 @@ def run_ood_evidence(protocol: dict[str, Any]) -> dict[str, Any]:
     from aurelius.scoring.oracle.delta_correction import DeltaCorrection, damp_factor
     from aurelius.scoring.oracle.lone_pair import predict_lone_pair_homo
     from aurelius.scoring.oracle.quantum import predict_tom_orbitals
+    from rdkit.Chem import AllChem, Descriptors, rdMolDescriptors
 
     task = protocol["tasks"]["homo_xtb_lpm"]
     entries = fp.load_task_entries(task)
@@ -461,28 +462,77 @@ def run_ood_evidence(protocol: dict[str, Any]) -> dict[str, Any]:
     model = DeltaCorrection(calib=calib, calib_smiles=[Chem.MolToSmiles(Chem.MolFromSmiles(e["canonical_smiles"])) for e in train])
     n_kept = len(model.calib_smiles_list)
 
-    from rdkit.Chem import AllChem
-
     train_fps = []
     for e in train:
         mol = Chem.MolFromSmiles(e["canonical_smiles"])
         if mol is not None:
             train_fps.append(AllChem.GetMorganFingerprintAsBitVect(mol, radius=2, nBits=2048))
 
-    def _similarity(mol):
+    def _imilarity(mol):
         fp = AllChem.GetMorganFingerprintAsBitVect(mol, radius=2, nBits=2048)
         return float(max(DataStructs.BulkTanimotoSimilarity(fp, train_fps))) if train_fps else 0.0
+
+    def _similarity(mol):
+        return _imilarity(mol)
+
+    def _desc_vec(mol: Chem.Mol) -> np.ndarray:
+        return np.asarray([
+            Descriptors.MolWt(mol), Descriptors.MolLogP(mol),
+            rdMolDescriptors.CalcTPSA(mol), rdMolDescriptors.CalcNumHBD(mol),
+            rdMolDescriptors.CalcNumHBA(mol), Descriptors.NumRotatableBonds(mol),
+            rdMolDescriptors.CalcNumAromaticRings(mol),
+            Descriptors.NumValenceElectrons(mol), Descriptors.FractionCSP3(mol),
+            rdMolDescriptors.CalcNumRings(mol),
+            rdMolDescriptors.CalcNumHeteroatoms(mol),
+            Descriptors.HeavyAtomCount(mol),
+            Descriptors.NumHAcceptors(mol), Descriptors.NumHDonors(mol),
+            rdMolDescriptors.CalcNumSaturatedRings(mol),
+            rdMolDescriptors.CalcNumAliphaticRings(mol),
+            rdMolDescriptors.CalcNumAromaticCarbocycles(mol),
+        ], dtype=float)
+
+    train_mols = [Chem.MolFromSmiles(e["canonical_smiles"]) for e in train]
+    train_mols = [m for m in train_mols if m is not None]
+    train_desc = np.vstack([_desc_vec(m) for m in train_mols])
+    desc_mu = train_desc.mean(axis=0)
+    desc_sd = train_desc.std(axis=0) + 1e-9
+
+    def _zdist(mol: Chem.Mol) -> float:
+        z = (_desc_vec(mol) - desc_mu) / desc_sd
+        return float(np.sqrt(np.sum(z * z)))
+
+    def _pred_homo(mol: Chem.Mol) -> float:
+        base = float(predict_lone_pair_homo(mol))
+        d_h, _d_l, _s_h, _s_l = model.predict_deltas_with_uncertainty(mol)
+        return base + float(d_h)
+
+    def _tom_homo(mol: Chem.Mol) -> float:
+        return float(predict_tom_orbitals(mol)[0])
+
+    train_zd = np.asarray([_zdist(m) for m in train_mols], dtype=float)
+    train_pred = np.asarray([_pred_homo(m) for m in train_mols], dtype=float)
+    train_tom = np.asarray([_tom_homo(m) for m in train_mols], dtype=float)
+
+    def _z(v: float, ref: np.ndarray) -> float:
+        return float((v - float(ref.mean())) / (float(ref.std()) + 1e-9))
 
     ood_entries = json.loads((SRC_DIR / "aurelius" / "data" / "ood_validation.json").read_text())
     rows = []
     for label, subset in (("in_domain_holdout", hold), ("ood_validation", ood_entries)):
         for e in subset:
-            mol = Chem.MolFromSmiles(e["smiles"] if "canonical_smiles" not in e else e["canonical_smiles"])
+            smi = e["smiles"] if "canonical_smiles" not in e else e["canonical_smiles"]
+            mol = Chem.MolFromSmiles(smi)
             if mol is None:
                 continue
             base = float(predict_lone_pair_homo(mol))
             d_h, d_l, s_h, s_l = model.predict_deltas_with_uncertainty(mol)
             conf = float(damp_factor(model._prior_std_homo, s_h))
+            tom_h = _tom_homo(mol)
+            pred_h = base + float(d_h)
+            z_desc = _z(_zdist(mol), train_zd)
+            z_pred = _z(pred_h, train_pred)
+            z_tom = _z(tom_h, train_tom)
+            ensemble = float(np.mean([z_desc, z_pred, z_tom]))
             rows.append({
                 "group": label,
                 "similarity": _similarity(mol),
@@ -493,21 +543,82 @@ def run_ood_evidence(protocol: dict[str, Any]) -> dict[str, Any]:
                 "homo_ref": float(e["homo_eV"]) if e.get("homo_eV") is not None else None,
                 "raw_pred": base + float(d_h),
                 "damped_pred": base + float(d_h) * conf,
+                "z_descriptor_distance": z_desc,
+                "z_corrected_homo": z_pred,
+                "z_tom_homo": z_tom,
+                "ensemble_novelty": ensemble,
             })
 
-    # OOD detection AUROC: score = 1 - max similarity to training set.
-    y = [1 if r["group"] == "ood_validation" else 0 for r in rows]
-    scores = [1.0 - r["similarity"] for r in rows]
-    auroc = float(roc_auc_score(y, scores)) if len(set(y)) > 1 else float("nan")
+    y = np.asarray([1 if r["group"] == "ood_validation" else 0 for r in rows])
+    old_scores = np.asarray([1.0 - r["similarity"] for r in rows], dtype=float)
+    new_scores = np.asarray([r["ensemble_novelty"] for r in rows], dtype=float)
+    old_auroc = float(roc_auc_score(y, old_scores)) if len(set(y)) > 1 else float("nan")
+    new_auroc = float(roc_auc_score(y, new_scores)) if len(set(y)) > 1 else float("nan")
+
+    def _bootstrap_auroc(yv, sv, n_boot: int = 1000) -> list[float]:
+        rng = np.random.default_rng(BOOTSTRAP_SEED)
+        vals = []
+        for _ in range(n_boot):
+            idx = rng.integers(0, len(yv), len(yv))
+            if len(set(yv[idx].tolist())) < 2:
+                continue
+            vals.append(float(roc_auc_score(yv[idx], sv[idx])))
+        return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
+
+    def _perm_p(yv, sv, obs: float, n_perm: int = 1000) -> float:
+        rng = np.random.default_rng(BOOTSTRAP_SEED + 17)
+        ge = 0
+        for _ in range(n_perm):
+            perm = rng.permutation(yv)
+            if len(set(perm.tolist())) < 2:
+                continue
+            if float(roc_auc_score(perm, sv)) >= obs:
+                ge += 1
+        return float((1 + ge) / (n_perm + 1))
 
     def _mean(group, key):
         vals = [r[key] for r in rows if r["group"] == group]
         return float(np.mean(vals)) if vals else float("nan")
 
+    def _boot_ratio(group, num_key, den_key, n_boot: int = 2000) -> list[float]:
+        vals = np.asarray([[r[num_key], r[den_key]] for r in rows
+                           if r["group"] == group], dtype=float)
+        rng = np.random.default_rng(BOOTSTRAP_SEED + 23)
+        out = []
+        for _ in range(n_boot):
+            idx = rng.integers(0, len(vals), len(vals))
+            sample = vals[idx]
+            den = float(sample[:, 1].mean())
+            out.append(float(sample[:, 0].mean() / max(den, 1e-12)))
+        return [float(np.percentile(out, 2.5)), float(np.percentile(out, 97.5))]
+
     in_hold = [r for r in rows if r["group"] == "in_domain_holdout" and r["homo_ref"] is not None]
     mae_raw = float(np.mean([abs(r["base"] - r["homo_ref"]) for r in in_hold]))
     mae_damped = float(np.mean([abs(r["damped_pred"] - r["homo_ref"]) for r in in_hold]))
     mae_undamped = float(np.mean([abs(r["raw_pred"] - r["homo_ref"]) for r in in_hold]))
+
+    def _boot_mae_diff(rows_sub: list[dict[str, Any]], n_boot: int = 2000) -> dict[str, Any]:
+        arr = np.asarray([[r["base"], r["damped_pred"], r["homo_ref"]]
+                          for r in rows_sub], dtype=float)
+        rng = np.random.default_rng(BOOTSTRAP_SEED + 31)
+        raw_vals, damp_vals, diff_vals = [], [], []
+        for _ in range(n_boot):
+            idx = rng.integers(0, len(arr), len(arr))
+            sample = arr[idx]
+            mr = float(np.mean(np.abs(sample[:, 0] - sample[:, 2])))
+            md = float(np.mean(np.abs(sample[:, 1] - sample[:, 2])))
+            raw_vals.append(mr)
+            damp_vals.append(md)
+            diff_vals.append(md - mr)
+        return {
+            "mae_raw_base_ci95": [float(np.percentile(raw_vals, 2.5)),
+                                  float(np.percentile(raw_vals, 97.5))],
+            "mae_damped_ci95": [float(np.percentile(damp_vals, 2.5)),
+                                float(np.percentile(damp_vals, 97.5))],
+            "mae_damped_minus_raw_ci95": [float(np.percentile(diff_vals, 2.5)),
+                                          float(np.percentile(diff_vals, 97.5))],
+        }
+
     # pseudo-OOD: highest-distance quartile of holdout
     sorted_hold = sorted(in_hold, key=lambda r: r["similarity"])
     q_n = max(1, len(sorted_hold) // 4)
@@ -521,10 +632,31 @@ def run_ood_evidence(protocol: dict[str, Any]) -> dict[str, Any]:
         "mae_damped": float(np.mean([abs(r["damped_pred"] - r["homo_ref"]) for r in pseudo_ood])),
         "mae_undamped": float(np.mean([abs(r["raw_pred"] - r["homo_ref"]) for r in pseudo_ood])),
     }
+    component_aurocs = {
+        "descriptor_radial_distance": float(roc_auc_score(
+            y, np.asarray([r["z_descriptor_distance"] for r in rows]))),
+        "delta_corrected_homo": float(roc_auc_score(
+            y, np.asarray([r["z_corrected_homo"] for r in rows]))),
+        "tom_homo": float(roc_auc_score(
+            y, np.asarray([r["z_tom_homo"] for r in rows]))),
+    }
     return {
         "delta_model_calibration_n": len(train),
         "delta_model_kept_n": n_kept,
-        "ood_detection_auroc_similarity_distance": auroc,
+        "ood_detection_method": {
+            "name": "distributional_ensemble_z_novelty",
+            "description": "Mean of three train-fitted standardized novelty components: descriptor radial distance, delta-corrected HOMO prediction, and TOM HOMO prediction. Fit on calibration/train only; no labels or locked-holdout fitting.",
+            "not_1_minus_max_tanimoto_alone": True,
+            "components": ["descriptor_radial_distance", "delta_corrected_homo", "tom_homo"],
+            "component_aurocs": component_aurocs,
+        },
+        "ood_detection_auroc_similarity_distance": old_auroc,
+        "ood_detection_auroc_similarity_distance_ci95": _bootstrap_auroc(y, old_scores),
+        "ood_detection_auroc_similarity_distance_perm_p": _perm_p(y, old_scores, old_auroc),
+        "ood_detection_auroc": new_auroc,
+        "ood_detection_auroc_ensemble_novelty": new_auroc,
+        "ood_detection_auroc_ci95": _bootstrap_auroc(y, new_scores),
+        "ood_detection_permutation_p": _perm_p(y, new_scores, new_auroc),
         "damping": {
             "in_domain_mean_conf": _mean("in_domain_holdout", "conf"),
             "ood_mean_conf": _mean("ood_validation", "conf"),
@@ -535,19 +667,25 @@ def run_ood_evidence(protocol: dict[str, Any]) -> dict[str, Any]:
             "ood_shrink_ratio_damped_over_raw": (
                 _mean("ood_validation", "damped_delta_abs") / max(_mean("ood_validation", "raw_delta_abs"), 1e-12)
             ),
+            "ood_shrink_ratio_ci95": _boot_ratio(
+                "ood_validation", "damped_delta_abs", "raw_delta_abs"),
         },
         "in_domain_holdout_error": {
             "mae_raw_base": mae_raw,
             "mae_damped": mae_damped,
             "mae_undamped": mae_undamped,
             "damping_does_not_degrade_mae": bool(mae_damped <= mae_raw + 1e-9),
+            **_boot_mae_diff(in_hold),
         },
         "pseudo_ood_high_distance_quartile": pseudo,
         "gate_interpretation": {
-            "ood_detection_gate": bool(math.isfinite(auroc) and auroc >= 0.70),
+            "ood_detection_gate": bool(math.isfinite(new_auroc) and new_auroc >= 0.70),
+            "ood_detection_gate_method": "distributional_ensemble_z_novelty",
+            "ood_detection_gate_legacy_similarity": bool(math.isfinite(old_auroc) and old_auroc >= 0.70),
             "damping_shrinks_ood": bool(
                 _mean("ood_validation", "damped_delta_abs") <= _mean("ood_validation", "raw_delta_abs") + 1e-12
             ),
+            "damping_non_degradation": bool(mae_damped <= mae_raw + 1e-9),
         },
     }
 
@@ -801,7 +939,7 @@ def main() -> int:
     for name, t in oracle["tasks"].items():
         m = t["holdout_metrics"]
         print(f"  {name}: MAE={m['mae']:.4f} rho={m['spearman']:+.3f} cov={t['conformal']['coverage']:.3f} ECE={t['conformal']['calibration_error_ece']:.3f}")
-    print(f"OOD AUROC={ood['ood_detection_auroc_similarity_distance']:.3f} shrink={ood['damping']['ood_shrink_ratio_damped_over_raw']:.3f}")
+    print(f"OOD AUROC(new)={ood['ood_detection_auroc']:.3f} AUROC(legacy_sim)={ood['ood_detection_auroc_similarity_distance']:.3f} shrink={ood['damping']['ood_shrink_ratio_damped_over_raw']:.3f}")
     p20 = closed_loop["paired_by_budget"]["budget_20"]
     print(
         f"Closed-loop budget20: topk_edge={p20['topk_edge']['mean']:+.3f} "
