@@ -15,6 +15,11 @@ TARGET_MISSIONS = {
     "aurelius-cleanroom",
     "qed-multi-axiom-gate",
     "aurelius-global-minimum-gate",
+    "phase1-six-repo-ledger",
+    "phase2-aurelius-empirical",
+    "phase3-qed-exact-semantics",
+    "antigaming-fault-injection",
+    "aurelius-global-minimum-final-gate",
 }
 MODEL = "opencode-go/deepseek-v4.1-flash"
 
@@ -91,7 +96,13 @@ def main(argv: list[str] | None = None) -> int:
         s["model"] == MODEL and s["required_model"] == MODEL and s["status"] in ("completed", "success")
         for s in sessions
     )
-    required_missions = {"aurelius-export-gate", "aurelius-runtime-bridge", "aurelius-cleanroom", "qed-multi-axiom-gate"}
+    required_missions = {
+        "aurelius-export-gate", "aurelius-runtime-bridge",
+        "aurelius-cleanroom", "qed-multi-axiom-gate",
+        "phase1-six-repo-ledger", "phase2-aurelius-empirical",
+        "phase3-qed-exact-semantics", "antigaming-fault-injection",
+        "aurelius-global-minimum-final-gate",
+    }
     seen_missions = {s["mission_name"] for s in sessions}
     missing = sorted(required_missions - seen_missions)
     payload = {
